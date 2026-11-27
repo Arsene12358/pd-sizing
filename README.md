@@ -109,5 +109,5 @@ python3 pdsize/validate.py 输出.md CONFIG=标签:1:2:384    # 实测取 result
 
 - 压测客户端按 SGLang 的 P/D 分离接口写：请求同时发给 P 和 D（`bootstrap_host` / `bootstrap_port` / `bootstrap_room`），D 用 `routed_dp_rank` 指定卡，负载读 `/v1/loads`，P 的前向读日志里的 "Prefill batch" 行。换别的引擎要改客户端这几处。
 - 回放只实现了 AgentX 这一个客户端；复杂模式只支持 1 个 D 引擎配整数个 P 引擎。
-- 准确度（算例上）：P 没到头的四个实测点，吞吐差 −1…+4 %，TPOT 低 4–6 %。**P 先到头的配置选点偏乐观**（模型里 P 的能力比端到端高约 10–15 %），P 负载在 0.9 以上的选点不能当成已验证。详见 [docs/design.md](docs/design.md) 第 6 节。
+- 准确度（算例上）：P 没到头的四个实测点，吞吐差 −1…+4 %，TPOT 低 4–6 %。**P 先到头的配置选点偏乐观，实测证实过**：15 ms 档方法选的 1,092 路（4 个 PP4 + DEP16）预测每 GPU 495.5、首 token p90 9.9 s，实测 440.3、23.7 s，没过。主因是回放少算了丢检查点后整段重算的 token（每请求未命中 token 低 11 %）。在这条规则改好之前，P 负载在 0.9 以上的选点不要直接用。详见 [docs/design.md](docs/design.md) 第 6 节。
 - 推测解码的接受长度是约定值（算例里固定 3.45），不是量出来的。
