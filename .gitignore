@@ -1,5 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
-dryrun/weka_chains_split.json
-dryrun/weka_chains.json
+cases/*/code/dryrun/weka_chains_split.json
+cases/*/code/dryrun/weka_chains.json
