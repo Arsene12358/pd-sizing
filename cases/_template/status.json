@@ -1,0 +1,14 @@
+{
+  "environment": "",
+  "given_numbers": {
+    "cache_hit_rate": {"value": null, "basis": ""},
+    "acceptance_length": {"value": null, "basis": ""}
+  },
+  "stages": [
+    {"stage": 1, "name": "数据集和回放", "deliverable": "每个并发档位下的请求构成", "output": "", "passed": false, "note": ""},
+    {"stage": 2, "name": "P 单压", "deliverable": "P 的吞吐表和饱和值", "output": "", "passed": false, "note": ""},
+    {"stage": 3, "name": "D 单压", "deliverable": "D 的 TPOT 曲线，每张卡最多放几个请求", "output": "", "passed": false, "note": ""},
+    {"stage": 4, "name": "算配比", "deliverable": "配比、路数、登记的预测、每个输入的出处", "output": "", "passed": false, "note": ""},
+    {"stage": 5, "name": "端到端验证和对齐", "deliverable": "实测点、预测和实测的对比、配比对不对的判断", "output": "", "passed": false, "note": ""}
+  ]
+}
