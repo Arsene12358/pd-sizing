@@ -24,7 +24,8 @@
 | `agx_d5.sh`、`node.sh` | 起 D 引擎（DEP16，跨两台机器）、停引擎 |
 | `gval.sh` | 起这套引擎，然后在 P 节点的容器里跑不带集群细节的档位脚本 `code/stress/plevels.sh`、`code/stress/dlevels.sh`（`PARTS="p d"`）|
 | `psfd_go.sh`、`psfd_levels.sh` | 一次性排查用：压 P 时在 D 上挂固定条数的请求（结论：D 忙不影响 P）。不属于方法 |
-| `e2m_go.sh`、`agx_master10.sh`、`agx_chain5.sh` | 端到端压测的启动链，供对照引擎参数；它还依赖没收进来的路由器和客户端脚本 |
+| `e2m_go.sh`、`agx_master10.sh`、`agx_chain5.sh` | 端到端压测的启动链，供对照引擎参数 |
+| `agx_r2.sh`、`agx_c.sh` | 起路由、起压测客户端（aiperf）。`agx_r2.sh` 里节点的地址前缀是占位值。每台 P 机器默认起两个 P 引擎；只要其中几个时，只把要用的那几个的地址交给路由 |
 
 ## 这次的引擎参数
 

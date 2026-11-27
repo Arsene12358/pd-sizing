@@ -169,7 +169,6 @@ python3 code/pdsize/dcurve.py OUT.json --name "..." --gpus 16 --pool 每卡KV容
 | `ptable_psb.py`、`pcheck.py` | 旧做法（单独引擎）的 P 表，以及回放里的 P 引擎对那次单压的校核 |
 | `dset.py`、`dcurve.py` | D 单压的上下文集合和摆法、D 曲线 |
 | `validate.py` | 两种模式对实测的差距表（实测取 `results/e2e/TAG.metrics.json` 或 `TAG.show`）|
-| `ptable.py` | 另一种 P 表来源：用官方客户端跑出的点（每点约 90 分钟，已不用，保留作对照）|
 
 ## 已知限制
 
@@ -191,7 +190,7 @@ python3 code/dryrun/weka_chains2.py traces.jsonl code/dryrun/weka_chains.json   
 python3 code/dryrun/split_subagents.py code/dryrun/weka_chains.json code/dryrun/weka_chains_split.json
 ```
 
-结果的校验值在 `MANIFEST.md5`（`weka_chains_split.json` = 756536834b…），`sizing.py` 把它记进每个结果文件的 `inputs.dataset_md5`。
+数据集文件 `weka_chains_split.json` 的校验值是 756536834b…，`sizing.py` 把它记进每个结果文件的 `inputs.dataset_md5`。
 
 **提示词文件**（两个单压都读 `/work/prompts_266k.npy`，200 行 × 266,240 个 token）：
 
