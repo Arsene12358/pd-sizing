@@ -1,0 +1,3 @@
+SLA: TPOT p50 <= 10 ms, first token p90 <= 20 s; budget 32 GPUs, 1 decode engine(s)
+  simple   P:D 2:1 (24 GPUs)  lanes 508  first token p50 1.18 s / p90 3.12 s  TPOT p50 10.00 / p90 - ms  8900 tok/s = 370.8 per GPU
+  complex  P:D 2:1 (24 GPUs)  lanes 403  first token p50 1.96 s / p90 9.50 s  TPOT p50 10.00 / p90 10.42 ms  6719 tok/s = 280.0 per GPU

@@ -1,0 +1,84 @@
+{
+ "name": "DEP16 + grouping + dense FP8 + AgentX placement + DeepGEMM nvfp4 mega kernel (lsa_where_reachable); levels 1-16 from dsk16, 17-18 and the uneven batches from dsm16",
+ "ranks": 16,
+ "gpus": 16,
+ "pool": 6799616,
+ "reserve": 16384,
+ "max_running_per_card": 20,
+ "acceptance_length": 3.45,
+ "points": [
+  [
+   1,
+   7.816
+  ],
+  [
+   2,
+   8.552
+  ],
+  [
+   3,
+   9.282
+  ],
+  [
+   4,
+   9.372
+  ],
+  [
+   6,
+   10.176
+  ],
+  [
+   8,
+   11.032
+  ],
+  [
+   10,
+   11.792
+  ],
+  [
+   12,
+   12.707
+  ],
+  [
+   14,
+   13.755
+  ],
+  [
+   16,
+   14.495
+  ],
+  [
+   17,
+   14.928
+  ],
+  [
+   18,
+   15.337
+  ]
+ ],
+ "imb_alpha_ms": 0.266,
+ "sources": {
+  "even": [
+   "results/dsk16/sweep.log",
+   "results/dsm16/sweep.log"
+  ],
+  "uneven": [
+   "results/dsm16/sweep.log"
+  ]
+ },
+ "batches": {
+  "1": 2,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "6": 2,
+  "8": 2,
+  "10": 2,
+  "12": 2,
+  "14": 2,
+  "16": 2,
+  "17": 2,
+  "18": 2
+ },
+ "uneven_batches": 7
+}

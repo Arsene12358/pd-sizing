@@ -1,0 +1,12 @@
+rules replayed by the complex mode:
+  prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
+  prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
+  prefill_forward     one forward takes at most 4096 uncached tokens, at most 32 requests run at once (prefill.chunk, prefill.max_running)
+  prefill_checkpoints an engine keeps the checkpoints of the 841 conversations it served last; any other conversation's next prompt is computed whole (prefill.state_slots)
+  handover            0.65-0.90 s from the last forward to the first token, by requests inside the prefill engine (prefill table, handover_levels)
+  decode_card         the card with the fewest requests in flight, among equals the first from a random card (router.decode_rank_policy = least_in_flight)
+  decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
+  decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
+SLA: TPOT p50 <= 10 ms, first token p90 <= 20 s; budget 32 GPUs, 1 decode engine(s)
+  simple   P:D 2:1 (24 GPUs)  lanes 508  first token p50 1.18 s / p90 3.12 s  TPOT p50 10.00 / p90 - ms  8900 tok/s = 370.8 per GPU
+  complex  P:D 2:1 (24 GPUs)  lanes 408  first token p50 1.20 s / p90 5.55 s  TPOT p50 10.00 / p90 10.41 ms  6905 tok/s = 287.7 per GPU

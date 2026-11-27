@@ -1,0 +1,225 @@
+{
+ "inputs": {
+  "config": "pdsize/configs/dep16_dgm_15ms_fs.json",
+  "dataset_md5": "756536834b",
+  "curve_md5": "2c8186a1ce",
+  "table_md5": "d36c50c3d9",
+  "code_md5": {
+   "sizing.py": "9647b01e70",
+   "replay_agentx.py": "145c598456"
+  },
+  "client": {
+   "wall": 3600,
+   "seed": 20260707,
+   "start_min": 0.25,
+   "start_max": 0.75,
+   "warmup_req": 0,
+   "idle_cap": 1000000000.0,
+   "grace": 30,
+   "tail": 40
+  },
+  "sla": {
+   "tpot_ms": 15,
+   "tpot_stat": "p50",
+   "ttft_s": 20,
+   "ttft_stat": "p90",
+   "tolerance": 0.05
+  },
+  "budget": {
+   "gpus": 32,
+   "decode_engines": 1
+  },
+  "settings": {
+   "repeats": 2,
+   "eps": 0.001
+  },
+  "router": {
+   "decode_rank_policy": "least_in_flight"
+  },
+  "decode": {
+   "name": "DEP16 + grouping + dense FP8 + AgentX placement + DeepGEMM nvfp4 mega kernel (lsa_where_reachable); levels 1-16 from dsk16, 17-18 and the uneven batches from dsm16",
+   "ranks": 16,
+   "gpus": 16,
+   "pool": 6799616,
+   "reserve": 16384,
+   "alpha": 0.266,
+   "max_running_per_card": 20,
+   "acceptance_length": 3.45,
+   "curve": [
+    [
+     1,
+     7.816
+    ],
+    [
+     2,
+     8.552
+    ],
+    [
+     3,
+     9.282
+    ],
+    [
+     4,
+     9.372
+    ],
+    [
+     6,
+     10.176
+    ],
+    [
+     8,
+     11.032
+    ],
+    [
+     10,
+     11.792
+    ],
+    [
+     12,
+     12.707
+    ],
+    [
+     14,
+     13.755
+    ],
+    [
+     16,
+     14.495
+    ],
+    [
+     17,
+     14.928
+    ],
+    [
+     18,
+     15.337
+    ]
+   ]
+  },
+  "prefill": {
+   "name": "PP4",
+   "gpus": 4,
+   "table": "ptable_pp4_fs.json",
+   "table_name": "PP4 with one idle DEP16 attached (two PP4 on one node + DEP16 with the merged MoE kernel); psf1 2026-11-27 (request set pset_pp4_fs440.json: 363 requests from the replay at 1,164 lanes)",
+   "max_running": 32,
+   "chunk": 4096,
+   "state_slots": 1683,
+   "schedule_policy": "shortest-prefill-first",
+   "aging_factor": 0.05,
+   "requests_per_forward": 8
+  },
+  "rules": {
+   "prefill_engine": "a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)",
+   "prefill_schedule": "shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)",
+   "prefill_forward": "one forward takes at most 4096 uncached tokens, at most 32 requests run at once (prefill.chunk, prefill.max_running)",
+   "prefill_checkpoints": "an engine keeps the checkpoints of the 841 conversations it served last; any other conversation's next prompt is computed whole (prefill.state_slots)",
+   "handover": "0.65-0.90 s from the last forward to the first token, by requests inside the prefill engine (prefill table, handover_levels)",
+   "decode_card": "the card with the fewest requests in flight, among equals the first from a random card (router.decode_rank_policy = least_in_flight)",
+   "decode_admission": "a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)",
+   "decode_speed": "TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)"
+  }
+ },
+ "points": [
+  {
+   "point": [
+    1,
+    2,
+    516
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 2,
+    "gpus": 24,
+    "fail": "prefill load beyond the measured table (utilisation 1.33)",
+    "lanes_given": 516
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 2,
+    "gpus": 24,
+    "lanes": 516,
+    "rate": 8.072777777777778,
+    "out_tok_s": 8193.850274725275,
+    "per_gpu": 341.4104281135531,
+    "excess": 2.305053543460857,
+    "per_card": 5.5696616449706235,
+    "tpot_p50": 10.773513676530644,
+    "tpot_p90": 11.36410726648007,
+    "tpot_p99": 11.693171263161938,
+    "ttft_mean": 8.103564511703945,
+    "ttft_p50": 1.9389366992218129,
+    "ttft_p90": 22.99821703680209,
+    "ttft_p99": 63.82744481392547,
+    "rate_per_p_engine": 4.036388888888889,
+    "p_util": 1.0054372186385516,
+    "uncached_mean": 6390.8609180373,
+    "recomputed_share": 0.0014795953478769527,
+    "recomputed_token_share": 0.049035681673299907,
+    "kv_wait_share": 0.0,
+    "beyond_curve_share": 0.0,
+    "osl_mean": 1039.9651778955338,
+    "off_time": 44.781232628706015
+   }
+  },
+  {
+   "point": [
+    1,
+    2,
+    440
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 2,
+    "gpus": 24,
+    "per_card": 4.65576171875,
+    "beyond_curve": false,
+    "lanes": 440.31307134169384,
+    "tpot_p50": 9.6356162109375,
+    "tpot_p90": null,
+    "ttft_mean": 1.477805705192601,
+    "ttft_p50": 1.0787953682378593,
+    "ttft_p90": 2.379585606678032,
+    "rate": 7.6536943767253245,
+    "rate_per_p_engine": 3.8268471883626622,
+    "p_util": 0.8606387302259528,
+    "uncached": 5770.018110257919,
+    "out_tok_s": 7730.920977886507,
+    "per_gpu": 322.1217074119378,
+    "osl": 1010.0901077780198,
+    "off_time": 46.31883547689394,
+    "lanes_given": 440
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 2,
+    "gpus": 24,
+    "lanes": 440,
+    "rate": 7.333611111111111,
+    "out_tok_s": 7378.247802197802,
+    "per_gpu": 307.42699175824174,
+    "excess": 1.7366163583037733,
+    "per_card": 4.753314867680397,
+    "tpot_p50": 10.17494768561932,
+    "tpot_p90": 10.752921255309953,
+    "tpot_p99": 11.128213226445926,
+    "ttft_mean": 3.796887271234981,
+    "ttft_p50": 1.266595949889961,
+    "ttft_p90": 8.791885333488608,
+    "ttft_p99": 33.687256045622235,
+    "rate_per_p_engine": 3.6668055555555554,
+    "p_util": 0.8694540045082793,
+    "uncached_mean": 6083.536835725919,
+    "recomputed_share": 0.0009848111813946442,
+    "recomputed_token_share": 0.03310349169613405,
+    "kv_wait_share": 0.0,
+    "beyond_curve_share": 0.0,
+    "osl_mean": 1023.2752547251998,
+    "off_time": 45.81953658557069
+   }
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+ENGINE p-f12 engine1 04:52:22 04:53:07 | forwards 293 = 6.51 per s; new tokens 1175296 = 26118 per s, 4011 per forward; sequences per forward 1.72; queue 3.7 running 0.0 inflight 4.3
+ENGINE p-f12 engine2 04:52:22 04:53:07 | forwards 287 = 6.38 per s; new tokens 1152896 = 25620 per s, 4017 per forward; sequences per forward 1.78; queue 3.1 running 0.0 inflight 4.7
+ENGINE p-f20 engine1 04:53:38 04:54:23 | forwards 288 = 6.40 per s; new tokens 1148800 = 25529 per s, 3989 per forward; sequences per forward 1.97; queue 9.1 running 0.0 inflight 5.8
+ENGINE p-f20 engine2 04:53:38 04:54:23 | forwards 287 = 6.38 per s; new tokens 1150144 = 25559 per s, 4007 per forward; sequences per forward 1.80; queue 10.6 running 0.0 inflight 5.0

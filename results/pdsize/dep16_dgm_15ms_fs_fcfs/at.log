@@ -1,0 +1,6 @@
+P:D 2:1, 516 lanes
+  simple   no answer: prefill load beyond the measured table (utilisation 1.33)
+  complex  P:D 2:1 (24 GPUs)  lanes 516  first token p50 7.00 s / p90 24.33 s  TPOT p50 10.79 / p90 11.36 ms  7872 tok/s = 328.0 per GPU
+P:D 2:1, 440 lanes
+  simple   P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.08 s / p90 2.38 s  TPOT p50 9.64 / p90 - ms  7731 tok/s = 322.1 per GPU
+  complex  P:D 2:1 (24 GPUs)  lanes 440  first token p50 2.84 s / p90 16.36 s  TPOT p50 10.24 / p90 10.77 ms  7122 tok/s = 296.7 per GPU

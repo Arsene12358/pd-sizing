@@ -1,0 +1,232 @@
+{
+ "inputs": {
+  "config": "pdsize/configs/dep16_w4a4_15ms_fs.json",
+  "dataset_md5": "756536834b",
+  "curve_md5": "2425d69794",
+  "table_md5": "d36c50c3d9",
+  "code_md5": {
+   "sizing.py": "9647b01e70",
+   "replay_agentx.py": "145c598456"
+  },
+  "client": {
+   "wall": 3600,
+   "seed": 20260707,
+   "start_min": 0.25,
+   "start_max": 0.75,
+   "warmup_req": 0,
+   "idle_cap": 1000000000.0,
+   "grace": 30,
+   "tail": 40
+  },
+  "sla": {
+   "tpot_ms": 15,
+   "tpot_stat": "p50",
+   "ttft_s": 20,
+   "ttft_stat": "p90",
+   "tolerance": 0.05
+  },
+  "budget": {
+   "gpus": 32,
+   "decode_engines": 1
+  },
+  "settings": {
+   "repeats": 2,
+   "eps": 0.001
+  },
+  "router": {
+   "decode_rank_policy": "least_in_flight"
+  },
+  "decode": {
+   "name": "DEP16 + grouping + dense FP8 + AgentX placement",
+   "ranks": 16,
+   "gpus": 16,
+   "pool": 5171712,
+   "reserve": 16384,
+   "alpha": 0.275,
+   "max_running_per_card": 20,
+   "acceptance_length": 3.45,
+   "curve": [
+    [
+     1,
+     8.271
+    ],
+    [
+     2,
+     8.956
+    ],
+    [
+     3,
+     9.447
+    ],
+    [
+     4,
+     9.865
+    ],
+    [
+     6,
+     10.686
+    ],
+    [
+     8,
+     11.548
+    ],
+    [
+     10,
+     12.345
+    ],
+    [
+     12,
+     13.102
+    ],
+    [
+     14,
+     13.9
+    ],
+    [
+     16,
+     14.552
+    ]
+   ]
+  },
+  "prefill": {
+   "name": "PP4",
+   "gpus": 4,
+   "table": "ptable_pp4_fs.json",
+   "table_name": "PP4 with one idle DEP16 attached (two PP4 on one node + DEP16 with the merged MoE kernel); psf1 2026-11-27 (request set pset_pp4_fs440.json: 363 requests from the replay at 1,164 lanes)",
+   "max_running": 32,
+   "chunk": 4096,
+   "state_slots": 1683,
+   "schedule_policy": "shortest-prefill-first",
+   "aging_factor": 0.05,
+   "requests_per_forward": 8
+  },
+  "rules": {
+   "prefill_engine": "a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)",
+   "prefill_schedule": "shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)",
+   "prefill_forward": "one forward takes at most 4096 uncached tokens, at most 32 requests run at once (prefill.chunk, prefill.max_running)",
+   "prefill_checkpoints": "an engine keeps the checkpoints of the 841 conversations it served last; any other conversation's next prompt is computed whole (prefill.state_slots)",
+   "handover": "0.65-0.90 s from the last forward to the first token, by requests inside the prefill engine (prefill table, handover_levels)",
+   "decode_card": "the card with the fewest requests in flight, among equals the first from a random card (router.decode_rank_policy = least_in_flight)",
+   "decode_admission": "a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)",
+   "decode_speed": "TPOT = decode curve at the mean requests per card + 0.275 ms x the requests the busiest card has above the mean (decode curve file)"
+  }
+ },
+ "points": [
+  {
+   "point": [
+    1,
+    4,
+    840
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "per_card": 10.703125,
+    "beyond_curve": false,
+    "lanes": 840.2748734657123,
+    "tpot_p50": 12.611132812500001,
+    "tpot_p90": null,
+    "ttft_mean": 1.2343709063967019,
+    "ttft_p50": 1.002836663315721,
+    "ttft_p90": 1.8027749559872568,
+    "rate": 13.365261327374407,
+    "rate_per_p_engine": 3.3413153318436017,
+    "p_util": 0.7511951014173373,
+    "uncached": 5768.0988489284055,
+    "out_tok_s": 13579.271786770742,
+    "per_gpu": 424.3522433365857,
+    "osl": 1016.012441070494,
+    "off_time": 48.822628135996254,
+    "lanes_given": 840
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "lanes": 840,
+    "rate": 12.67361111111111,
+    "out_tok_s": 12866.878846153846,
+    "per_gpu": 402.0899639423077,
+    "excess": 2.033306290961904,
+    "per_card": 10.799014363960614,
+    "tpot_p50": 13.218769964811038,
+    "tpot_p90": 14.238426370036597,
+    "tpot_p99": 14.855362876347762,
+    "ttft_mean": 2.4855002742022054,
+    "ttft_p50": 1.1759028006572407,
+    "ttft_p90": 4.907391317698057,
+    "ttft_p99": 21.749229033131996,
+    "rate_per_p_engine": 3.1684027777777777,
+    "p_util": 0.7317435261153228,
+    "uncached_mean": 5925.376,
+    "recomputed_share": 0.00021917808219178083,
+    "recomputed_token_share": 0.00970989395487134,
+    "kv_wait_share": 2.1917808219178083e-05,
+    "beyond_curve_share": 0.0,
+    "osl_mean": 1036.038794520548,
+    "off_time": 50.16551964460139
+   }
+  },
+  {
+   "point": [
+    1,
+    4,
+    920
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "per_card": 11.97265625,
+    "beyond_curve": false,
+    "lanes": 920.9947054856808,
+    "tpot_p50": 13.091650390625,
+    "tpot_p90": null,
+    "ttft_mean": 1.3478534828022886,
+    "ttft_p50": 1.0523858838846212,
+    "ttft_p90": 2.080175516596477,
+    "rate": 14.103472139365843,
+    "rate_per_p_engine": 3.525868034841461,
+    "p_util": 0.8031121858081265,
+    "uncached": 5843.964547616059,
+    "out_tok_s": 14632.41793694544,
+    "per_gpu": 457.263060529545,
+    "osl": 1037.504650794693,
+    "off_time": 50.37219093446412,
+    "lanes_given": 920
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "lanes": 920,
+    "rate": 14.134444444444444,
+    "out_tok_s": 14181.16510989011,
+    "per_gpu": 443.1614096840659,
+    "excess": 2.3165980434207496,
+    "per_card": 12.575878744350753,
+    "tpot_p50": 14.047416022591065,
+    "tpot_p90": 14.94055093927133,
+    "tpot_p99": 15.2928437371197,
+    "ttft_mean": 2.907306683697178,
+    "ttft_p50": 1.2003907391954272,
+    "ttft_p90": 6.055634958483097,
+    "ttft_p99": 25.360489972274536,
+    "rate_per_p_engine": 3.533611111111111,
+    "p_util": 0.8315200176693366,
+    "uncached_mean": 6037.419699709142,
+    "recomputed_share": 0.0006288813772502162,
+    "recomputed_token_share": 0.021915258057809316,
+    "kv_wait_share": 0.0007271440924455625,
+    "beyond_curve_share": 0.01549717499429486,
+    "osl_mean": 1026.1935185913057,
+    "off_time": 47.947630962357394
+   }
+  }
+ ]
+}

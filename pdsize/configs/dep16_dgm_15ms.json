@@ -1,0 +1,52 @@
+{
+ "dataset": "../../dryrun/weka_chains_split.json",
+ "out": "../../results/pdsize/dep16_dgm_15ms",
+ "client": {
+  "wall": 3600,
+  "seed": 20260707,
+  "start_min": 0.25,
+  "start_max": 0.75,
+  "warmup_req": 0,
+  "idle_cap": 1000000000.0,
+  "grace": 30,
+  "tail": 40
+ },
+ "router": {
+  "decode_rank_policy": "least_in_flight"
+ },
+ "decode": {
+  "ranks": 16,
+  "gpus": 16,
+  "pool": 6799616,
+  "reserve": 16384,
+  "max_running_per_card": 20,
+  "acceptance_length": 3.45,
+  "curve": "../../results/step3/dcurve_dep16_dgm_v2.json"
+ },
+ "prefill": {
+  "name": "PP4",
+  "gpus": 4,
+  "schedule_policy": "shortest-prefill-first",
+  "aging_factor": 0.05,
+  "requests_per_forward": 8,
+  "table": "../../results/pdsize/ptable_pp4_psb.json",
+  "max_running": 32,
+  "chunk": 4096,
+  "state_slots": 1683
+ },
+ "sla": {
+  "tpot_ms": 15,
+  "tpot_stat": "p50",
+  "ttft_s": 20,
+  "ttft_stat": "p90",
+  "tolerance": 0.05
+ },
+ "budget": {
+  "gpus": 32,
+  "decode_engines": 1
+ },
+ "settings": {
+  "repeats": 2,
+  "eps": 0.001
+ }
+}

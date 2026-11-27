@@ -1,0 +1,35 @@
+level  1 per card:   65 lanes (per card 1.003), 0.94 req/s, output 1152, time between requests 52.3 s, uncached 6370 per request, mean context in decode 187083
+level  2 per card:  106 lanes (per card 1.987), 2.03 req/s, output 1054, time between requests 36.6 s, uncached 6134 per request, mean context in decode 165246
+level  3 per card:  197 lanes (per card 3.000), 3.05 req/s, output 1061, time between requests 48.9 s, uncached 5815 per request, mean context in decode 181919
+level  4 per card:  260 lanes (per card 4.013), 4.26 req/s, output 1019, time between requests 46.1 s, uncached 5930 per request, mean context in decode 191474
+level  5 per card:  329 lanes (per card 4.997), 5.37 req/s, output 1006, time between requests 46.5 s, uncached 5686 per request, mean context in decode 180396
+level  6 per card:  391 lanes (per card 5.990), 6.47 req/s, output 997, time between requests 45.7 s, uncached 5754 per request, mean context in decode 169744
+level  7 per card:  452 lanes (per card 7.012), 7.41 req/s, output 1019, time between requests 45.9 s, uncached 5931 per request, mean context in decode 171256
+level  8 per card:  513 lanes (per card 8.007), 8.32 req/s, output 1037, time between requests 46.3 s, uncached 6035 per request, mean context in decode 175401
+level  9 per card:  616 lanes (per card 9.007), 9.55 req/s, output 1018, time between requests 49.5 s, uncached 5818 per request, mean context in decode 178365
+level 10 per card:  670 lanes (per card 9.999), 10.71 req/s, output 1009, time between requests 47.7 s, uncached 5788 per request, mean context in decode 175537
+level 11 per card:  750 lanes (per card 11.003), 11.65 req/s, output 1019, time between requests 49.3 s, uncached 5760 per request, mean context in decode 173431
+level 12 per card:  820 lanes (per card 12.002), 12.47 req/s, output 1038, time between requests 50.4 s, uncached 5846 per request, mean context in decode 174944
+level 13 per card:  871 lanes (per card 12.991), 13.60 req/s, output 1033, time between requests 48.9 s, uncached 5929 per request, mean context in decode 173110
+level 14 per card:  931 lanes (per card 13.997), 14.70 req/s, output 1028, time between requests 48.2 s, uncached 5919 per request, mean context in decode 172011
+level 15 per card: 1015 lanes (per card 15.004), 16.01 req/s, output 1012, time between requests 48.4 s, uncached 5756 per request, mean context in decode 174047
+level 16 per card: 1090 lanes (per card 15.988), 16.93 req/s, output 1018, time between requests 49.3 s, uncached 5772 per request, mean context in decode 173703
+level 17 per card: 1164 lanes (per card 16.997), 17.99 req/s, output 1021, time between requests 49.6 s, uncached 5800 per request, mean context in decode 172197
+level 18 per card: 1208 lanes (per card 18.011), 19.09 req/s, output 1017, time between requests 48.2 s, uncached 5798 per request, mean context in decode 171005
+level 19 per card: 1265 lanes (per card 19.008), 20.12 req/s, output 1018, time between requests 47.8 s, uncached 5842 per request, mean context in decode 171631
+level 20 per card: 1371 lanes (per card 19.997), 21.17 req/s, output 1018, time between requests 49.7 s, uncached 5705 per request, mean context in decode 175276
+rules replayed by the complex mode:
+  prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
+  prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
+  prefill_forward     one forward takes at most 4096 uncached tokens, at most 32 requests run at once (prefill.chunk, prefill.max_running)
+  prefill_checkpoints an engine keeps the checkpoints of the 841 conversations it served last; any other conversation's next prompt is computed whole (prefill.state_slots)
+  handover            0.65-0.90 s from the last forward to the first token, by requests inside the prefill engine (prefill table, handover_levels)
+  decode_card         the card with the fewest requests in flight, among equals the first from a random card (router.decode_rank_policy = least_in_flight)
+  decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
+  decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
+P:D 2:1, 516 lanes
+  simple   no answer: prefill load beyond the measured table (utilisation 1.33)
+  complex  P:D 2:1 (24 GPUs)  lanes 516  first token p50 1.94 s / p90 23.00 s  TPOT p50 10.77 / p90 11.36 ms  8194 tok/s = 341.4 per GPU
+P:D 2:1, 440 lanes
+  simple   P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.08 s / p90 2.38 s  TPOT p50 9.64 / p90 - ms  7731 tok/s = 322.1 per GPU
+  complex  P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.27 s / p90 8.79 s  TPOT p50 10.17 / p90 10.75 ms  7378 tok/s = 307.4 per GPU

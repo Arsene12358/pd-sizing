@@ -1,0 +1,6 @@
+P:D 4:1, 840 lanes
+  simple   P:D 4:1 (32 GPUs)  lanes 840  first token p50 1.00 s / p90 1.80 s  TPOT p50 12.61 / p90 - ms  13579 tok/s = 424.4 per GPU
+  complex  P:D 4:1 (32 GPUs)  lanes 840  first token p50 1.41 s / p90 7.75 s  TPOT p50 13.28 / p90 14.14 ms  12720 tok/s = 397.5 per GPU  [beyond the last level of the decode curve]
+P:D 4:1, 920 lanes
+  simple   P:D 4:1 (32 GPUs)  lanes 921  first token p50 1.05 s / p90 2.08 s  TPOT p50 13.09 / p90 - ms  14632 tok/s = 457.3 per GPU
+  complex  P:D 4:1 (32 GPUs)  lanes 920  first token p50 2.05 s / p90 10.88 s  TPOT p50 14.00 / p90 14.91 ms  13807 tok/s = 431.5 per GPU  [beyond the last level of the decode curve]

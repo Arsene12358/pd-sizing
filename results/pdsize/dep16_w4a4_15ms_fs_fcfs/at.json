@@ -1,0 +1,219 @@
+{
+ "inputs": {
+  "config": "pdsize/configs/dep16_w4a4_15ms_fs.json",
+  "dataset_md5": "756536834b",
+  "curve_md5": "2425d69794",
+  "table_md5": "0686f4077d",
+  "code_md5": {
+   "sizing.py": "fc53d73dfd",
+   "replay_agentx.py": "3d3a186c3c"
+  },
+  "client": {
+   "wall": 3600,
+   "seed": 20260707,
+   "start_min": 0.25,
+   "start_max": 0.75,
+   "warmup_req": 0,
+   "idle_cap": 1000000000.0,
+   "grace": 30,
+   "tail": 40
+  },
+  "sla": {
+   "tpot_ms": 15,
+   "tpot_stat": "p50",
+   "ttft_s": 20,
+   "ttft_stat": "p90",
+   "tolerance": 0.05
+  },
+  "budget": {
+   "gpus": 32,
+   "decode_engines": 1
+  },
+  "settings": {
+   "repeats": 2,
+   "eps": 0.001
+  },
+  "router": {
+   "decode_rank_policy": "least_in_flight"
+  },
+  "decode": {
+   "name": "DEP16 + grouping + dense FP8 + AgentX placement",
+   "ranks": 16,
+   "gpus": 16,
+   "pool": 5171712,
+   "reserve": 16384,
+   "alpha": 0.275,
+   "max_running_per_card": 20,
+   "acceptance_length": 3.45,
+   "curve": [
+    [
+     1,
+     8.271
+    ],
+    [
+     2,
+     8.956
+    ],
+    [
+     3,
+     9.447
+    ],
+    [
+     4,
+     9.865
+    ],
+    [
+     6,
+     10.686
+    ],
+    [
+     8,
+     11.548
+    ],
+    [
+     10,
+     12.345
+    ],
+    [
+     12,
+     13.102
+    ],
+    [
+     14,
+     13.9
+    ],
+    [
+     16,
+     14.552
+    ]
+   ]
+  },
+  "prefill": {
+   "name": "PP4",
+   "gpus": 4,
+   "table": "ptable_pp4_fs.json",
+   "table_name": "PP4 in the full stack (two PP4 on one node + DEP16 with the merged MoE kernel attached, e2m_go.sh flags); psf1 2026-11-27 (request set pset_pp4_fs440.json: 363 requests from the replay at 1,164 lanes)",
+   "max_running": 32,
+   "chunk": 4096,
+   "state_slots": 1683
+  }
+ },
+ "points": [
+  {
+   "point": [
+    1,
+    4,
+    840
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "per_card": 10.703125,
+    "beyond_curve": false,
+    "lanes": 840.2748734657123,
+    "tpot_p50": 12.611132812500001,
+    "tpot_p90": null,
+    "ttft_mean": 1.2343709063967019,
+    "ttft_p50": 1.002836663315721,
+    "ttft_p90": 1.8027749559872568,
+    "rate": 13.365261327374407,
+    "rate_per_p_engine": 3.3413153318436017,
+    "p_util": 0.7511951014173373,
+    "uncached": 5768.0988489284055,
+    "out_tok_s": 13579.271786770742,
+    "per_gpu": 424.3522433365857,
+    "osl": 1016.012441070494,
+    "off_time": 48.822628135996254,
+    "lanes_given": 840
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "lanes": 840,
+    "rate": 12.525,
+    "out_tok_s": 12719.974175824176,
+    "per_gpu": 397.4991929945055,
+    "excess": 2.1424579074996055,
+    "per_card": 10.663634563440022,
+    "tpot_p50": 13.277179296230578,
+    "tpot_p90": 14.137095575477437,
+    "tpot_p99": 14.858501627734613,
+    "ttft_mean": 3.0845567514403784,
+    "ttft_p50": 1.4074466332235716,
+    "ttft_p90": 7.753989005582298,
+    "ttft_p99": 24.573768420898887,
+    "rate_per_p_engine": 3.13125,
+    "p_util": 0.7250238081317925,
+    "uncached_mean": 5940.622222222222,
+    "recomputed_share": 0.00022177866489243733,
+    "recomputed_token_share": 0.009799887894787394,
+    "kv_wait_share": 0.0,
+    "beyond_curve_share": 0.001952091935957646,
+    "osl_mean": 1037.1264360168552,
+    "off_time": 50.35945808536361
+   }
+  },
+  {
+   "point": [
+    1,
+    4,
+    920
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "per_card": 11.97265625,
+    "beyond_curve": false,
+    "lanes": 920.9947054856808,
+    "tpot_p50": 13.091650390625,
+    "tpot_p90": null,
+    "ttft_mean": 1.3478534828022886,
+    "ttft_p50": 1.0523858838846212,
+    "ttft_p90": 2.080175516596477,
+    "rate": 14.103472139365843,
+    "rate_per_p_engine": 3.525868034841461,
+    "p_util": 0.8031121858081265,
+    "uncached": 5843.964547616059,
+    "out_tok_s": 14632.41793694544,
+    "per_gpu": 457.263060529545,
+    "osl": 1037.504650794693,
+    "off_time": 50.37219093446412,
+    "lanes_given": 920
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "lanes": 920,
+    "rate": 13.71111111111111,
+    "out_tok_s": 13806.523076923077,
+    "per_gpu": 431.45384615384614,
+    "excess": 2.5456178301670955,
+    "per_card": 12.193862120984326,
+    "tpot_p50": 14.002136378538168,
+    "tpot_p90": 14.907383883580499,
+    "tpot_p99": 15.486008951910245,
+    "ttft_mean": 4.31047571874653,
+    "ttft_p50": 2.0461935463963528,
+    "ttft_p90": 10.88444197696117,
+    "ttft_p99": 31.036145708960703,
+    "rate_per_p_engine": 3.4277777777777776,
+    "p_util": 0.8147053919626173,
+    "uncached_mean": 6097.9708265802265,
+    "recomputed_share": 0.0005875202593192869,
+    "recomputed_token_share": 0.021817710171675463,
+    "kv_wait_share": 0.0015194489465153972,
+    "beyond_curve_share": 0.03144394456040623,
+    "osl_mean": 1027.5451175040519,
+    "off_time": 48.545741890005125
+   }
+  }
+ ]
+}
