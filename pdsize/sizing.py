@@ -93,7 +93,7 @@ def md5(path): return hashlib.md5(open(path, "rb").read()).hexdigest()[:10]
 
 
 KEYS = {"": ("dataset", "out", "client", "router", "decode", "prefill", "sla", "budget", "settings"), "client": RA.CLIENT_KEYS, "router": ("decode_rank_policy",),
-        "decode": ("ranks", "gpus", "pool", "reserve", "max_running_per_card", "acceptance_length", "curve"), "prefill": ("name", "gpus", "max_running", "chunk", "state_slots", "schedule_policy", "aging_factor", "requests_per_forward", "table"),
+        "decode": ("ranks", "gpus", "pool", "reserve", "max_running_per_card", "acceptance_length", "curve"), "prefill": ("name", "gpus", "max_running", "chunk", "state_slots", "schedule_policy", "aging_factor", "requests_per_forward", "cache_hit_rate", "table"),
         "sla": ("tpot_ms", "tpot_stat", "ttft_s", "ttft_stat", "tolerance"), "budget": ("gpus", "decode_engines"), "settings": ("repeats", "eps")}
 
 
@@ -108,6 +108,8 @@ def load(path):
         have = c if blk == "" else c[blk]; miss = [k for k in keys if k not in have]; extra = [k for k in have if k not in keys]
         if miss or extra: raise SystemExit("config %s%s: missing %s, unknown %s" % (path, " block " + blk if blk else "", miss, extra))
     if c["router"]["decode_rank_policy"] != "least_in_flight": raise SystemExit("router rule %r is not implemented in the replay (implemented: least_in_flight)" % c["router"]["decode_rank_policy"])
+    h = c["prefill"]["cache_hit_rate"]
+    if h is not None and not (isinstance(h, (int, float)) and 0 < h < 1): raise SystemExit("config %s: prefill.cache_hit_rate has to be null or a share between 0 and 1 (e.g. 0.9454), got %r" % (path, h))
     if c["prefill"]["schedule_policy"] not in ("fcfs", "shortest-prefill-first"): raise SystemExit("prefill.schedule_policy %r is not implemented in the replay (implemented: fcfs, shortest-prefill-first)" % c["prefill"]["schedule_policy"])
     if c["prefill"]["schedule_policy"] == "shortest-prefill-first" and (c["prefill"]["aging_factor"] is None or not c["prefill"]["requests_per_forward"]): raise SystemExit("config %s: shortest-prefill-first needs prefill.aging_factor (launch line) and prefill.requests_per_forward" % path)
     if c["sla"]["tpot_stat"] not in STAT or c["sla"]["ttft_stat"] not in STAT: raise SystemExit("SLA statistics have to be one of %s" % sorted(STAT))
@@ -125,7 +127,7 @@ def load(path):
     c["ident"] = dict(config=os.path.abspath(path), dataset_md5=md5(c["dataset"]), curve_md5=md5(cf) if d["curve"] else None, table_md5=md5(tf) if p["table"] else None, code_md5={f: md5(os.path.join(HERE, f)) for f in ("sizing.py", "replay_agentx.py")},
                       client=c["client"], sla=c["sla"], budget=c["budget"], settings=c["settings"], router=c["router"],
                       decode=dict(name=d["name"], ranks=d["ranks"], gpus=d["gpus"], pool=d["pool"], reserve=d["reserve"], alpha=d["alpha"], max_running_per_card=d["max_running_per_card"], acceptance_length=d["acceptance_length"], curve=d["curve"]),
-                      prefill=dict(name=p["name"], gpus=p["gpus"], table=os.path.basename(tf), table_name=(p["table"] or {}).get("name"), max_running=p["max_running"], chunk=p["chunk"], state_slots=p["state_slots"], schedule_policy=p["schedule_policy"], aging_factor=p["aging_factor"], requests_per_forward=p["requests_per_forward"]))
+                      prefill=dict(name=p["name"], gpus=p["gpus"], cache_hit_rate=p["cache_hit_rate"], table=os.path.basename(tf), table_name=(p["table"] or {}).get("name"), max_running=p["max_running"], chunk=p["chunk"], state_slots=p["state_slots"], schedule_policy=p["schedule_policy"], aging_factor=p["aging_factor"], requests_per_forward=p["requests_per_forward"]))
     c["ident"]["rules"] = rules(c)
     return c
 
@@ -196,10 +198,14 @@ def stage1(cfg, pool):
 
 
 def level_facts(st1, b):
-    """output length, time between requests and uncached tokens per request at b per card: client + dataset facts read from stage 1, linear between levels"""
+    """output length, time between requests and uncached tokens per request at b per card (simple mode): client + dataset facts
+    read from stage 1, linear between levels. Uncached tokens per request = the level's mean input length x (1 - hit rate) when
+    the configuration gives the prefix-cache hit rate (prefill.cache_hit_rate); else the replay's own value (a cache that loses nothing)."""
     lv = st1["levels"]; n = max(int(k) for k in lv); b = min(max(1.0, b), float(n)); i = min(n - 1, int(b)); w = b - i
     a, c = lv[str(i)], lv[str(i + 1)]
-    return tuple(a[k] + w * (c[k] - a[k]) for k in ("osl_mean", "off_time", "uncached_mean"))
+    osl, off, unc, isl = (a[k] + w * (c[k] - a[k]) for k in ("osl_mean", "off_time", "uncached_mean", "isl_mean"))
+    hit = CFG["prefill"]["cache_hit_rate"] if CFG else None
+    return osl, off, (isl * (1.0 - hit) if hit is not None else unc)
 
 
 # ---------- simple mode ----------
@@ -209,7 +215,7 @@ def simple_row(cfg, st1, kd, kp, b, extra):
     if u > TABLE.hi * (1 + cfg["settings"]["eps"]): return dict(mode="simple", kd=kd, kp=kp, gpus=g, fail="prefill load beyond the measured table (utilisation %.2f)" % u)
     tt = TABLE.at(min(u, TABLE.hi))          # b comes from a bisection: a load within the numerical precision above the top point is the top point
     return dict(mode="simple", kd=kd, kp=kp, gpus=g, per_card=b, beyond_curve=beyond, lanes=rate * (tt["mean"] + osl * tp / 1000.0 + off), tpot_p50=tp, tpot_p90=None, ttft_mean=tt["mean"], ttft_p50=tt["q"][500], ttft_p90=tt["q"][900],
-                rate=rate, rate_per_p_engine=rate / kp, p_util=u, uncached=unc, out_tok_s=rate * osl, per_gpu=rate * osl / g, osl=osl, off_time=off, **extra)
+                rate=rate, rate_per_p_engine=rate / kp, p_util=u, uncached=unc, cache_hit_rate=p["cache_hit_rate"], out_tok_s=rate * osl, per_gpu=rate * osl / g, osl=osl, off_time=off, **extra)
 
 
 def simple(cfg, st1):
@@ -235,20 +241,20 @@ def simple(cfg, st1):
 
 
 def simple_at(cfg, st1, kd, kp, lanes):
-    """the same relation read at a given configuration and lane count: the batch b at which lanes = rate x cycle holds"""
-    d = cfg["decode"]; p = cfg["prefill"]; eps = cfg["settings"]["eps"]; g = kd * d["gpus"] + kp * p["gpus"]
-    def rate_at(b):       # request rate at which rate = lanes / (first token at that rate + decode time + time between requests)
-        tp, _ = curve_ms(d["curve"], b); osl, off, unc = level_facts(st1, b); dec = osl * tp / 1000.0; top = TABLE.hi * TABLE.sat / unc * kp      # the rate at which the prefill engines reach the top of the table
-        f = lambda r: lanes / (TABLE.at(min(r / top, 1.0) * TABLE.hi)["mean"] + dec + off) - r
-        if f(top) > 0: return None
-        return bisect(f, 0.0, top, eps)
-    def gap(b):           # requests in decode the lanes give, minus the requests in decode the batch b holds
-        r = rate_at(b)
-        if r is None: return 1.0
-        tp, _ = curve_ms(d["curve"], b); osl = level_facts(st1, b)[0]; return r * osl * tp / 1000.0 / (kd * d["ranks"]) - b
-    top = float(d["max_running_per_card"])
-    if gap(top) > 0: return dict(mode="simple", kd=kd, kp=kp, gpus=g, lanes=lanes, fail="prefill load beyond the measured table" if rate_at(top) is None else "more requests in decode than the cards may run")
-    b = bisect(gap, 0.0, top, eps); r = simple_row(cfg, st1, kd, kp, b, {}); r["lanes_given"] = lanes
+    """the same relation read at a given configuration and lane count: the batch b per card at which the row's lanes are the
+    given ones (a row's lanes grow with b). The batch goes up to the cards' limit or to the batch at which the prefill engines
+    reach the top of their table, whichever comes first; a lane count above that batch's lanes is not an operating point."""
+    d = cfg["decode"]; p = cfg["prefill"]; eps = cfg["settings"]["eps"]; g = kd * d["gpus"] + kp * p["gpus"]; top = float(d["max_running_per_card"])
+    def util(b):          # load of one prefill engine when every card decodes b requests
+        osl, _, unc = level_facts(st1, b); return kd * b * d["ranks"] / (osl * curve_ms(d["curve"], b)[0] / 1000.0) * unc / kp / TABLE.sat
+    plim = util(top) > TABLE.hi
+    bmax = bisect(lambda b: TABLE.hi - util(b), 0.0, top, eps) * (1 - eps) if plim else top
+    most = simple_row(cfg, st1, kd, kp, bmax, {})
+    if lanes > most["lanes"] * (1 + eps):
+        return dict(mode="simple", kd=kd, kp=kp, gpus=g, lanes=lanes, lanes_most=most["lanes"],
+                    fail=("the prefill engines carry at most %.0f lanes here (%.0f per GPU): %.0f %% fewer than asked" if plim else "the decode cards carry at most %.0f lanes here (%.0f per GPU): %.0f %% fewer than asked")
+                         % (most["lanes"], most["per_gpu"], 100 * (1 - most["lanes"] / lanes)))
+    b = bisect(lambda x: lanes - simple_row(cfg, st1, kd, kp, x, {})["lanes"], 0.0, bmax, eps); r = simple_row(cfg, st1, kd, kp, b, {}); r["lanes_given"] = lanes
     return r
 
 
@@ -343,6 +349,8 @@ def main():
     if TABLE is None: raise SystemExit("no prefill table at %s" % cfg["prefill"]["table_file"])
     if cfg["decode"]["curve"] is None: raise SystemExit("no decode curve at %s" % cfg["decode"]["curve_file"])
     st1 = json.load(open(s1)); sla = cfg["sla"]
+    h = cfg["prefill"]["cache_hit_rate"]
+    print("simple mode: prefix-cache hit rate %s" % ("%.2f %% (prefill.cache_hit_rate): uncached tokens per request = mean input length x %.4f" % (100 * h, 1 - h) if h is not None else "not configured: uncached tokens per request from the replay with a cache that loses nothing"))
     print("rules replayed by the complex mode:")
     for k, v in cfg["ident"]["rules"].items(): print("  %-19s %s" % (k, v))
     if a.cmd == "solve":

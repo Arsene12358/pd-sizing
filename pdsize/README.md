@@ -29,13 +29,13 @@
 | `client` | `wall` 测试时长；`seed`、`start_min`、`start_max`、`warmup_req`、`idle_cap`；`grace`、`tail` | 客户端命令行；`grace` / `tail` 是客户端统计吞吐时的收尾（30 s）和分母多出的时间（40 s），从它的输出读出 |
 | `router` | `decode_rank_policy`（目前只实现 `least_in_flight`）| 路由器启动参数 |
 | `decode` | `ranks`、`gpus`、`pool`（每卡 KV 容量）、`reserve`、`max_running_per_card`、`acceptance_length`；`curve`（D 曲线文件）| 启动参数和启动日志；D 单压。回放（步骤 1）不需要曲线文件；曲线文件里的引擎参数和这里不一致会报错 |
-| `prefill` | `name`、`gpus`、`table`（P 表文件）、`max_running`、`chunk`、`state_slots`；`schedule_policy`（`shortest-prefill-first` 或 `fcfs`）、`aging_factor`、`requests_per_forward`（`fcfs` 时后两个填 `null`）| P 单压；启动参数（`--schedule-policy`、`--shortest-prefill-aging-factor`）；启动日志（检查点容量）；`requests_per_forward` = 每引擎最多同时跑的请求数 ÷ 流水线级数（32 ÷ 4；引擎源码 `managers/scheduler.py` 里没给 `--pp-max-micro-batch-size` 时的取法）。这些值引擎启动日志的 `server_args={...}` 一行里都有 |
+| `prefill` | `name`、`gpus`、`table`（P 表文件）、`max_running`、`chunk`、`state_slots`；`schedule_policy`（`shortest-prefill-first` 或 `fcfs`）、`aging_factor`、`requests_per_forward`（`fcfs` 时后两个填 `null`）；`cache_hit_rate`（只有简单模式用：前缀缓存命中率，按 token 算，如 `0.9454`；填 `null` 则用回放算的值）| P 单压；启动参数（`--schedule-policy`、`--shortest-prefill-aging-factor`）；启动日志（检查点容量）；`requests_per_forward` = 每引擎最多同时跑的请求数 ÷ 流水线级数（32 ÷ 4；引擎源码 `managers/scheduler.py` 里没给 `--pp-max-micro-batch-size` 时的取法）。这些值引擎启动日志的 `server_args={...}` 一行里都有 |
 | `sla` | `tpot_ms`、`tpot_stat`、`ttft_s`、`ttft_stat`（p50 / p90 / p99）、`tolerance` | 要求 |
 | `budget` | `gpus`、`decode_engines` | 资源 |
 | `settings` | `repeats`（单压每档批数）、`eps`（二分的数值精度）| 不是模型参数 |
 | `out` | 结果目录 | |
 
-推测解码的接受长度（`decode.acceptance_length`）是唯一的约定值。它在 D 单压里固定，随曲线文件记录，配置里的值必须和曲线文件一致。
+约定值有两个。推测解码的接受长度（`decode.acceptance_length`）在 D 单压里固定，随曲线文件记录，配置里的值必须和曲线文件一致。简单模式的缓存命中率（`prefill.cache_hit_rate`）取同一数据集、引擎、缓存配置下一次真实运行里客户端报告的缓存读取比例；它很敏感（差 0.5 个点，P 要算的 token 差约 9 %），要填到小数点后两位（百分数）。
 
 ### 复杂模式回放的调度规则
 

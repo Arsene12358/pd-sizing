@@ -5,7 +5,7 @@
   "curve_md5": "2c8186a1ce",
   "table_md5": "d36c50c3d9",
   "code_md5": {
-   "sizing.py": "9647b01e70",
+   "sizing.py": "dfb5dd5fb4",
    "replay_agentx.py": "145c598456"
   },
   "client": {
@@ -99,6 +99,7 @@
   "prefill": {
    "name": "PP4",
    "gpus": 4,
+   "cache_hit_rate": 0.945,
    "table": "ptable_pp4_fs.json",
    "table_name": "PP4 with one idle DEP16 attached (two PP4 on one node + DEP16 with the merged MoE kernel); psf1 2026-11-27 (request set pset_pp4_fs440.json: 363 requests from the replay at 1,164 lanes)",
    "max_running": 32,
@@ -131,8 +132,9 @@
     "kd": 1,
     "kp": 2,
     "gpus": 24,
-    "fail": "prefill load beyond the measured table (utilisation 1.33)",
-    "lanes_given": 516
+    "lanes": 516,
+    "lanes_most": 376.8196418983756,
+    "fail": "the prefill engines carry at most 377 lanes here (277 per GPU): 27 % fewer than asked"
    },
    "complex": {
     "mode": "complex",
@@ -174,23 +176,9 @@
     "kd": 1,
     "kp": 2,
     "gpus": 24,
-    "per_card": 4.65576171875,
-    "beyond_curve": false,
-    "lanes": 440.31307134169384,
-    "tpot_p50": 9.6356162109375,
-    "tpot_p90": null,
-    "ttft_mean": 1.477805705192601,
-    "ttft_p50": 1.0787953682378593,
-    "ttft_p90": 2.379585606678032,
-    "rate": 7.6536943767253245,
-    "rate_per_p_engine": 3.8268471883626622,
-    "p_util": 0.8606387302259528,
-    "uncached": 5770.018110257919,
-    "out_tok_s": 7730.920977886507,
-    "per_gpu": 322.1217074119378,
-    "osl": 1010.0901077780198,
-    "off_time": 46.31883547689394,
-    "lanes_given": 440
+    "lanes": 440,
+    "lanes_most": 376.8196418983756,
+    "fail": "the prefill engines carry at most 377 lanes here (277 per GPU): 14 % fewer than asked"
    },
    "complex": {
     "mode": "complex",
@@ -219,6 +207,50 @@
     "beyond_curve_share": 0.0,
     "osl_mean": 1023.2752547251998,
     "off_time": 45.81953658557069
+   }
+  },
+  {
+   "point": [
+    1,
+    4,
+    1092
+   ],
+   "simple": {
+    "mode": "simple",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "lanes": 1092,
+    "lanes_most": 905.8478412829227,
+    "fail": "the prefill engines carry at most 906 lanes here (451 per GPU): 17 % fewer than asked"
+   },
+   "complex": {
+    "mode": "complex",
+    "kd": 1,
+    "kp": 4,
+    "gpus": 32,
+    "lanes": 1092,
+    "rate": 16.055833333333332,
+    "out_tok_s": 15855.415384615384,
+    "per_gpu": 495.48173076923075,
+    "excess": 2.8601280481126,
+    "per_card": 14.966392852507935,
+    "tpot_p50": 14.991418954146134,
+    "tpot_p90": 15.702750494563332,
+    "tpot_p99": 15.913722989214719,
+    "ttft_mean": 4.5038720789476905,
+    "ttft_p50": 1.4041419601708185,
+    "ttft_p90": 9.936830465196635,
+    "ttft_p99": 37.31114473971229,
+    "rate_per_p_engine": 4.013958333333333,
+    "p_util": 0.9721357160953364,
+    "uncached_mean": 6213.716717703846,
+    "recomputed_share": 0.0014878635317728066,
+    "recomputed_token_share": 0.05498800754117173,
+    "kv_wait_share": 0.0,
+    "beyond_curve_share": 0.02939416222217296,
+    "osl_mean": 1013.7471843047698,
+    "off_time": 48.61252663520678
    }
   }
  ]

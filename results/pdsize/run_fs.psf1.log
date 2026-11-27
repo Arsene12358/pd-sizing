@@ -7,7 +7,7 @@ in flight | req/s | uncached tok/s: engine log (used), engine counter, client (d
 token throughput of one engine at saturation: 25656 uncached tok/s (confirmed by the sweep's stop rule)
 levels (requests inside -> uncached tok/s): 2.0 -> 17571, 3.1 -> 20864, 4.6 -> 24126, 7.5 -> 25670
 hand-over (requests inside -> s): 2.0 -> 0.65, 3.1 -> 0.74, 4.6 -> 0.84, 7.5 -> 0.90
-== at dep16_dgm_15ms 13:20:00
+== at dep16_dgm_15ms 20:35:47
 level  1 per card:   65 lanes (per card 1.003), 0.94 req/s, output 1152, time between requests 52.3 s, uncached 6370 per request, mean context in decode 187083
 level  2 per card:  106 lanes (per card 1.987), 2.03 req/s, output 1054, time between requests 36.6 s, uncached 6134 per request, mean context in decode 165246
 level  3 per card:  197 lanes (per card 3.000), 3.05 req/s, output 1061, time between requests 48.9 s, uncached 5815 per request, mean context in decode 181919
@@ -28,6 +28,7 @@ level 17 per card: 1164 lanes (per card 16.997), 17.99 req/s, output 1021, time 
 level 18 per card: 1208 lanes (per card 18.011), 19.09 req/s, output 1017, time between requests 48.2 s, uncached 5798 per request, mean context in decode 171005
 level 19 per card: 1265 lanes (per card 19.008), 20.12 req/s, output 1018, time between requests 47.8 s, uncached 5842 per request, mean context in decode 171631
 level 20 per card: 1371 lanes (per card 19.997), 21.17 req/s, output 1018, time between requests 49.7 s, uncached 5705 per request, mean context in decode 175276
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -38,12 +39,15 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
 P:D 2:1, 516 lanes
-  simple   no answer: prefill load beyond the measured table (utilisation 1.33)
+  simple   no answer: the prefill engines carry at most 377 lanes here (277 per GPU): 27 % fewer than asked
   complex  P:D 2:1 (24 GPUs)  lanes 516  first token p50 1.94 s / p90 23.00 s  TPOT p50 10.77 / p90 11.36 ms  8194 tok/s = 341.4 per GPU
 P:D 2:1, 440 lanes
-  simple   P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.08 s / p90 2.38 s  TPOT p50 9.64 / p90 - ms  7731 tok/s = 322.1 per GPU
+  simple   no answer: the prefill engines carry at most 377 lanes here (277 per GPU): 14 % fewer than asked
   complex  P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.27 s / p90 8.79 s  TPOT p50 10.17 / p90 10.75 ms  7378 tok/s = 307.4 per GPU
-== at dep16_dgm_10ms 13:23:05
+P:D 4:1, 1092 lanes
+  simple   no answer: the prefill engines carry at most 906 lanes here (451 per GPU): 17 % fewer than asked
+  complex  P:D 4:1 (32 GPUs)  lanes 1092  first token p50 1.40 s / p90 9.94 s  TPOT p50 14.99 / p90 15.70 ms  15855 tok/s = 495.5 per GPU  [beyond the last level of the decode curve]
+== at dep16_dgm_10ms 20:38:53
 level  1 per card:   76 lanes (per card 0.995), 1.51 req/s, output 1058, time between requests 39.6 s, uncached 6605 per request, mean context in decode 174390
 level  2 per card:  171 lanes (per card 2.005), 2.98 req/s, output 1082, time between requests 46.6 s, uncached 5724 per request, mean context in decode 187523
 level  3 per card:  263 lanes (per card 3.004), 4.81 req/s, output 1004, time between requests 44.6 s, uncached 5715 per request, mean context in decode 195154
@@ -64,6 +68,7 @@ level 17 per card: 1575 lanes (per card 17.006), 26.68 req/s, output 1027, time 
 level 18 per card: 1655 lanes (per card 17.992), 28.15 req/s, output 1031, time between requests 48.6 s, uncached 5759 per request, mean context in decode 176372
 level 19 per card: 1753 lanes (per card 19.010), 29.93 req/s, output 1024, time between requests 48.4 s, uncached 5745 per request, mean context in decode 177190
 level 20 per card: 1836 lanes (per card 20.000), 31.52 req/s, output 1022, time between requests 48.1 s, uncached 5736 per request, mean context in decode 177622
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -74,9 +79,10 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
 P:D 2:1, 384 lanes
-  simple   P:D 2:1 (24 GPUs)  lanes 384  first token p50 1.02 s / p90 1.92 s  TPOT p50 9.39 / p90 - ms  6893 tok/s = 287.2 per GPU
+  simple   P:D 2:1 (24 GPUs)  lanes 384  first token p50 1.14 s / p90 2.95 s  TPOT p50 9.37 / p90 - ms  6827 tok/s = 284.5 per GPU
   complex  P:D 2:1 (24 GPUs)  lanes 384  first token p50 1.18 s / p90 5.10 s  TPOT p50 9.88 / p90 10.20 ms  6597 tok/s = 274.9 per GPU
-== at dep16_w4a4_15ms 13:23:07
+== at dep16_w4a4_15ms 20:38:55
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -87,12 +93,13 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.275 ms x the requests the busiest card has above the mean (decode curve file)
 P:D 4:1, 840 lanes
-  simple   P:D 4:1 (32 GPUs)  lanes 840  first token p50 1.00 s / p90 1.80 s  TPOT p50 12.61 / p90 - ms  13579 tok/s = 424.4 per GPU
+  simple   P:D 4:1 (32 GPUs)  lanes 840  first token p50 1.11 s / p90 2.82 s  TPOT p50 12.58 / p90 - ms  13511 tok/s = 422.2 per GPU
   complex  P:D 4:1 (32 GPUs)  lanes 840  first token p50 1.18 s / p90 4.91 s  TPOT p50 13.22 / p90 14.24 ms  12867 tok/s = 402.1 per GPU
 P:D 4:1, 920 lanes
-  simple   P:D 4:1 (32 GPUs)  lanes 921  first token p50 1.05 s / p90 2.08 s  TPOT p50 13.09 / p90 - ms  14632 tok/s = 457.3 per GPU
+  simple   P:D 4:1 (32 GPUs)  lanes 920  first token p50 1.18 s / p90 3.10 s  TPOT p50 13.02 / p90 - ms  14489 tok/s = 452.8 per GPU
   complex  P:D 4:1 (32 GPUs)  lanes 920  first token p50 1.20 s / p90 6.06 s  TPOT p50 14.05 / p90 14.94 ms  14181 tok/s = 443.2 per GPU  [beyond the last level of the decode curve]
-== solve dep16_dgm_10ms 13:23:25
+== solve dep16_dgm_10ms 20:39:13
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -103,9 +110,10 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
 SLA: TPOT p50 <= 10 ms, first token p90 <= 20 s; budget 32 GPUs, 1 decode engine(s)
-  simple   P:D 2:1 (24 GPUs)  lanes 508  first token p50 1.18 s / p90 3.12 s  TPOT p50 10.00 / p90 - ms  8900 tok/s = 370.8 per GPU
+  simple   P:D 3:1 (28 GPUs)  lanes 502  first token p50 1.07 s / p90 2.18 s  TPOT p50 10.00 / p90 - ms  8900 tok/s = 317.8 per GPU
   complex  P:D 2:1 (24 GPUs)  lanes 408  first token p50 1.20 s / p90 5.55 s  TPOT p50 10.00 / p90 10.41 ms  6905 tok/s = 287.7 per GPU
-== solve dep16_dgm_15ms 13:43:23
+== solve dep16_dgm_15ms 20:40:55
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -116,9 +124,10 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
 SLA: TPOT p50 <= 15 ms, first token p90 <= 20 s; budget 32 GPUs, 1 decode engine(s)
-  simple   P:D 4:1 (32 GPUs)  lanes 1182  first token p50 1.18 s / p90 3.12 s  TPOT p50 14.81 / p90 - ms  18074 tok/s = 564.8 per GPU
+  simple   P:D 4:1 (32 GPUs)  lanes 906  first token p50 1.18 s / p90 3.12 s  TPOT p50 12.30 / p90 - ms  14454 tok/s = 451.7 per GPU
   complex  P:D 4:1 (32 GPUs)  lanes 1092  first token p50 1.40 s / p90 9.94 s  TPOT p50 14.99 / p90 15.70 ms  15855 tok/s = 495.5 per GPU  [beyond the last level of the decode curve]
-== solve dep16_w4a4_15ms 13:56:37
+== solve dep16_w4a4_15ms 20:42:31
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -129,7 +138,7 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.275 ms x the requests the busiest card has above the mean (decode curve file)
 SLA: TPOT p50 <= 15 ms, first token p90 <= 20 s; budget 32 GPUs, 1 decode engine(s)
-  simple   P:D 4:1 (32 GPUs)  lanes 1140  first token p50 1.15 s / p90 2.96 s  TPOT p50 14.55 / p90 - ms  17592 tok/s = 549.8 per GPU  [the decode curve ends below the target]
+  simple   P:D 4:1 (32 GPUs)  lanes 925  first token p50 1.18 s / p90 3.12 s  TPOT p50 13.05 / p90 - ms  14554 tok/s = 454.8 per GPU
   complex  P:D 4:1 (32 GPUs)  lanes 1066  first token p50 1.30 s / p90 7.84 s  TPOT p50 14.98 / p90 15.56 ms  15599 tok/s = 487.5 per GPU  [beyond the last level of the decode curve]
 dep16_dgm_10ms 1 254 204.6 9.45 1.82 19.0 0.97
 dep16_dgm_10ms 2 408 287.7 10.0 1.2 5.55 0.8

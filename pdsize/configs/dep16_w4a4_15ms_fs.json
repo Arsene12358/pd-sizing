@@ -29,6 +29,7 @@
   "schedule_policy": "shortest-prefill-first",
   "aging_factor": 0.05,
   "requests_per_forward": 8,
+  "cache_hit_rate": 0.945,
   "table": "../../results/pdsize/ptable_pp4_fs.json",
   "max_running": 32,
   "chunk": 4096,

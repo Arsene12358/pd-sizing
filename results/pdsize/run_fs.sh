@@ -17,7 +17,7 @@ at() { c=$1; shift; o=results/pdsize/${c}_fs; python3 pdsize/sizing.py pdsize/co
 sv() { c=$1; o=results/pdsize/${c}_fs; python3 pdsize/sizing.py pdsize/configs/${c}_fs.json solve --jobs 4 > $o/solve.log 2>&1; echo "== solve $c $(date +%T)"; cut -c1-240 $o/solve.log; }
 # the measured lane counts first, the picks after. Stage 1 (the replay with an ideal prefill engine) is computed by the first
 # command of a configuration; the two 15 ms configurations have the same stage-1 inputs, so the second one takes a copy.
-at dep16_dgm_15ms 1,2,516 1,2,440
+at dep16_dgm_15ms 1,2,516 1,2,440 1,4,1092
 cp results/pdsize/dep16_dgm_15ms_fs/stage1.json results/pdsize/dep16_w4a4_15ms_fs/stage1.json
 at dep16_dgm_10ms 1,2,384
 at dep16_w4a4_15ms 1,4,840 1,4,920

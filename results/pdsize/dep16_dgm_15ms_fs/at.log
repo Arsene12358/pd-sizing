@@ -18,6 +18,7 @@ level 17 per card: 1164 lanes (per card 16.997), 17.99 req/s, output 1021, time 
 level 18 per card: 1208 lanes (per card 18.011), 19.09 req/s, output 1017, time between requests 48.2 s, uncached 5798 per request, mean context in decode 171005
 level 19 per card: 1265 lanes (per card 19.008), 20.12 req/s, output 1018, time between requests 47.8 s, uncached 5842 per request, mean context in decode 171631
 level 20 per card: 1371 lanes (per card 19.997), 21.17 req/s, output 1018, time between requests 49.7 s, uncached 5705 per request, mean context in decode 175276
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -28,8 +29,11 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
 P:D 2:1, 516 lanes
-  simple   no answer: prefill load beyond the measured table (utilisation 1.33)
+  simple   no answer: the prefill engines carry at most 377 lanes here (277 per GPU): 27 % fewer than asked
   complex  P:D 2:1 (24 GPUs)  lanes 516  first token p50 1.94 s / p90 23.00 s  TPOT p50 10.77 / p90 11.36 ms  8194 tok/s = 341.4 per GPU
 P:D 2:1, 440 lanes
-  simple   P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.08 s / p90 2.38 s  TPOT p50 9.64 / p90 - ms  7731 tok/s = 322.1 per GPU
+  simple   no answer: the prefill engines carry at most 377 lanes here (277 per GPU): 14 % fewer than asked
   complex  P:D 2:1 (24 GPUs)  lanes 440  first token p50 1.27 s / p90 8.79 s  TPOT p50 10.17 / p90 10.75 ms  7378 tok/s = 307.4 per GPU
+P:D 4:1, 1092 lanes
+  simple   no answer: the prefill engines carry at most 906 lanes here (451 per GPU): 17 % fewer than asked
+  complex  P:D 4:1 (32 GPUs)  lanes 1092  first token p50 1.40 s / p90 9.94 s  TPOT p50 14.99 / p90 15.70 ms  15855 tok/s = 495.5 per GPU  [beyond the last level of the decode curve]

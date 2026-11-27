@@ -1,3 +1,4 @@
+simple mode: prefix-cache hit rate 94.50 % (prefill.cache_hit_rate): uncached tokens per request = mean input length x 0.0550
 rules replayed by the complex mode:
   prefill_engine      a conversation stays on one prefill engine; conversations are given to the engines in turn (session-aware router)
   prefill_schedule    shortest-prefill-first: of the waiting requests the one with the least prefill work goes first, aging factor 0.05, at most 8 requests per forward (prefill.schedule_policy)
@@ -8,5 +9,5 @@ rules replayed by the complex mode:
   decode_admission    a request holds prompt + 16384 tokens of its card's KV pool and one of 20 running slots; without either it waits, first come first served (decode.reserve, decode.max_running_per_card)
   decode_speed        TPOT = decode curve at the mean requests per card + 0.266 ms x the requests the busiest card has above the mean (decode curve file)
 SLA: TPOT p50 <= 10 ms, first token p90 <= 20 s; budget 32 GPUs, 1 decode engine(s)
-  simple   P:D 2:1 (24 GPUs)  lanes 508  first token p50 1.18 s / p90 3.12 s  TPOT p50 10.00 / p90 - ms  8900 tok/s = 370.8 per GPU
+  simple   P:D 3:1 (28 GPUs)  lanes 502  first token p50 1.07 s / p90 2.18 s  TPOT p50 10.00 / p90 - ms  8900 tok/s = 317.8 per GPU
   complex  P:D 2:1 (24 GPUs)  lanes 408  first token p50 1.20 s / p90 5.55 s  TPOT p50 10.00 / p90 10.41 ms  6905 tok/s = 287.7 per GPU

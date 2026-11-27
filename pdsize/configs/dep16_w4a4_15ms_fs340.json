@@ -29,6 +29,7 @@
   "schedule_policy": "fcfs",
   "aging_factor": null,
   "requests_per_forward": null,
+  "cache_hit_rate": null,
   "table": "../../results/pdsize/ptable_pp4_fs340.json",
   "max_running": 32,
   "chunk": 4096,

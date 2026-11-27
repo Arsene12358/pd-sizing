@@ -42,7 +42,7 @@ python3 dryrun/weka_chains2.py traces.jsonl dryrun/weka_chains.json
 python3 dryrun/split_subagents.py dryrun/weka_chains.json dryrun/weka_chains_split.json      # md5 756536834ba595e64e264019de8eb3c0
 ```
 
-**0 写配置**：拷一份 `pdsize/configs/dep16_dgm_10ms_fs.json`，改成你的引擎和 SLA。没有默认值，缺键或多键都会报错。引擎那几项（调度策略、同时最多跑几个请求、一次前向多少 token、流水线级数、KV 容量、预留）在引擎启动日志的 `server_args={...}` 一行里都有。
+**0 写配置**：拷一份 `pdsize/configs/dep16_dgm_10ms_fs.json`，改成你的引擎和 SLA。没有默认值，缺键或多键都会报错。简单模式要一个缓存命中率（`prefill.cache_hit_rate`，按 token 算），取同一数据集、引擎、缓存配置下一次真实运行里客户端报告的缓存读取比例；没有就填 `null`。引擎那几项（调度策略、同时最多跑几个请求、一次前向多少 token、流水线级数、KV 容量、预留）在引擎启动日志的 `server_args={...}` 一行里都有。
 
 **1 回放**（约 2 分钟）
 
@@ -109,5 +109,5 @@ python3 pdsize/validate.py 输出.md CONFIG=标签:1:2:384    # 实测取 result
 
 - 压测客户端按 SGLang 的 P/D 分离接口写：请求同时发给 P 和 D（`bootstrap_host` / `bootstrap_port` / `bootstrap_room`），D 用 `routed_dp_rank` 指定卡，负载读 `/v1/loads`，P 的前向读日志里的 "Prefill batch" 行。换别的引擎要改客户端这几处。
 - 回放只实现了 AgentX 这一个客户端；复杂模式只支持 1 个 D 引擎配整数个 P 引擎。
-- 准确度（算例上）：P 没到头的四个实测点，吞吐差 −1…+4 %，TPOT 低 4–6 %。**P 先到头的配置选点偏乐观，实测证实过**：15 ms 档方法选的 1,092 路（4 个 PP4 + DEP16）预测每 GPU 495.5、首 token p90 9.9 s，实测 440.3、23.7 s，没过。主因是回放少算了丢检查点后整段重算的 token（每请求未命中 token 低 11 %）。在这条规则改好之前，P 负载在 0.9 以上的选点不要直接用。详见 [docs/design.md](docs/design.md) 第 6 节。
+- 准确度（算例上，六个实测点）。**复杂模式**：P 没到头的四个点吞吐差 −1…+4 %，TPOT 低 4–6 %；但 P 先到头的配置选点偏乐观，15 ms 档它选的 1,092 路（4 个 PP4 + DEP16）预测每 GPU 495.5、首 token p90 9.9 s，实测 440.3、23.7 s，没过。主因是回放少算了丢缓存后整段重算的 token（每请求未命中 token 低 11 %），这条还没改好。**简单模式**（缓存命中率取 94.5 %）：15 ms 档选 906 路，落在实测「920 路过、1,092 路不过」的边界上，吞吐高 3–7 %；10 ms 档它把 TPOT 算低 9 %，选点偏高约 13 %（选 3:1、502 路，实测 2:1、384 路已到 10.34 ms）。详见 [docs/design.md](docs/design.md) 第 6、7 节。
 - 推测解码的接受长度是约定值（算例里固定 3.45），不是量出来的。
