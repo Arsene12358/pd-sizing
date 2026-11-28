@@ -1,0 +1,39 @@
+{
+ "run_started_at": "2026-11-29 05:03",
+ "point": "2 PP4 + 1 DEP16 (24 GPUs), 240 lanes, 927.0 s, 4,662 requests",
+ "per_gpu": 194.19,
+ "tpot_ms": 10.22,
+ "ttft_s": 3.928,
+ "errors": 0,
+ "extra": {
+  "out_tok_s": 4660.56,
+  "request_rate": 4.96,
+  "ttft_p50_s": 1.548,
+  "ttft_mean_s": 2.236,
+  "tpot_p90_ms": 12.27,
+  "latency_mean_s": 11.146,
+  "output_tokens_per_request": 939.71,
+  "input_tokens_per_request": 126312.14,
+  "cache_read_pct": 95.26
+ },
+ "intermediate": {
+  "uncached_per_request": 5983,
+  "prefill_tok_s_per_engine": 14894,
+  "decoding_per_card": 2.69,
+  "decoding_per_card_engine_logs": 2.87,
+  "step_ms_client_median": 30.62,
+  "step_ms_engine_mean": 31.29,
+  "tokens_per_chunk_median_k0_k1_k2": [
+   2.985,
+   3.013,
+   3.051
+  ],
+  "store_tokens_read_per_request": 30,
+  "completed_requests_by_start_time_first_600s_then_300s": [
+   2805,
+   1857
+  ]
+ },
+ "source": "aiperf's own summary of the profiling window, as the end-to-end side saved it; intermediate values from the router's load samples and the engine logs over the same window",
+ "note": "no registered prediction for this point; the estimate it is compared with was committed at 02:28 (acceptance_from_windows_replay.txt, the 240-lane rows). request_rate and out_tok_s are aiperf's own figures, taken over 940 s; requests / 927.0 s is 5.03"
+}

@@ -1,0 +1,10 @@
+# diagnostic, not a prediction: the client half of the replay alone; every request gets the same first-token time and the same time per token
+# time per token = (measured mean latency - measured mean first token) / (measured mean output tokens - 1)
+96 lanes, 8.48 ms per token, first token at once: completed 1823 (measured 1748, +4.3 %), first token mean 0.00 s, latency mean 8.79 s (measured 11.09), cycle 47.4 s (measured 49.4), output per record 1036.9
+96 lanes, 8.48 ms per token, first token = measured mean for every request: completed 1637 (measured 1748, -6.4 %), first token mean 2.22 s, latency mean 11.25 s (measured 11.09), cycle 52.8 s (measured 49.4), output per record 1065.5
+240 lanes, 9.49 ms per token, first token at once: completed 5057 (measured 4662, +8.5 %), first token mean 0.00 s, latency mean 8.93 s (measured 11.15), cycle 42.7 s (measured 46.3), output per record 942.3
+240 lanes, 9.49 ms per token, first token = measured mean for every request: completed 4707 (measured 4662, +1.0 %), first token mean 2.24 s, latency mean 11.07 s (measured 11.15), cycle 45.9 s (measured 46.3), output per record 931.8
+304 lanes, 9.87 ms per token, first token at once: completed 5477 (measured 5128, +6.8 %), first token mean 0.00 s, latency mean 9.55 s (measured 12.78), cycle 50.0 s (measured 53.4), output per record 968.8
+304 lanes, 9.87 ms per token, first token = measured mean for every request: completed 5051 (measured 5128, -1.5 %), first token mean 3.21 s, latency mean 12.76 s (measured 12.78), cycle 54.2 s (measured 53.4), output per record 968.2
+816 lanes, 13.28 ms per token, first token at once: completed 46119 (measured 43704, +5.5 %), first token mean 0.00 s, latency mean 13.64 s (measured 17.71), cycle 63.7 s (measured 67.2), output per record 1028.3
+816 lanes, 13.28 ms per token, first token = measured mean for every request: completed 43343 (measured 43704, -0.8 %), first token mean 4.01 s, latency mean 17.65 s (measured 17.71), cycle 67.8 s (measured 67.2), output per record 1027.9

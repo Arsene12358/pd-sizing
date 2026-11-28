@@ -39,7 +39,7 @@
 | [路数不是同时在途的请求数](lanes-are-not-in-flight.md) | 5 · 2 · 1 | 客户端按固定路数发请求 |
 | [请求的构成随路数变，每档各算一遍](per-level-request-mix.md) | 4 · 2 · 1 | 通用 |
 | [分叉出去的对话和子 agent 能不能命中，看它落在哪台 P](child-first-request-hit.md) | 3 · 5 · 1 | 对话固定到一台 P，P 不止一台 |
-| [路数少的时候多跑几个种子](seeds-at-few-lanes.md) | 3 · 1 · 1 | 通用 |
+| [路数少或窗口短的时候多跑几个种子](seeds-at-few-lanes.md) | 3 到 4 · 1 · 1 | 通用 |
 | [回放里另外四处容易写错的地方](demand-replay-traps.md) | 3 · 2 · 1 | 回放真实对话的客户端 |
 | [命中率有几种取法](hit-rate-how-to-take.md) | 定配比 1 到 5，定吞吐 4 · 1 到 5 · 1 | 通用 |
 | [缓存放不放得下要单独查](cache-capacity-check.md) | 4 · 2 · 1 | 上下文长，缓存有限 |

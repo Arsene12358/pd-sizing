@@ -1,0 +1,163 @@
+# requests completed in the window: the three registered points, the 240-lane point, 304 and 96 lanes with the windows' acceptance
+fast, registered: 1 PP4, 96 lanes, window 900 s: started 1630, records 1628 (last one ends at 926 s), output tokens of the records 1726306 = 1060.4 per record (started: 1073.5), input 121817, uncached 7108 per record
+    first token mean 3.27 s (all started, unfinished counted to the end of the grace: 3.28), latency mean 11.98 s, lanes / rate - latency = 41.0 s
+    started / window 1.811 req/s; records / (window + 40) 1.732; tokens / (window + 40) = 1836.5 tok/s = 91.8 per GPU; tokens / (window + 30) = 92.8 per GPU; TPOT p50 8.54, first token p50 1.24 p90 7.49, per card 0.98
+10 ms, registered: 2 PP4, 304 lanes, window 900 s: started 5047, records 5022 (last one ends at 930 s), output tokens of the records 4855045 = 966.8 per record (started: 1025.9), input 134445, uncached 6496 per record
+    first token mean 3.88 s (all started, unfinished counted to the end of the grace: 3.92), latency mean 13.18 s, lanes / rate - latency = 41.0 s
+    started / window 5.608 req/s; records / (window + 40) 5.343; tokens / (window + 40) = 5164.9 tok/s = 215.2 per GPU; tokens / (window + 30) = 217.5 per GPU; TPOT p50 9.98, first token p50 1.26 p90 9.05, per card 3.27
+15 ms, registered: 4 PP4, 816 lanes, window 3600 s: started 43435, records 43381 (last one ends at 3630 s), output tokens of the records 44611872 = 1028.4 per record (started: 1037.6), input 132118, uncached 6450 per record
+    first token mean 5.37 s (all started, unfinished counted to the end of the grace: 5.42), latency mean 17.89 s, lanes / rate - latency = 49.7 s
+    started / window 12.065 req/s; records / (window + 40) 11.918; tokens / (window + 40) = 12256.0 tok/s = 383.0 per GPU; tokens / (window + 30) = 384.1 per GPU; TPOT p50 12.70, first token p50 1.45 p90 11.35, per card 9.44
+240 lanes, registered inputs: 2 PP4, 240 lanes, window 900 s: started 4557, records 4539 (last one ends at 929 s), output tokens of the records 4226489 = 931.1 per record (started: 958.2), input 126515, uncached 6184 per record
+    first token mean 3.20 s (all started, unfinished counted to the end of the grace: 3.22), latency mean 12.05 s, lanes / rate - latency = 35.4 s
+    started / window 5.063 req/s; records / (window + 40) 4.829; tokens / (window + 40) = 4496.3 tok/s = 187.3 per GPU; tokens / (window + 30) = 189.4 per GPU; TPOT p50 9.75, first token p50 1.24 p90 7.11, per card 2.78
+240 lanes, windows' acceptance k=1: 2 PP4, 240 lanes, window 900 s: started 4494, records 4477 (last one ends at 928 s), output tokens of the records 4196514 = 937.3 per record (started: 966.5), input 126911, uncached 6212 per record
+    first token mean 3.22 s (all started, unfinished counted to the end of the grace: 3.23), latency mean 12.34 s, lanes / rate - latency = 35.7 s
+    started / window 4.993 req/s; records / (window + 40) 4.763; tokens / (window + 40) = 4464.4 tok/s = 186.0 per GPU; tokens / (window + 30) = 188.0 per GPU; TPOT p50 10.32, first token p50 1.25 p90 7.21, per card 2.82
+240 lanes, windows' acceptance k=2: 2 PP4, 240 lanes, window 900 s: started 4523, records 4508 (last one ends at 929 s), output tokens of the records 4228379 = 938.0 per record (started: 959.1), input 126736, uncached 6156 per record
+    first token mean 3.08 s (all started, unfinished counted to the end of the grace: 3.11), latency mean 12.19 s, lanes / rate - latency = 35.6 s
+    started / window 5.026 req/s; records / (window + 40) 4.796; tokens / (window + 40) = 4498.3 tok/s = 187.4 per GPU; tokens / (window + 30) = 189.4 per GPU; TPOT p50 10.22, first token p50 1.24 p90 6.97, per card 2.84
+304 lanes, windows' acceptance k=1: 2 PP4, 304 lanes, window 900 s: started 5013, records 4985 (last one ends at 928 s), output tokens of the records 4825264 = 968.0 per record (started: 1025.6), input 134895, uncached 6487 per record
+    first token mean 3.89 s (all started, unfinished counted to the end of the grace: 3.92), latency mean 13.48 s, lanes / rate - latency = 41.1 s
+    started / window 5.570 req/s; records / (window + 40) 5.303; tokens / (window + 40) = 5133.3 tok/s = 213.9 per GPU; tokens / (window + 30) = 216.2 per GPU; TPOT p50 10.54, first token p50 1.26 p90 8.68, per card 3.34
+96 lanes, windows' acceptance k=1: 1 PP4, 96 lanes, window 900 s: started 1596, records 1591 (last one ends at 919 s), output tokens of the records 1695938 = 1066.0 per record (started: 1082.6), input 121913, uncached 6927 per record
+    first token mean 3.13 s (all started, unfinished counted to the end of the grace: 3.19), latency mean 12.07 s, lanes / rate - latency = 42.1 s
+    started / window 1.773 req/s; records / (window + 40) 1.693; tokens / (window + 40) = 1804.2 tok/s = 90.2 per GPU; tokens / (window + 30) = 91.2 per GPU; TPOT p50 9.01, first token p50 1.26 p90 6.70, per card 0.98
+
+# eight seeds, registered inputs (20260707 is the client's seed)
+15 ms registered, seed 20260707: 4 PP4, 816 lanes, window 3600 s: started 43435, records 43381 (last one ends at 3630 s), output tokens of the records 44611872 = 1028.4 per record (started: 1037.6), input 132118, uncached 6450 per record
+    first token mean 5.37 s (all started, unfinished counted to the end of the grace: 5.42), latency mean 17.89 s, lanes / rate - latency = 49.7 s
+    started / window 12.065 req/s; records / (window + 40) 11.918; tokens / (window + 40) = 12256.0 tok/s = 383.0 per GPU; tokens / (window + 30) = 384.1 per GPU; TPOT p50 12.70, first token p50 1.45 p90 11.35, per card 9.44
+15 ms registered, seed 1: 4 PP4, 816 lanes, window 3600 s: started 43266, records 43220 (last one ends at 3630 s), output tokens of the records 45216574 = 1046.2 per record (started: 1057.2), input 131563, uncached 6351 per record
+    first token mean 4.46 s (all started, unfinished counted to the end of the grace: 4.46), latency mean 17.30 s, lanes / rate - latency = 50.6 s
+    started / window 12.018 req/s; records / (window + 40) 11.874; tokens / (window + 40) = 12422.1 tok/s = 388.2 per GPU; tokens / (window + 30) = 389.3 per GPU; TPOT p50 12.71, first token p50 1.39 p90 8.93, per card 9.66
+15 ms registered, seed 2: 4 PP4, 816 lanes, window 3600 s: started 44192, records 44134 (last one ends at 3630 s), output tokens of the records 45187035 = 1023.9 per record (started: 1035.4), input 130879, uncached 6216 per record
+    first token mean 4.71 s (all started, unfinished counted to the end of the grace: 4.73), latency mean 17.18 s, lanes / rate - latency = 49.3 s
+    started / window 12.276 req/s; records / (window + 40) 12.125; tokens / (window + 40) = 12414.0 tok/s = 387.9 per GPU; tokens / (window + 30) = 389.0 per GPU; TPOT p50 12.69, first token p50 1.40 p90 10.10, per card 9.58
+15 ms registered, seed 3: 4 PP4, 816 lanes, window 3600 s: started 43830, records 43768 (last one ends at 3629 s), output tokens of the records 44957749 = 1027.2 per record (started: 1036.1), input 134813, uncached 6460 per record
+    first token mean 5.33 s (all started, unfinished counted to the end of the grace: 5.39), latency mean 17.86 s, lanes / rate - latency = 49.2 s
+    started / window 12.175 req/s; records / (window + 40) 12.024; tokens / (window + 40) = 12351.0 tok/s = 386.0 per GPU; tokens / (window + 30) = 387.0 per GPU; TPOT p50 12.70, first token p50 1.46 p90 11.10, per card 9.54
+15 ms registered, seed 4: 4 PP4, 816 lanes, window 3600 s: started 44471, records 44423 (last one ends at 3629 s), output tokens of the records 45777261 = 1030.5 per record (started: 1040.5), input 132025, uncached 6436 per record
+    first token mean 4.69 s (all started, unfinished counted to the end of the grace: 4.72), latency mean 17.35 s, lanes / rate - latency = 48.7 s
+    started / window 12.353 req/s; records / (window + 40) 12.204; tokens / (window + 40) = 12576.2 tok/s = 393.0 per GPU; tokens / (window + 30) = 394.1 per GPU; TPOT p50 12.78, first token p50 1.43 p90 9.41, per card 9.78
+15 ms registered, seed 5: 4 PP4, 816 lanes, window 3600 s: started 44143, records 44083 (last one ends at 3629 s), output tokens of the records 44974099 = 1020.2 per record (started: 1031.6), input 130560, uncached 6461 per record
+    first token mean 4.99 s (all started, unfinished counted to the end of the grace: 5.02), latency mean 17.48 s, lanes / rate - latency = 49.1 s
+    started / window 12.262 req/s; records / (window + 40) 12.111; tokens / (window + 40) = 12355.5 tok/s = 386.1 per GPU; tokens / (window + 30) = 387.2 per GPU; TPOT p50 12.74, first token p50 1.44 p90 10.48, per card 9.59
+15 ms registered, seed 6: 4 PP4, 816 lanes, window 3600 s: started 44570, records 44523 (last one ends at 3630 s), output tokens of the records 45890995 = 1030.7 per record (started: 1040.7), input 136204, uncached 6272 per record
+    first token mean 4.94 s (all started, unfinished counted to the end of the grace: 4.94), latency mean 17.62 s, lanes / rate - latency = 48.3 s
+    started / window 12.381 req/s; records / (window + 40) 12.232; tokens / (window + 40) = 12607.4 tok/s = 394.0 per GPU; tokens / (window + 30) = 395.1 per GPU; TPOT p50 12.82, first token p50 1.45 p90 10.61, per card 9.82
+15 ms registered, seed 7: 4 PP4, 816 lanes, window 3600 s: started 44378, records 44324 (last one ends at 3630 s), output tokens of the records 45975238 = 1037.3 per record (started: 1047.7), input 131446, uncached 6102 per record
+    first token mean 4.17 s (all started, unfinished counted to the end of the grace: 4.18), latency mean 16.82 s, lanes / rate - latency = 49.4 s
+    started / window 12.327 req/s; records / (window + 40) 12.177; tokens / (window + 40) = 12630.6 tok/s = 394.7 per GPU; tokens / (window + 30) = 395.8 per GPU; TPOT p50 12.75, first token p50 1.34 p90 8.48, per card 9.76
+10 ms registered, seed 20260707: 2 PP4, 304 lanes, window 900 s: started 5047, records 5022 (last one ends at 930 s), output tokens of the records 4855045 = 966.8 per record (started: 1025.9), input 134445, uncached 6496 per record
+    first token mean 3.88 s (all started, unfinished counted to the end of the grace: 3.92), latency mean 13.18 s, lanes / rate - latency = 41.0 s
+    started / window 5.608 req/s; records / (window + 40) 5.343; tokens / (window + 40) = 5164.9 tok/s = 215.2 per GPU; tokens / (window + 30) = 217.5 per GPU; TPOT p50 9.98, first token p50 1.26 p90 9.05, per card 3.27
+10 ms registered, seed 1: 2 PP4, 304 lanes, window 900 s: started 4730, records 4711 (last one ends at 927 s), output tokens of the records 4568522 = 969.8 per record (started: 1053.2), input 120773, uncached 6432 per record
+    first token mean 3.45 s (all started, unfinished counted to the end of the grace: 3.47), latency mean 12.57 s, lanes / rate - latency = 45.3 s
+    started / window 5.256 req/s; records / (window + 40) 5.012; tokens / (window + 40) = 4860.1 tok/s = 202.5 per GPU; tokens / (window + 30) = 204.7 per GPU; TPOT p50 9.84, first token p50 1.26 p90 6.74, per card 3.10
+10 ms registered, seed 2: 2 PP4, 304 lanes, window 900 s: started 4893, records 4879 (last one ends at 929 s), output tokens of the records 5022272 = 1029.4 per record (started: 1067.6), input 128308, uncached 6586 per record
+    first token mean 3.75 s (all started, unfinished counted to the end of the grace: 3.79), latency mean 13.63 s, lanes / rate - latency = 42.3 s
+    started / window 5.437 req/s; records / (window + 40) 5.190; tokens / (window + 40) = 5342.8 tok/s = 222.6 per GPU; tokens / (window + 30) = 225.0 per GPU; TPOT p50 10.00, first token p50 1.31 p90 6.79, per card 3.36
+10 ms registered, seed 3: 2 PP4, 304 lanes, window 900 s: started 4617, records 4600 (last one ends at 927 s), output tokens of the records 4703329 = 1022.5 per record (started: 1074.9), input 122333, uncached 6796 per record
+    first token mean 3.95 s (all started, unfinished counted to the end of the grace: 4.00), latency mean 13.62 s, lanes / rate - latency = 45.6 s
+    started / window 5.130 req/s; records / (window + 40) 4.894; tokens / (window + 40) = 5003.5 tok/s = 208.5 per GPU; tokens / (window + 30) = 210.7 per GPU; TPOT p50 9.86, first token p50 1.30 p90 8.90, per card 3.11
+10 ms registered, seed 4: 2 PP4, 304 lanes, window 900 s: started 4896, records 4873 (last one ends at 930 s), output tokens of the records 4690828 = 962.6 per record (started: 1031.0), input 122488, uncached 6973 per record
+    first token mean 4.15 s (all started, unfinished counted to the end of the grace: 4.22), latency mean 13.30 s, lanes / rate - latency = 42.6 s
+    started / window 5.440 req/s; records / (window + 40) 5.184; tokens / (window + 40) = 4990.2 tok/s = 207.9 per GPU; tokens / (window + 30) = 210.2 per GPU; TPOT p50 9.96, first token p50 1.27 p90 8.80, per card 3.20
+10 ms registered, seed 5: 2 PP4, 304 lanes, window 900 s: started 4788, records 4767 (last one ends at 928 s), output tokens of the records 4546921 = 953.8 per record (started: 1022.8), input 129487, uncached 6691 per record
+    first token mean 4.06 s (all started, unfinished counted to the end of the grace: 4.09), latency mean 13.15 s, lanes / rate - latency = 44.0 s
+    started / window 5.320 req/s; records / (window + 40) 5.071; tokens / (window + 40) = 4837.1 tok/s = 201.5 per GPU; tokens / (window + 30) = 203.7 per GPU; TPOT p50 9.90, first token p50 1.30 p90 8.19, per card 3.07
+10 ms registered, seed 6: 2 PP4, 304 lanes, window 900 s: started 5126, records 5105 (last one ends at 927 s), output tokens of the records 5184799 = 1015.6 per record (started: 1073.4), input 128747, uncached 6319 per record
+    first token mean 3.61 s (all started, unfinished counted to the end of the grace: 3.63), latency mean 13.38 s, lanes / rate - latency = 40.0 s
+    started / window 5.696 req/s; records / (window + 40) 5.431; tokens / (window + 40) = 5515.7 tok/s = 229.8 per GPU; tokens / (window + 30) = 232.3 per GPU; TPOT p50 10.00, first token p50 1.30 p90 6.64, per card 3.49
+10 ms registered, seed 7: 2 PP4, 304 lanes, window 900 s: started 4674, records 4658 (last one ends at 929 s), output tokens of the records 4629413 = 993.9 per record (started: 1047.7), input 127059, uncached 6172 per record
+    first token mean 3.12 s (all started, unfinished counted to the end of the grace: 3.12), latency mean 12.50 s, lanes / rate - latency = 46.0 s
+    started / window 5.193 req/s; records / (window + 40) 4.955; tokens / (window + 40) = 4924.9 tok/s = 205.2 per GPU; tokens / (window + 30) = 207.4 per GPU; TPOT p50 9.86, first token p50 1.26 p90 6.15, per card 3.06
+fast registered, seed 20260707: 1 PP4, 96 lanes, window 900 s: started 1630, records 1628 (last one ends at 926 s), output tokens of the records 1726306 = 1060.4 per record (started: 1073.5), input 121817, uncached 7108 per record
+    first token mean 3.27 s (all started, unfinished counted to the end of the grace: 3.28), latency mean 11.98 s, lanes / rate - latency = 41.0 s
+    started / window 1.811 req/s; records / (window + 40) 1.732; tokens / (window + 40) = 1836.5 tok/s = 91.8 per GPU; tokens / (window + 30) = 92.8 per GPU; TPOT p50 8.54, first token p50 1.24 p90 7.49, per card 0.98
+fast registered, seed 1: 1 PP4, 96 lanes, window 900 s: started 1721, records 1720 (last one ends at 927 s), output tokens of the records 1858124 = 1080.3 per record (started: 1083.8), input 100360, uncached 7079 per record
+    first token mean 2.91 s (all started, unfinished counted to the end of the grace: 2.91), latency mean 11.73 s, lanes / rate - latency = 38.5 s
+    started / window 1.912 req/s; records / (window + 40) 1.830; tokens / (window + 40) = 1976.7 tok/s = 98.8 per GPU; tokens / (window + 30) = 99.9 per GPU; TPOT p50 8.54, first token p50 1.26 p90 5.87, per card 1.04
+fast registered, seed 2: 1 PP4, 96 lanes, window 900 s: started 1852, records 1850 (last one ends at 929 s), output tokens of the records 2013727 = 1088.5 per record (started: 1093.7), input 105538, uncached 6668 per record
+    first token mean 2.77 s (all started, unfinished counted to the end of the grace: 2.77), latency mean 11.83 s, lanes / rate - latency = 34.8 s
+    started / window 2.058 req/s; records / (window + 40) 1.968; tokens / (window + 40) = 2142.3 tok/s = 107.1 per GPU; tokens / (window + 30) = 108.3 per GPU; TPOT p50 8.59, first token p50 1.26 p90 6.14, per card 1.16
+fast registered, seed 3: 1 PP4, 96 lanes, window 900 s: started 1649, records 1647 (last one ends at 930 s), output tokens of the records 1790756 = 1087.3 per record (started: 1093.9), input 105885, uncached 6905 per record
+    first token mean 2.96 s (all started, unfinished counted to the end of the grace: 2.96), latency mean 11.86 s, lanes / rate - latency = 40.5 s
+    started / window 1.832 req/s; records / (window + 40) 1.752; tokens / (window + 40) = 1905.1 tok/s = 95.3 per GPU; tokens / (window + 30) = 96.3 per GPU; TPOT p50 8.47, first token p50 1.26 p90 6.84, per card 1.01
+fast registered, seed 4: 1 PP4, 96 lanes, window 900 s: started 1872, records 1869 (last one ends at 929 s), output tokens of the records 2023147 = 1082.5 per record (started: 1085.9), input 104135, uncached 6398 per record
+    first token mean 2.58 s (all started, unfinished counted to the end of the grace: 2.61), latency mean 11.59 s, lanes / rate - latency = 34.6 s
+    started / window 2.080 req/s; records / (window + 40) 1.988; tokens / (window + 40) = 2152.3 tok/s = 107.6 per GPU; tokens / (window + 30) = 108.8 per GPU; TPOT p50 8.59, first token p50 1.24 p90 5.20, per card 1.16
+fast registered, seed 5: 1 PP4, 96 lanes, window 900 s: started 1641, records 1637 (last one ends at 924 s), output tokens of the records 1674134 = 1022.7 per record (started: 1043.8), input 115929, uncached 7361 per record
+    first token mean 3.27 s (all started, unfinished counted to the end of the grace: 3.30), latency mean 11.67 s, lanes / rate - latency = 41.0 s
+    started / window 1.823 req/s; records / (window + 40) 1.741; tokens / (window + 40) = 1781.0 tok/s = 89.0 per GPU; tokens / (window + 30) = 90.0 per GPU; TPOT p50 8.49, first token p50 1.23 p90 7.46, per card 0.96
+fast registered, seed 6: 1 PP4, 96 lanes, window 900 s: started 1658, records 1654 (last one ends at 928 s), output tokens of the records 1740005 = 1052.0 per record (started: 1076.5), input 132603, uncached 6179 per record
+    first token mean 2.94 s (all started, unfinished counted to the end of the grace: 2.97), latency mean 11.56 s, lanes / rate - latency = 40.6 s
+    started / window 1.842 req/s; records / (window + 40) 1.760; tokens / (window + 40) = 1851.1 tok/s = 92.6 per GPU; tokens / (window + 30) = 93.5 per GPU; TPOT p50 8.50, first token p50 1.23 p90 5.49, per card 0.99
+fast registered, seed 7: 1 PP4, 96 lanes, window 900 s: started 1953, records 1948 (last one ends at 928 s), output tokens of the records 1990466 = 1021.8 per record (started: 1039.7), input 121220, uncached 5884 per record
+    first token mean 2.64 s (all started, unfinished counted to the end of the grace: 2.67), latency mean 11.04 s, lanes / rate - latency = 33.2 s
+    started / window 2.170 req/s; records / (window + 40) 2.072; tokens / (window + 40) = 2117.5 tok/s = 105.9 per GPU; tokens / (window + 30) = 107.0 per GPU; TPOT p50 8.60, first token p50 1.23 p90 5.47, per card 1.13
+
+# eight seeds, windows' acceptance k=1, 96 and 240 lanes
+96 lanes k=1 seed 20260707: 1 PP4, 96 lanes, window 900 s: started 1596, records 1591 (last one ends at 919 s), output tokens of the records 1695938 = 1066.0 per record (started: 1082.6), input 121913, uncached 6927 per record
+    first token mean 3.13 s (all started, unfinished counted to the end of the grace: 3.19), latency mean 12.07 s, lanes / rate - latency = 42.1 s
+    started / window 1.773 req/s; records / (window + 40) 1.693; tokens / (window + 40) = 1804.2 tok/s = 90.2 per GPU; tokens / (window + 30) = 91.2 per GPU; TPOT p50 9.01, first token p50 1.26 p90 6.70, per card 0.98
+96 lanes k=1 seed 1: 1 PP4, 96 lanes, window 900 s: started 1715, records 1714 (last one ends at 921 s), output tokens of the records 1856639 = 1083.2 per record (started: 1086.7), input 100080, uncached 7056 per record
+    first token mean 2.92 s (all started, unfinished counted to the end of the grace: 2.92), latency mean 12.03 s, lanes / rate - latency = 38.3 s
+    started / window 1.906 req/s; records / (window + 40) 1.823; tokens / (window + 40) = 1975.1 tok/s = 98.8 per GPU; tokens / (window + 30) = 99.8 per GPU; TPOT p50 9.01, first token p50 1.24 p90 5.88, per card 1.08
+96 lanes k=1 seed 2: 1 PP4, 96 lanes, window 900 s: started 1833, records 1830 (last one ends at 922 s), output tokens of the records 1999283 = 1092.5 per record (started: 1101.1), input 105669, uncached 6718 per record
+    first token mean 2.80 s (all started, unfinished counted to the end of the grace: 2.80), latency mean 12.13 s, lanes / rate - latency = 35.0 s
+    started / window 2.037 req/s; records / (window + 40) 1.947; tokens / (window + 40) = 2126.9 tok/s = 106.3 per GPU; tokens / (window + 30) = 107.5 per GPU; TPOT p50 9.10, first token p50 1.26 p90 6.41, per card 1.18
+96 lanes k=1 seed 3: 1 PP4, 96 lanes, window 900 s: started 1644, records 1641 (last one ends at 924 s), output tokens of the records 1786080 = 1088.4 per record (started: 1097.0), input 106608, uncached 6881 per record
+    first token mean 2.90 s (all started, unfinished counted to the end of the grace: 2.90), latency mean 12.06 s, lanes / rate - latency = 40.5 s
+    started / window 1.827 req/s; records / (window + 40) 1.746; tokens / (window + 40) = 1900.1 tok/s = 95.0 per GPU; tokens / (window + 30) = 96.0 per GPU; TPOT p50 8.95, first token p50 1.24 p90 6.20, per card 1.04
+96 lanes k=1 seed 4: 1 PP4, 96 lanes, window 900 s: started 1854, records 1853 (last one ends at 923 s), output tokens of the records 2011322 = 1085.4 per record (started: 1089.4), input 104599, uncached 6355 per record
+    first token mean 2.55 s (all started, unfinished counted to the end of the grace: 2.55), latency mean 11.83 s, lanes / rate - latency = 34.8 s
+    started / window 2.060 req/s; records / (window + 40) 1.971; tokens / (window + 40) = 2139.7 tok/s = 107.0 per GPU; tokens / (window + 30) = 108.1 per GPU; TPOT p50 9.10, first token p50 1.25 p90 5.31, per card 1.18
+96 lanes k=1 seed 5: 1 PP4, 96 lanes, window 900 s: started 1615, records 1611 (last one ends at 928 s), output tokens of the records 1660329 = 1030.6 per record (started: 1052.4), input 116541, uncached 7406 per record
+    first token mean 3.38 s (all started, unfinished counted to the end of the grace: 3.40), latency mean 12.09 s, lanes / rate - latency = 41.4 s
+    started / window 1.794 req/s; records / (window + 40) 1.714; tokens / (window + 40) = 1766.3 tok/s = 88.3 per GPU; tokens / (window + 30) = 89.3 per GPU; TPOT p50 9.01, first token p50 1.24 p90 8.44, per card 0.97
+96 lanes k=1 seed 6: 1 PP4, 96 lanes, window 900 s: started 1639, records 1635 (last one ends at 930 s), output tokens of the records 1731191 = 1058.8 per record (started: 1083.6), input 132746, uncached 6089 per record
+    first token mean 2.97 s (all started, unfinished counted to the end of the grace: 3.00), latency mean 11.86 s, lanes / rate - latency = 40.9 s
+    started / window 1.821 req/s; records / (window + 40) 1.739; tokens / (window + 40) = 1841.7 tok/s = 92.1 per GPU; tokens / (window + 30) = 93.1 per GPU; TPOT p50 8.99, first token p50 1.24 p90 5.23, per card 1.01
+96 lanes k=1 seed 7: 1 PP4, 96 lanes, window 900 s: started 1936, records 1931 (last one ends at 929 s), output tokens of the records 1974421 = 1022.5 per record (started: 1041.0), input 120657, uncached 5934 per record
+    first token mean 2.71 s (all started, unfinished counted to the end of the grace: 2.72), latency mean 11.37 s, lanes / rate - latency = 33.3 s
+    started / window 2.151 req/s; records / (window + 40) 2.054; tokens / (window + 40) = 2100.4 tok/s = 105.0 per GPU; tokens / (window + 30) = 106.2 per GPU; TPOT p50 9.14, first token p50 1.24 p90 5.22, per card 1.16
+240 lanes k=1 seed 20260707: 2 PP4, 240 lanes, window 900 s: started 4494, records 4477 (last one ends at 928 s), output tokens of the records 4196514 = 937.3 per record (started: 966.5), input 126911, uncached 6212 per record
+    first token mean 3.22 s (all started, unfinished counted to the end of the grace: 3.23), latency mean 12.34 s, lanes / rate - latency = 35.7 s
+    started / window 4.993 req/s; records / (window + 40) 4.763; tokens / (window + 40) = 4464.4 tok/s = 186.0 per GPU; tokens / (window + 30) = 188.0 per GPU; TPOT p50 10.32, first token p50 1.25 p90 7.21, per card 2.82
+240 lanes k=1 seed 1: 2 PP4, 240 lanes, window 900 s: started 4232, records 4219 (last one ends at 930 s), output tokens of the records 4120641 = 976.7 per record (started: 1011.8), input 111352, uncached 6128 per record
+    first token mean 2.78 s (all started, unfinished counted to the end of the grace: 2.78), latency mean 12.13 s, lanes / rate - latency = 38.9 s
+    started / window 4.702 req/s; records / (window + 40) 4.488; tokens / (window + 40) = 4383.7 tok/s = 182.7 per GPU; tokens / (window + 30) = 184.6 per GPU; TPOT p50 10.23, first token p50 1.24 p90 5.55, per card 2.77
+240 lanes k=1 seed 2: 2 PP4, 240 lanes, window 900 s: started 4229, records 4217 (last one ends at 928 s), output tokens of the records 4343192 = 1029.9 per record (started: 1056.4), input 119776, uncached 5969 per record
+    first token mean 2.71 s (all started, unfinished counted to the end of the grace: 2.71), latency mean 12.60 s, lanes / rate - latency = 38.5 s
+    started / window 4.699 req/s; records / (window + 40) 4.486; tokens / (window + 40) = 4620.4 tok/s = 192.5 per GPU; tokens / (window + 30) = 194.6 per GPU; TPOT p50 10.26, first token p50 1.26 p90 5.59, per card 2.90
+240 lanes k=1 seed 3: 2 PP4, 240 lanes, window 900 s: started 4258, records 4242 (last one ends at 928 s), output tokens of the records 4233396 = 998.0 per record (started: 1024.7), input 112348, uncached 6181 per record
+    first token mean 3.06 s (all started, unfinished counted to the end of the grace: 3.06), latency mean 12.66 s, lanes / rate - latency = 38.1 s
+    started / window 4.731 req/s; records / (window + 40) 4.513; tokens / (window + 40) = 4503.6 tok/s = 187.7 per GPU; tokens / (window + 30) = 189.7 per GPU; TPOT p50 10.25, first token p50 1.26 p90 6.18, per card 2.82
+240 lanes k=1 seed 4: 2 PP4, 240 lanes, window 900 s: started 4531, records 4515 (last one ends at 928 s), output tokens of the records 4252982 = 942.0 per record (started: 979.8), input 113092, uncached 6233 per record
+    first token mean 3.10 s (all started, unfinished counted to the end of the grace: 3.11), latency mean 12.24 s, lanes / rate - latency = 35.4 s
+    started / window 5.034 req/s; records / (window + 40) 4.803; tokens / (window + 40) = 4524.4 tok/s = 188.5 per GPU; tokens / (window + 30) = 190.5 per GPU; TPOT p50 10.34, first token p50 1.26 p90 6.62, per card 2.91
+240 lanes k=1 seed 5: 2 PP4, 240 lanes, window 900 s: started 4243, records 4226 (last one ends at 926 s), output tokens of the records 3993429 = 945.0 per record (started: 980.4), input 127088, uncached 6303 per record
+    first token mean 3.26 s (all started, unfinished counted to the end of the grace: 3.26), latency mean 12.31 s, lanes / rate - latency = 38.6 s
+    started / window 4.714 req/s; records / (window + 40) 4.496; tokens / (window + 40) = 4248.3 tok/s = 177.0 per GPU; tokens / (window + 30) = 178.9 per GPU; TPOT p50 10.24, first token p50 1.28 p90 7.21, per card 2.67
+240 lanes k=1 seed 6: 2 PP4, 240 lanes, window 900 s: started 4526, records 4514 (last one ends at 930 s), output tokens of the records 4490423 = 994.8 per record (started: 1021.6), input 121826, uncached 5804 per record
+    first token mean 3.04 s (all started, unfinished counted to the end of the grace: 3.04), latency mean 12.72 s, lanes / rate - latency = 35.0 s
+    started / window 5.029 req/s; records / (window + 40) 4.802; tokens / (window + 40) = 4777.0 tok/s = 199.0 per GPU; tokens / (window + 30) = 201.2 per GPU; TPOT p50 10.36, first token p50 1.25 p90 5.89, per card 3.04
+240 lanes k=1 seed 7: 2 PP4, 240 lanes, window 900 s: started 4159, records 4148 (last one ends at 929 s), output tokens of the records 4104528 = 989.5 per record (started: 1012.5), input 122958, uncached 5415 per record
+    first token mean 2.40 s (all started, unfinished counted to the end of the grace: 2.40), latency mean 11.78 s, lanes / rate - latency = 40.2 s
+    started / window 4.621 req/s; records / (window + 40) 4.413; tokens / (window + 40) = 4366.5 tok/s = 181.9 per GPU; tokens / (window + 30) = 183.9 per GPU; TPOT p50 10.18, first token p50 1.24 p90 4.78, per card 2.70
+
+# the windows' acceptance at 816, 304 and 96 lanes (k=2 for the last two; k=1 is above)
+816 lanes, windows' acceptance k=1: 4 PP4, 816 lanes, window 3600 s: started 43519, records 43466 (last one ends at 3629 s), output tokens of the records 44634554 = 1026.9 per record (started: 1038.1), input 132435, uncached 6428 per record
+    first token mean 4.83 s (all started, unfinished counted to the end of the grace: 4.87), latency mean 17.89 s, lanes / rate - latency = 49.6 s
+    started / window 12.089 req/s; records / (window + 40) 11.941; tokens / (window + 40) = 12262.2 tok/s = 383.2 per GPU; tokens / (window + 30) = 384.3 per GPU; TPOT p50 13.55, first token p50 1.42 p90 10.19, per card 9.87
+816 lanes, windows' acceptance k=2: 4 PP4, 816 lanes, window 3600 s: started 43555, records 43497 (last one ends at 3630 s), output tokens of the records 44654877 = 1026.6 per record (started: 1039.3), input 132601, uncached 6462 per record
+    first token mean 4.95 s (all started, unfinished counted to the end of the grace: 4.97), latency mean 17.91 s, lanes / rate - latency = 49.5 s
+    started / window 12.099 req/s; records / (window + 40) 11.950; tokens / (window + 40) = 12267.8 tok/s = 383.4 per GPU; tokens / (window + 30) = 384.4 per GPU; TPOT p50 13.39, first token p50 1.45 p90 10.49, per card 9.82
+304 lanes, windows' acceptance k=2: 2 PP4, 304 lanes, window 900 s: started 5005, records 4989 (last one ends at 929 s), output tokens of the records 4868463 = 975.8 per record (started: 1024.1), input 134253, uncached 6537 per record
+    first token mean 3.85 s (all started, unfinished counted to the end of the grace: 3.85), latency mean 13.49 s, lanes / rate - latency = 41.2 s
+    started / window 5.561 req/s; records / (window + 40) 5.307; tokens / (window + 40) = 5179.2 tok/s = 215.8 per GPU; tokens / (window + 30) = 218.1 per GPU; TPOT p50 10.45, first token p50 1.26 p90 8.59, per card 3.36
+96 lanes, windows' acceptance k=2: 1 PP4, 96 lanes, window 900 s: started 1585, records 1582 (last one ends at 927 s), output tokens of the records 1696412 = 1072.3 per record (started: 1086.6), input 122721, uncached 7048 per record
+    first token mean 3.29 s (all started, unfinished counted to the end of the grace: 3.31), latency mean 12.25 s, lanes / rate - latency = 42.3 s
+    started / window 1.761 req/s; records / (window + 40) 1.683; tokens / (window + 40) = 1804.7 tok/s = 90.2 per GPU; tokens / (window + 30) = 91.2 per GPU; TPOT p50 8.92, first token p50 1.27 p90 7.57, per card 0.98
