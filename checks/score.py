@@ -7,6 +7,7 @@
 # predictions.json (written BEFORE the run, see cases/_template/predictions.json):
 #   registered_at  "YYYY-MM-DD HH:MM"
 #   sla            {"tpot_ms": 12, "ttft_s": 20, "tolerance": 0.05}
+#                  "tpot_ms": null for a tier that has no TPOT target (e.g. "as fast as it goes"); the TPOT limit is then skipped
 #   point          free text or object: which ratio, how many lanes, how many GPUs
 #   predicted      {"per_gpu": .., "tpot_ms": .., "ttft_s": ..}       tpot / ttft in the statistic the SLA uses
 #                  a method that gives no first-token number at this point writes "ttft_s": null and
@@ -68,18 +69,18 @@ def main():
         rule("预测先登记", t_reg <= t_run, f"登记 {p['registered_at']}，开跑 {m['run_started_at']}")
 
     # 2. does the measured point meet the SLA (the tolerance applies to the measured TPOT only)
-    tpot_limit = sla["tpot_ms"] * (1 + tol)
-    m_tpot_ok = m["tpot_ms"] <= tpot_limit
+    tpot_limit = sla["tpot_ms"] * (1 + tol) if sla.get("tpot_ms") is not None else None
+    m_tpot_ok = tpot_limit is None or m["tpot_ms"] <= tpot_limit
     m_ttft_ok = m["ttft_s"] <= sla["ttft_s"]
     m_err_ok = m.get("errors", 0) == 0
     m_ok = m_tpot_ok and m_ttft_ok and m_err_ok
     print(f"实测点{'达标' if m_ok else '不达标'}："
-          f"TPOT {m['tpot_ms']:.2f} ms（上限 {tpot_limit:.2f}）{'过' if m_tpot_ok else '不过'}；"
+          f"TPOT {m['tpot_ms']:.2f} ms" + ("（这一档没有 TPOT 目标）；" if tpot_limit is None else f"（上限 {tpot_limit:.2f}）{'过' if m_tpot_ok else '不过'}；") +
           f"首 token {m['ttft_s']:.2f} s（上限 {sla['ttft_s']}）{'过' if m_ttft_ok else '不过'}；"
           f"失败请求 {m.get('errors', 0)} 个{'，过' if m_err_ok else '，不过'}")
 
     # 3. the prediction's own verdict uses the target itself, and must agree with the measurement on first token
-    p_tpot_ok = pred.get("tpot_ms") is None or pred["tpot_ms"] <= sla["tpot_ms"] * (1 + 1e-9)
+    p_tpot_ok = pred.get("tpot_ms") is None or sla.get("tpot_ms") is None or pred["tpot_ms"] <= sla["tpot_ms"] * (1 + 1e-9)
     if pred.get("ttft_s") is None:
         if "ttft_pass" not in pred:
             print("predicted.ttft_s 是空的，又没有 ttft_pass")

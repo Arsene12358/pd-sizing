@@ -1,0 +1,21 @@
+{
+ "run_started_at": "2026-11-29 00:32",
+ "point": "1 PP4 + 1 DEP16 (20 GPUs), 96 lanes, 928.6 s, 1,748 requests",
+ "per_gpu": 98.39,
+ "tpot_ms": 9.0,
+ "ttft_s": 4.178,
+ "errors": 0,
+ "extra": {
+  "out_tok_s": 1967.79,
+  "request_rate": 1.88,
+  "ttft_p50_s": 1.437,
+  "tpot_p90_ms": 10.96,
+  "cache_read_pct": 94.01
+ },
+ "intermediate": {
+  "uncached_per_request": 6982,
+  "prefill_tok_s_per_engine": 13201,
+  "decoding_per_card": 1.03
+ },
+ "source": "aiperf's own summary of the profiling window, as the end-to-end side saved it; intermediate values from the router's load samples and the engine logs over the same window"
+}
