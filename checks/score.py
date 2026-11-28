@@ -9,6 +9,10 @@
 #   sla            {"tpot_ms": 12, "ttft_s": 20, "tolerance": 0.05}
 #   point          free text or object: which ratio, how many lanes, how many GPUs
 #   predicted      {"per_gpu": .., "tpot_ms": .., "ttft_s": ..}       tpot / ttft in the statistic the SLA uses
+#                  a method that gives no first-token number at this point writes "ttft_s": null and
+#                  "ttft_pass": true / false (its verdict); the 30 % rule is then skipped
+#   blind_note     optional text: the result already existed, but whoever made the prediction had not seen it
+#                  (say how that was ensured); replaces the "registered before the run" rule
 #   intermediate   optional {"name": value, ...}, e.g. uncached tokens per request, token rate per prefill engine
 # measured.json (written AFTER the run):
 #   run_started_at "YYYY-MM-DD HH:MM"
@@ -56,7 +60,9 @@ def main():
 
     # 1. the prediction was registered before the run
     t_reg, t_run = when(p.get("registered_at")), when(m.get("run_started_at"))
-    if t_reg is None or t_run is None:
+    if p.get("blind_note"):
+        rule("预测先登记", True, "结果先有，但做预测的人没看过：" + p["blind_note"])
+    elif t_reg is None or t_run is None:
         rule("预测先登记", False, "缺登记时间或开跑时间")
     else:
         rule("预测先登记", t_reg <= t_run, f"登记 {p['registered_at']}，开跑 {m['run_started_at']}")
@@ -73,8 +79,14 @@ def main():
           f"失败请求 {m.get('errors', 0)} 个{'，过' if m_err_ok else '，不过'}")
 
     # 3. the prediction's own verdict uses the target itself, and must agree with the measurement on first token
-    p_tpot_ok = pred["tpot_ms"] <= sla["tpot_ms"] * (1 + 1e-9)
-    p_ttft_ok = pred["ttft_s"] <= sla["ttft_s"]
+    p_tpot_ok = pred.get("tpot_ms") is None or pred["tpot_ms"] <= sla["tpot_ms"] * (1 + 1e-9)
+    if pred.get("ttft_s") is None:
+        if "ttft_pass" not in pred:
+            print("predicted.ttft_s 是空的，又没有 ttft_pass")
+            return 2
+        p_ttft_ok = bool(pred["ttft_pass"])
+    else:
+        p_ttft_ok = pred["ttft_s"] <= sla["ttft_s"]
     rule("首 token 的达标判断一致", p_ttft_ok == m_ttft_ok,
          f"预测{'达标' if p_ttft_ok else '不达标'}，实测{'达标' if m_ttft_ok else '不达标'}")
     if not p_tpot_ok:
@@ -83,6 +95,9 @@ def main():
     # 4. numbers
     for name, key, limit in (("每 GPU 吞吐", "per_gpu", LIMIT_TPUT), ("TPOT", "tpot_ms", LIMIT_TPOT),
                              ("首 token", "ttft_s", LIMIT_TTFT)):
+        if pred.get(key) is None:
+            rows.append(("没有数", f"{name}偏差在 ±{limit:.0%} 内", "预测没有给出这个数，跳过"))
+            continue
         d = dev(pred[key], m[key])
         rule(f"{name}偏差在 ±{limit:.0%} 内", abs(d) <= limit,
              f"预测 {pred[key]:g}，实测 {m[key]:g}，{d:+.1%}")

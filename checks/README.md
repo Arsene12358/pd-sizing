@@ -16,6 +16,8 @@ python3 checks/score.py predictions.json measured.json
 
 它查五条：预测是不是先登记的；首 token 达不达标的判断和实测一不一致；每 GPU 吞吐、TPOT 的偏差在不在 10 % 以内；首 token 的偏差在不在 30 % 以内。中间量只列偏差，不设限，用来看该回哪个阶段去修。
 
+两种特殊情况。结果先有、但做预测的人没看过它时，在 `predictions.json` 里加一项 `blind_note` 说明是怎么保证的，它就代替“先登记”这一条。方法在这个点上给不出首 token 的数时（比如公式在 P 超过饱和的点上），`ttft_s` 填 null，再加一项 `ttft_pass` 写它判的是达标还是不达标。
+
 它不判配比对不对。那要看选点上是谁先到头，见 [阶段 5](../stages/5_validation.md)。
 
 例子，15 ms 档 1,092 路那个点（预测达标，实测首 token 超时）：
