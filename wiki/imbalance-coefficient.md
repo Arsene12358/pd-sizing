@@ -36,4 +36,4 @@ RTX 6000D，D 是 16 张卡，旧栈（接受长度固定 3.45）：平均每卡
 
 ## 依据和状态
 
-`../cases/6000d-glm53/results/dsk16/`、`../cases/6000d-glm53/results/dsm16/`（旧栈），`../cases/6000d-glm53/results/rounds/newstack_20261128/decode_step_curve_final.json`（新栈，五批不齐的）。旧栈上和端到端比过，TPOT 仍低 4 % 到 6 %。新栈上和两个端到端点比过（96 路和 304 路，每卡 1 到 3.4 个请求），每一步的时间差在 2 % 以内。每卡 10 个以上只有 15 ms 档的一次中途读数：TPOT 比回放高 5 % 到 6 %，原因没有查。
+`../cases/6000d-glm53/results/dsk16/`、`../cases/6000d-glm53/results/dsm16/`（旧栈），`../cases/6000d-glm53/results/rounds/newstack_20261128/decode_step_curve_final.json`（新栈，五批不齐的）。旧栈上和端到端比过，TPOT 仍低 4 % 到 6 %。新栈上和两个端到端点比过（96 路和 304 路，每卡 1 到 3.4 个请求），每一步的时间差在 2 % 以内。卡之间有多不齐，回放和实测也对得上：最忙的卡比平均多 1.41 个（回放 1.56）和 2.40 个（回放 2.72）。每卡 10 个左右时每一步实测高 6.5 %，那不是这一项的事，见 [条目](decode-step-slower-end-to-end.md)。
