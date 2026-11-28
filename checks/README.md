@@ -4,7 +4,7 @@
 
 ## score.py：给一个实测点打分
 
-按入口页“怎样算做成了”里的数，把登记的预测和实测逐条比：
+有人跑了端到端以后用。按入口页“这个结果以后会被怎样检验”里的数，把登记的预测和实测逐条比：
 
 ```
 python3 checks/score.py predictions.json measured.json
@@ -18,7 +18,7 @@ python3 checks/score.py predictions.json measured.json
 
 两种特殊情况。结果先有、但做预测的人没看过它时，在 `predictions.json` 里加一项 `blind_note` 说明是怎么保证的，它就代替“先登记”这一条。方法在这个点上给不出首 token 的数时（比如公式在 P 超过饱和的点上），`ttft_s` 填 null，再加一项 `ttft_pass` 写它判的是达标还是不达标。
 
-它不判配比对不对。那要看选点上是谁先到头，见 [阶段 5](../stages/5_validation.md)。
+它不判配比对不对。那要用相邻配比的上界来确认，见 [条目](../wiki/ratio-check-two-bounds.md)。
 
 例子，15 ms 档 1,092 路那个点（预测达标，实测首 token 超时）：
 
@@ -52,3 +52,11 @@ python3 checks/compare_levels.py measured.json modeled.json
 ## 还没写的
 
 每个阶段产出的检查：阶段 1 的请求构成、阶段 2 的吞吐表有没有压到头、阶段 3 的曲线有没有盖住目标 TPOT、阶段 4 的出处表全不全。
+
+## wiki_lint.py：查条目的格式和页面之间的链接
+
+```
+python3 checks/wiki_lint.py
+```
+
+它查两件事：`wiki/` 里每个条目有没有标题、三个分数和固定的六项，有没有列在索引里；入口页、方法页、阶段页和条目里的链接是不是都指向存在的文件。新增或改了条目以后跑一遍。它不查内容对不对。

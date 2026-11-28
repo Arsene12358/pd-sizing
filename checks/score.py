@@ -114,7 +114,7 @@ def main():
         for k in sorted(common, key=lambda k: -abs(dev(pi[k], mi[k]))):
             print(f"  {k}: 预测 {pi[k]:g}，实测 {mi[k]:g}，{dev(pi[k], mi[k]):+.1%}")
 
-    print("配比对不对不在这里判：看选点上是谁先到头，见 stages/5_validation.md。")
+    print("配比对不对不在这里判：看选点上是谁先到头，用相邻配比的上界来确认，见 wiki/ratio-check-two-bounds.md。")
     print("结论：" + ("这个点的预测合格" if ok else "这个点的预测不合格"))
     return 0 if ok else 1
 
