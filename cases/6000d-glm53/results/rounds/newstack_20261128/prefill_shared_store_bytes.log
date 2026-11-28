@@ -1,0 +1,9 @@
+L3 boot 23:18:10 | store disk bytes store node a: 0 store node b: 0 | Mem Storage: 32.00 KB / 128.00 GB (0.0%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 0 B / 4.00 TB | Keys: 8 (soft-pinned: 0) 
+L3 warm 23:32:49 | store disk bytes store node a: 148260342864 store node b: 152800837337 | Mem Storage: 114.24 GB / 128.00 GB (89.3%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 279.99 GB / 4.00 TB | Keys: 1337400 (soft-pinned: 0) 
+L3 f4 23:33:59 | store disk bytes store node a: 176055194812 store node b: 176586523199 | Mem Storage: 96.21 GB / 128.00 GB (75.2%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 328.01 GB / 4.00 TB | Keys: 1394473 (soft-pinned: 0) 
+L3 f6 23:35:05 | store disk bytes store node a: 202671536255 store node b: 203122253541 | Mem Storage: 70.33 GB / 128.00 GB (54.9%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 377.23 GB / 4.00 TB | Keys: 1456225 (soft-pinned: 0) 
+L3 f8 23:36:16 | store disk bytes store node a: 242801844869 store node b: 244047368492 | Mem Storage: 91.62 GB / 128.00 GB (71.6%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 442.28 GB / 4.00 TB | Keys: 1532622 (soft-pinned: 0) 
+L3 f12 23:37:37 | store disk bytes store node a: 292109070651 store node b: 283638752023 | Mem Storage: 98.51 GB / 128.00 GB (77.0%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 532.69 GB / 4.00 TB | Keys: 1630521 (soft-pinned: 0) 
+L3 f20 23:39:08 | store disk bytes store node a: 355474757521 store node b: 341940493796 | Mem Storage: 97.65 GB / 128.00 GB (76.3%) | NVMe-oF SSD: 0 B / 0 B | SSD Storage: 644.67 GB / 4.00 TB | Keys: 1746607 (soft-pinned: 0) 
+LOG store-engine-a |      40 HiCache storage prefetch reissue cap reached req;      6 HiCache host token capacity from ;      4 Removing stale PyTorch extension lock;      4 HiCache ;
+LOG store-engine-b |      60 HiCache storage prefetch reissue cap reached req;      6 HiCache host token capacity from ;      4 Removing stale PyTorch extension lock;      4 HiCache ;

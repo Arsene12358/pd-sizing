@@ -1,0 +1,10 @@
+ENGINE pp4-f4 store-engine-a 15:33:08 15:33:53 | forwards 208 = 4.62 per s; new tokens 550784 = 12240 per s, 2648 per forward; sequences per forward 1.18; queue 0.9 running 0.0 inflight 1.7
+ENGINE pp4-f4 store-engine-b 15:33:08 15:33:53 | forwards 218 = 4.84 per s; new tokens 634624 = 14103 per s, 2911 per forward; sequences per forward 1.15; queue 1.1 running 0.0 inflight 1.6
+ENGINE pp4-f6 store-engine-a 15:34:18 15:35:03 | forwards 256 = 5.69 per s; new tokens 740672 = 16459 per s, 2893 per forward; sequences per forward 1.27; queue 1.8 running 0.0 inflight 2.2
+ENGINE pp4-f6 store-engine-b 15:34:18 15:35:03 | forwards 262 = 5.82 per s; new tokens 726080 = 16135 per s, 2771 per forward; sequences per forward 1.26; queue 1.8 running 0.0 inflight 2.2
+ENGINE pp4-f8 store-engine-a 15:35:24 15:36:09 | forwards 287 = 6.38 per s; new tokens 883648 = 19637 per s, 3079 per forward; sequences per forward 1.36; queue 3.0 running 0.0 inflight 2.5
+ENGINE pp4-f8 store-engine-b 15:35:24 15:36:09 | forwards 266 = 5.91 per s; new tokens 788800 = 17529 per s, 2965 per forward; sequences per forward 1.43; queue 2.6 running 0.0 inflight 2.8
+ENGINE pp4-f12 store-engine-a 15:36:35 15:37:20 | forwards 302 = 6.71 per s; new tokens 967872 = 21508 per s, 3205 per forward; sequences per forward 1.54; queue 5.3 running 0.0 inflight 3.5
+ENGINE pp4-f12 store-engine-b 15:36:35 15:37:20 | forwards 300 = 6.67 per s; new tokens 918336 = 20407 per s, 3061 per forward; sequences per forward 1.61; queue 4.9 running 0.0 inflight 3.6
+ENGINE pp4-f20 store-engine-a 15:37:57 15:38:42 | forwards 291 = 6.47 per s; new tokens 980800 = 21796 per s, 3370 per forward; sequences per forward 1.84; queue 10.6 running 0.0 inflight 5.0
+ENGINE pp4-f20 store-engine-b 15:37:57 15:38:42 | forwards 292 = 6.49 per s; new tokens 978112 = 21736 per s, 3350 per forward; sequences per forward 1.75; queue 11.5 running 0.0 inflight 4.4

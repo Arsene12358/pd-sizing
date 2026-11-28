@@ -54,6 +54,7 @@
 | [吞吐以引擎自己的计数为准](engine-count-not-client-count.md) | 4 · 1 · 1 | 通用 |
 | [P 的计算时间和固定延迟分开](prefill-fixed-delay-separate.md) | 4 · 2 · 2 | 要预测首 token 时 |
 | [P 能用到多满没有干净的门槛](prefill-headroom-no-threshold.md) | 4 · 5 · 1，验证要 4 | 通用 |
+| [缓存多挂一层也会拖慢 P，要重压](cache-tier-costs-prefill.md) | 4 · 1 · 3 | P 的缓存配置变了 |
 
 ### 阶段 3：D 单压
 
@@ -105,6 +106,7 @@
 | 算出来的 TPOT 比别处看到的低 | [不齐的系数](imbalance-coefficient.md) · [接受长度量两个数](acceptance-two-numbers.md) · [曲线平的时候](flat-curve-amplifies-error.md) |
 | 公式和回放选了不同的配比 | [两个都登记](two-methods-disagree.md) · [先扫敏感性](sensitivity-scan.md) |
 | 选点在 P 的上限附近，首 token 忽好忽坏 | [P 能用到多满](prefill-headroom-no-threshold.md) · [首 token 的数值](first-token-value.md) · [多跑几个种子](seeds-at-few-lanes.md) |
+| 加了一层缓存，命中率升了，吞吐没升 | [缓存多挂一层也会拖慢 P](cache-tier-costs-prefill.md) · [多了一层共享存储](third-tier-retention.md) |
 | 命中率不知道取多少 | [命中率的取法](hit-rate-how-to-take.md) · [缓存放不放得下](cache-capacity-check.md) · [多了一层共享存储](third-tier-retention.md) |
 | 模型和参照的总数对得上，心里没底 | [按类别比](compare-by-class.md) · [拿单压自查](self-check-against-single-stress.md) |
 | 同一条命令两次算出不同的预测 | [配置和代码版本](model-config-equals-deployed.md) |
@@ -120,6 +122,7 @@
 | 通用 | [需求按客户端实际发出去的请求算](demand-from-sent-requests.md) · [客户端的规则对着源码逐条写](client-rules-from-source.md) · [请求的构成随路数变，每档各算一遍](per-level-request-mix.md) · [路数少的时候多跑几个种子](seeds-at-few-lanes.md) · [命中率有几种取法](hit-rate-how-to-take.md) · [P 的能力按每秒现算多少 token 记](prefill-capacity-in-tokens.md) · [P 单压的请求集从回放里抽，抽够数](prefill-request-set-from-workload.md) · [吞吐以引擎自己的计数为准](engine-count-not-client-count.md) · [P 能用到多满没有干净的门槛](prefill-headroom-no-threshold.md) · [上下文长度取自负载](decode-context-from-workload.md) · [D 有两个上限；选点落在曲线外要标出来](decode-two-limits.md) · [只取每卡正好 b 个都在解码的那一段](read-steps-at-exact-count.md) · [SLA 的判定口径事先定死](sla-definition-first.md) · [多配一台 P 值不值，看 GPU 多了多少](extra-prefill-engine-worth.md) · [先用公式算一遍](formula-first.md) · [先扫一遍敏感性](sensitivity-scan.md) · [带模型的回放：代价和限度](replay-cost-and-limits.md) · [两种方法配比不同时，两个都登记](two-methods-disagree.md) · [模型先拿单压自己的数据核对](self-check-against-single-stress.md) · [用相邻两种配比的上界来确认配比](ratio-check-two-bounds.md) · [模型里的配置从启动日志读](model-config-equals-deployed.md) · [新脚本先用最小的一档跑通](dry-run-new-scripts.md) · [每一档的启动参数、命令行和种子跟结果放在一起](keep-run-records.md) · [跑单压时丢过机时的四件事](stress-run-pitfalls.md) |
 | D 的各张卡同步走步 | [不齐的系数](imbalance-coefficient.md) |
 | P 的缓存有第三层 | [缓存多了一层共享存储时，能留多久按字节算](third-tier-retention.md) |
+| P 的缓存配置变了 | [缓存多挂一层也会拖慢 P，要重压](cache-tier-costs-prefill.md) |
 | 目标低于 D 的下限，或只说要最快 | [要一档“最快能到多少”时怎么选点](fastest-tier-how-to-pick.md) |
 | 上下文长，缓存有限 | [缓存放不放得下要单独查](cache-capacity-check.md) |
 | 取决于你的 D 的曲线 | [D 的曲线平的时候，TPOT 的偏差会放大](flat-curve-amplifies-error.md) |
