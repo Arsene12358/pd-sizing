@@ -1,5 +1,6 @@
 {
   "registered_at": "",
+  "model_code": "",
   "sla": {"tpot_ms": null, "ttft_s": null, "tolerance": 0.05},
   "point": "",
   "predicted": {"per_gpu": null, "tpot_ms": null, "ttft_s": null},
