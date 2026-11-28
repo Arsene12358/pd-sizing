@@ -1,0 +1,104 @@
+## grid_a.txt：回放网格，第一批（共享存储按时间留 40 分钟的旧模型）
+main 40min                   2 PP4   256 lanes:  186.2 /GPU, rate  4.42, TPOT p50  9.62 p90 11.68, first token p50  1.18 p90   4.63 (margin +13.6 %), per card  2.63, uncached  6240, hit 0.9580, P load 0.549, store reads 0.4 %
+main 40min                   2 PP4   288 lanes:  209.0 /GPU, rate  5.05, TPOT p50  9.79 p90 11.89, first token p50  1.19 p90   4.84 (margin +13.4 %), per card  3.00, uncached  6095, hit 0.9583, P load 0.612, store reads 0.4 %
+main 40min                   2 PP4   320 lanes:  225.6 /GPU, rate  5.49, TPOT p50  9.91 p90 11.97, first token p50  1.21 p90   5.74 (margin +11.5 %), per card  3.28, uncached  6158, hit 0.9552, P load 0.673, store reads 0.5 %
+main 40min                   1 PP4   208 lanes:  174.7 /GPU, rate  3.30, TPOT p50  9.36 p90 11.30, first token p50  1.42 p90  13.52 (margin  +4.4 %), per card  1.99, uncached  6627, hit 0.9536, P load 0.871, store reads 0.2 %
+main 40min                   3 PP4   320 lanes:  196.4 /GPU, rate  5.55, TPOT p50  9.88 p90 11.97, first token p50  1.15 p90   3.68 (margin +15.4 %), per card  3.33, uncached  6015, hit 0.9563, P load 0.444, store reads 0.5 %
+main 40min                   4 PP4   896 lanes:  426.7 /GPU, rate 13.57, TPOT p50 13.42 p90 16.42, first token p50  1.36 p90  10.11 (margin  +6.4 %), per card 11.19, uncached  6659, hit 0.9494, P load 0.900, store reads 0.9 %
+main 40min                   4 PP4   960 lanes:  444.2 /GPU, rate 14.23, TPOT p50 13.83 p90 16.87, first token p50  1.49 p90  11.04 (margin  +6.1 %), per card 11.96, uncached  6730, hit 0.9488, P load 0.954, store reads 0.9 %
+main 40min                   4 PP4  1024 lanes:  448.3 /GPU, rate 14.41, TPOT p50 14.24 p90 17.44, first token p50  2.19 p90  22.83 (margin  -1.5 %), per card 12.39, uncached  7008, hit 0.9464, P load 1.005, store reads 1.0 %
+main 40min                   3 PP4   704 lanes:  397.2 /GPU, rate 11.21, TPOT p50 12.07 p90 14.64, first token p50  1.43 p90   9.76 (margin  +7.7 %), per card  8.18, uncached  6477, hit 0.9508, P load 0.964, store reads 0.9 %
+
+## grid_b.txt：回放网格，第二批（同上）
+main 40min                   2 PP4   336 lanes:  241.3 /GPU, rate  5.86, TPOT p50 10.01 p90 12.09, first token p50  1.22 p90   6.06 (margin +11.1 %), per card  3.53, uncached  6196, hit 0.9544, P load 0.723, store reads 0.4 %
+main 40min                   2 PP4   352 lanes:  251.0 /GPU, rate  6.12, TPOT p50 10.07 p90 12.17, first token p50  1.23 p90   6.51 (margin +10.4 %), per card  3.71, uncached  6317, hit 0.9523, P load 0.770, store reads 0.4 %
+main 40min                   2 PP4   368 lanes:  264.3 /GPU, rate  6.37, TPOT p50 10.21 p90 12.33, first token p50  1.24 p90   6.99 (margin +10.2 %), per card  3.95, uncached  6332, hit 0.9517, P load 0.803, store reads 0.4 %
+main 40min                   1 PP4   224 lanes:  185.6 /GPU, rate  3.50, TPOT p50  9.51 p90 11.49, first token p50  1.87 p90  18.41 (margin  +1.0 %), per card  2.14, uncached  6664, hit 0.9542, P load 0.930, store reads 0.3 %
+main 40min                   4 PP4   976 lanes:  435.8 /GPU, rate 14.11, TPOT p50 13.79 p90 16.76, first token p50  1.64 p90  19.00 (margin  +0.5 %), per card 11.69, uncached  6770, hit 0.9483, P load 0.951, store reads 1.0 %
+main 40min                   4 PP4   992 lanes:  449.5 /GPU, rate 14.42, TPOT p50 14.08 p90 17.16, first token p50  1.74 p90  15.00 (margin  +3.1 %), per card 12.33, uncached  6821, hit 0.9478, P load 0.980, store reads 1.0 %
+main 40min                   4 PP4  1008 lanes:  438.2 /GPU, rate 14.17, TPOT p50 14.00 p90 17.09, first token p50  2.18 p90  20.69 (margin  -0.4 %), per card 11.90, uncached  6959, hit 0.9468, P load 0.982, store reads 1.1 %
+main 40min                   3 PP4   736 lanes:  387.5 /GPU, rate 10.90, TPOT p50 12.17 p90 14.75, first token p50  2.04 p90  18.03 (margin  +1.2 %), per card  8.01, uncached  6680, hit 0.9491, P load 0.967, store reads 1.0 %
+main 40min                   3 PP4   768 lanes:  387.7 /GPU, rate 10.88, TPOT p50 12.26 p90 14.92, first token p50  2.20 p90  22.09 (margin  -1.2 %), per card  8.10, uncached  6757, hit 0.9485, P load 0.976, store reads 1.1 %
+main 40min                   1 PP4    44 lanes:   30.3 /GPU, rate  0.59, TPOT p50  8.23 p90  9.90, first token p50  0.99 p90   2.09 (margin +16.3 %), per card  0.30, uncached  5361, hit 0.9592, P load 0.126, store reads 0.0 %
+main 40min                   1 PP4    88 lanes:   97.6 /GPU, rate  1.94, TPOT p50  8.57 p90 10.35, first token p50  1.17 p90   5.01 (margin +17.8 %), per card  1.02, uncached  6278, hit 0.9492, P load 0.485, store reads 0.0 %
+main 40min                   1 PP4   132 lanes:  133.6 /GPU, rate  2.52, TPOT p50  8.95 p90 10.98, first token p50  1.24 p90  10.33 (margin  +8.0 %), per card  1.46, uncached  6263, hit 0.9495, P load 0.628, store reads 0.0 %
+main 40min                   1 PP4   176 lanes:  156.5 /GPU, rate  3.02, TPOT p50  9.08 p90 10.98, first token p50  1.23 p90   6.42 (margin +11.0 %), per card  1.73, uncached  6031, hit 0.9565, P load 0.724, store reads 0.1 %
+main 40min                   1 PP4   264 lanes:  176.6 /GPU, rate  3.52, TPOT p50  9.79 p90 11.87, first token p50 11.04 p90  55.70 (margin -18.2 %), per card  2.08, uncached  7281, hit 0.9479, P load 1.020, store reads 0.8 %
+main 40min                   2 PP4    88 lanes:   82.2 /GPU, rate  1.96, TPOT p50  8.57 p90 10.35, first token p50  1.07 p90   2.87 (margin +22.2 %), per card  1.03, uncached  6182, hit 0.9500, P load 0.241, store reads 0.5 %
+main 40min                   2 PP4   176 lanes:  132.5 /GPU, rate  3.08, TPOT p50  9.06 p90 10.96, first token p50  1.12 p90   3.16 (margin +16.7 %), per card  1.76, uncached  5814, hit 0.9581, P load 0.357, store reads 0.4 %
+
+## grid_c.txt：回放补点（同上；no tier = 没有共享存储）
+main 40min                   1 PP4    56 lanes:   43.8 /GPU, rate  0.80, TPOT p50  8.21 p90  9.90, first token p50  1.01 p90   2.10 (margin +17.8 %), per card  0.44, uncached  5212, hit 0.9635, P load 0.166, store reads 0.0 %
+main 40min                   1 PP4    64 lanes:   58.8 /GPU, rate  1.03, TPOT p50  8.25 p90  9.91, first token p50  1.09 p90   2.93 (margin +16.5 %), per card  0.59, uncached  6131, hit 0.9570, P load 0.251, store reads 0.0 %
+no tier                      4 PP4   800 lanes:  377.3 /GPU, rate 11.94, TPOT p50 12.57 p90 15.38, first token p50  1.36 p90  10.31 (margin  +6.5 %), per card  9.24, uncached  7469, hit 0.9438, P load 0.888, store reads 0.0 %
+no tier                      4 PP4   832 lanes:  374.2 /GPU, rate 11.87, TPOT p50 12.70 p90 15.54, first token p50  1.55 p90  17.17 (margin  +1.7 %), per card  9.25, uncached  7709, hit 0.9414, P load 0.911, store reads 0.0 %
+no tier                      4 PP4   864 lanes:  382.1 /GPU, rate 12.20, TPOT p50 12.91 p90 15.77, first token p50  2.13 p90  23.88 (margin  -2.1 %), per card  9.57, uncached  8019, hit 0.9387, P load 0.974, store reads 0.0 %
+main 40min                   4 PP4   800 lanes:  386.7 /GPU, rate 12.17, TPOT p50 12.53 p90 15.35, first token p50  1.24 p90   6.83 (margin  +9.1 %), per card  9.42, uncached  6515, hit 0.9512, P load 0.789, store reads 0.7 %
+main 40min                   4 PP4   832 lanes:  399.0 /GPU, rate 12.55, TPOT p50 12.74 p90 15.58, first token p50  1.25 p90   7.30 (margin  +8.8 %), per card  9.90, uncached  6573, hit 0.9506, P load 0.821, store reads 0.8 %
+no tier                      2 PP4   288 lanes:  208.0 /GPU, rate  5.01, TPOT p50  9.81 p90 11.93, first token p50  1.20 p90   6.16 (margin +11.0 %), per card  2.98, uncached  6634, hit 0.9546, P load 0.662, store reads 0.0 %
+kept for ever                2 PP4   320 lanes:  226.9 /GPU, rate  5.52, TPOT p50  9.90 p90 11.96, first token p50  1.20 p90   4.85 (margin +13.2 %), per card  3.30, uncached  5824, hit 0.9576, P load 0.640, store reads 0.6 %
+kept for ever                4 PP4   960 lanes:  456.7 /GPU, rate 14.61, TPOT p50 13.87 p90 16.93, first token p50  1.27 p90   7.01 (margin  +9.6 %), per card 12.36, uncached  5828, hit 0.9558, P load 0.848, store reads 1.3 %
+no tier                      1 PP4   176 lanes:  155.3 /GPU, rate  2.99, TPOT p50  9.08 p90 10.99, first token p50  1.24 p90   7.56 (margin  +9.7 %), per card  1.71, uncached  6322, hit 0.9545, P load 0.752, store reads 0.0 %
+kept for ever                1 PP4   176 lanes:  156.9 /GPU, rate  3.03, TPOT p50  9.08 p90 10.98, first token p50  1.22 p90   5.72 (margin +12.4 %), per card  1.74, uncached  5749, hit 0.9586, P load 0.693, store reads 0.3 %
+
+## sens.txt：回放扫敏感性（20 min / 40 min / 60 min / kept for ever 是按时间留的旧模型）
+acc x0.97                    2 PP4   288 lanes:  207.4 /GPU, rate  5.01, TPOT p50 10.11 p90 12.27, first token p50  1.19 p90   5.07 (margin +12.6 %), per card  3.08, uncached  6111, hit 0.9580, P load 0.610, store reads 0.4 %
+acc x0.97                    2 PP4   304 lanes:  215.0 /GPU, rate  5.22, TPOT p50 10.20 p90 12.37, first token p50  1.20 p90   5.37 (margin +12.1 %), per card  3.22, uncached  6135, hit 0.9575, P load 0.638, store reads 0.4 %
+acc x1.03                    2 PP4   336 lanes:  242.4 /GPU, rate  5.88, TPOT p50  9.70 p90 11.70, first token p50  1.22 p90   6.07 (margin +11.2 %), per card  3.43, uncached  6215, hit 0.9544, P load 0.727, store reads 0.5 %
+acc x1.03                    2 PP4   368 lanes:  265.1 /GPU, rate  6.38, TPOT p50  9.87 p90 11.90, first token p50  1.24 p90   7.53 (margin  +9.5 %), per card  3.83, uncached  6423, hit 0.9508, P load 0.817, store reads 0.5 %
+alpha 0.74                   2 PP4   336 lanes:  241.4 /GPU, rate  5.86, TPOT p50  9.92 p90 12.01, first token p50  1.22 p90   6.08 (margin +11.3 %), per card  3.49, uncached  6240, hit 0.9541, P load 0.728, store reads 0.5 %
+alpha 0.74                   2 PP4   368 lanes:  264.4 /GPU, rate  6.38, TPOT p50 10.09 p90 12.17, first token p50  1.24 p90   7.07 (margin +10.0 %), per card  3.91, uncached  6306, hit 0.9518, P load 0.801, store reads 0.5 %
+alpha 0.95                   2 PP4   320 lanes:  226.0 /GPU, rate  5.49, TPOT p50  9.93 p90 11.98, first token p50  1.21 p90   5.49 (margin +11.9 %), per card  3.29, uncached  6147, hit 0.9553, P load 0.672, store reads 0.5 %
+no tier                      2 PP4   320 lanes:  225.8 /GPU, rate  5.48, TPOT p50  9.92 p90 11.98, first token p50  1.22 p90   6.18 (margin +11.1 %), per card  3.28, uncached  6577, hit 0.9521, P load 0.718, store reads 0.0 %
+no tier                      1 PP4   208 lanes:  169.1 /GPU, rate  3.22, TPOT p50  9.41 p90 11.39, first token p50  1.79 p90  20.89 (margin  -0.5 %), per card  1.94, uncached  7256, hit 0.9489, P load 0.931, store reads 0.0 %
+no tier                      1 PP4   224 lanes:  162.6 /GPU, rate  3.17, TPOT p50  9.55 p90 11.59, first token p50  6.51 p90  40.11 (margin -11.1 %), per card  1.88, uncached  7879, hit 0.9444, P load 0.996, store reads 0.0 %
+kept for ever                1 PP4   240 lanes:  197.5 /GPU, rate  3.80, TPOT p50  9.64 p90 11.69, first token p50  2.26 p90  24.27 (margin  -2.4 %), per card  2.32, uncached  6063, hit 0.9583, P load 0.918, store reads 0.8 %
+kept for ever                1 PP4   256 lanes:  199.7 /GPU, rate  3.93, TPOT p50  9.70 p90 11.76, first token p50  2.88 p90  28.12 (margin  -4.5 %), per card  2.36, uncached  6104, hit 0.9580, P load 0.955, store reads 1.1 %
+20 min                       1 PP4   224 lanes:  175.6 /GPU, rate  3.39, TPOT p50  9.52 p90 11.53, first token p50  3.23 p90  24.96 (margin  -3.0 %), per card  2.06, uncached  7158, hit 0.9503, P load 0.968, store reads 0.1 %
+40 min + refresh             1 PP4   240 lanes:  189.1 /GPU, rate  3.64, TPOT p50  9.67 p90 11.68, first token p50  5.09 p90  28.93 (margin  -5.7 %), per card  2.23, uncached  6700, hit 0.9532, P load 0.972, store reads 0.5 %
+psat x0.94                   1 PP4   192 lanes:  164.1 /GPU, rate  3.17, TPOT p50  9.21 p90 11.09, first token p50  1.33 p90   8.78 (margin  +8.9 %), per card  1.84, uncached  6036, hit 0.9558, P load 0.810, store reads 0.1 %
+psat x0.94                   2 PP4   320 lanes:  225.5 /GPU, rate  5.48, TPOT p50  9.92 p90 12.01, first token p50  1.24 p90   6.08 (margin +11.2 %), per card  3.27, uncached  6225, hit 0.9547, P load 0.723, store reads 0.5 %
+psat x1.01                   1 PP4   240 lanes:  189.8 /GPU, rate  3.65, TPOT p50  9.67 p90 11.70, first token p50  4.85 p90  29.19 (margin  -5.8 %), per card  2.23, uncached  6803, hit 0.9525, P load 0.980, store reads 0.5 %
+no tier                      4 PP4   896 lanes:  365.9 /GPU, rate 11.73, TPOT p50 12.97 p90 15.90, first token p50  3.70 p90  37.98 (margin  -8.9 %), per card  9.23, uncached  8289, hit 0.9365, P load 0.968, store reads 0.0 %
+no tier                      4 PP4   960 lanes:  363.9 /GPU, rate 11.70, TPOT p50 12.98 p90 15.86, first token p50  5.61 p90  51.11 (margin -13.6 %), per card  9.13, uncached  8711, hit 0.9334, P load 1.015, store reads 0.0 %
+20 min                       4 PP4   960 lanes:  406.1 /GPU, rate 13.01, TPOT p50 13.47 p90 16.48, first token p50  2.84 p90  30.18 (margin  -5.0 %), per card 10.60, uncached  7585, hit 0.9423, P load 0.982, store reads 0.5 %
+60 min                       4 PP4   992 lanes:  464.6 /GPU, rate 14.83, TPOT p50 14.22 p90 17.32, first token p50  1.40 p90   9.46 (margin  +6.9 %), per card 12.86, uncached  6270, hit 0.9524, P load 0.926, store reads 1.2 %
+60 min                       4 PP4  1024 lanes:  470.9 /GPU, rate 15.19, TPOT p50 14.46 p90 17.63, first token p50  1.52 p90  11.73 (margin  +5.6 %), per card 13.21, uncached  6350, hit 0.9517, P load 0.961, store reads 1.3 %
+40 min + refresh             4 PP4  1024 lanes:  447.3 /GPU, rate 14.43, TPOT p50 14.22 p90 17.37, first token p50  2.21 p90  23.27 (margin  -1.7 %), per card 12.35, uncached  6888, hit 0.9472, P load 0.990, store reads 1.1 %
+kept for ever                4 PP4  1056 lanes:  487.2 /GPU, rate 15.83, TPOT p50 14.77 p90 17.98, first token p50  1.40 p90   9.38 (margin  +7.4 %), per card 14.03, uncached  5868, hit 0.9555, P load 0.925, store reads 1.6 %
+kept for ever                4 PP4  1120 lanes:  493.9 /GPU, rate 15.96, TPOT p50 15.15 p90 18.50, first token p50  1.82 p90  19.29 (margin  +0.4 %), per card 14.50, uncached  5936, hit 0.9543, P load 0.944, store reads 1.7 %
+psat x0.94                   4 PP4   896 lanes:  419.5 /GPU, rate 13.32, TPOT p50 13.34 p90 16.28, first token p50  1.54 p90  13.17 (margin  +4.3 %), per card 10.91, uncached  6793, hit 0.9483, P load 0.959, store reads 0.9 %
+psat x0.94                   4 PP4   928 lanes:  425.4 /GPU, rate 13.58, TPOT p50 13.57 p90 16.54, first token p50  1.88 p90  18.68 (margin  +0.7 %), per card 11.20, uncached  6875, hit 0.9469, P load 0.989, store reads 0.9 %
+psat x1.01                   4 PP4  1008 lanes:  448.1 /GPU, rate 14.45, TPOT p50 14.13 p90 17.26, first token p50  1.82 p90  17.86 (margin  +1.3 %), per card 12.30, uncached  6897, hit 0.9473, P load 0.982, store reads 1.1 %
+acc x0.97                    4 PP4   960 lanes:  432.7 /GPU, rate 13.95, TPOT p50 14.37 p90 17.51, first token p50  1.46 p90  14.40 (margin  +3.4 %), per card 12.12, uncached  6732, hit 0.9486, P load 0.935, store reads 0.9 %
+acc x1.03                    4 PP4   992 lanes:  449.4 /GPU, rate 14.39, TPOT p50 13.49 p90 16.46, first token p50  1.91 p90  17.05 (margin  +1.8 %), per card 11.80, uncached  6862, hit 0.9476, P load 0.983, store reads 0.9 %
+alpha 0.74                   4 PP4   992 lanes:  443.3 /GPU, rate 14.17, TPOT p50 13.81 p90 16.85, first token p50  1.86 p90  17.50 (margin  +1.5 %), per card 11.92, uncached  6897, hit 0.9473, P load 0.974, store reads 1.0 %
+alpha 0.95                   4 PP4   960 lanes:  442.7 /GPU, rate 14.22, TPOT p50 13.97 p90 17.04, first token p50  1.44 p90  11.52 (margin  +5.6 %), per card 12.05, uncached  6718, hit 0.9487, P load 0.952, store reads 1.0 %
+acc x0.97                    1 PP4    88 lanes:   97.3 /GPU, rate  1.93, TPOT p50  8.87 p90 10.67, first token p50  1.17 p90   5.04 (margin +17.7 %), per card  1.05, uncached  6202, hit 0.9498, P load 0.478, store reads 0.0 %
+acc x1.03                    1 PP4    88 lanes:   98.1 /GPU, rate  1.95, TPOT p50  8.30 p90 10.02, first token p50  1.17 p90   5.24 (margin +17.2 %), per card  1.00, uncached  6263, hit 0.9493, P load 0.487, store reads 0.0 %
+alpha 0.74                   1 PP4    88 lanes:   97.9 /GPU, rate  1.95, TPOT p50  8.54 p90 10.27, first token p50  1.18 p90   4.96 (margin +17.8 %), per card  1.02, uncached  6271, hit 0.9492, P load 0.486, store reads 0.0 %
+alpha 0.95                   1 PP4    88 lanes:   97.7 /GPU, rate  1.94, TPOT p50  8.59 p90 10.33, first token p50  1.17 p90   4.90 (margin +18.3 %), per card  1.03, uncached  6188, hit 0.9499, P load 0.479, store reads 0.0 %
+no tier                      1 PP4    88 lanes:   97.6 /GPU, rate  1.94, TPOT p50  8.57 p90 10.35, first token p50  1.17 p90   5.01 (margin +17.8 %), per card  1.02, uncached  6278, hit 0.9492, P load 0.485, store reads 0.0 %
+kept for ever                1 PP4    88 lanes:   97.6 /GPU, rate  1.94, TPOT p50  8.58 p90 10.35, first token p50  1.18 p90   4.90 (margin +18.1 %), per card  1.03, uncached  6184, hit 0.9500, P load 0.478, store reads 0.0 %
+
+## formula_scan.txt：公式扫敏感性
+configs/r6_10ms.json, middle: hit 0.9500
+  middle             pick 2:1,  443 lanes, 323.7 /GPU, TPOT 10.00 | 1:1 192P  2:1 324D  3:1 277D  4:1 243D
+  hit 0.935          pick 3:1,  439 lanes, 277.4 /GPU, TPOT 10.00 | 1:1 155P  2:1 218P  3:1 277D  4:1 243D
+  hit 0.960          pick 2:1,  438 lanes, 323.7 /GPU, TPOT 10.00 | 1:1 226P  2:1 324D  3:1 277D  4:1 243D
+  acceptance x0.97   pick 2:1,  376 lanes, 278.0 /GPU, TPOT 10.00 | 1:1 191P  2:1 278D  3:1 238D  4:1 209D
+  acceptance x1.03   pick 2:1,  440 lanes, 323.6 /GPU, TPOT 9.63 | 1:1 193P  2:1 324P  3:1 323D  4:1 283D
+  P saturation x0.94 pick 2:1,  410 lanes, 300.9 /GPU, TPOT 9.81 | 1:1 183P  2:1 301P  3:1 277D  4:1 243D
+  P saturation x1.01 pick 2:1,  442 lanes, 323.7 /GPU, TPOT 10.00 | 1:1 193P  2:1 324D  3:1 277D  4:1 243D
+  step time x0.997   pick 2:1,  448 lanes, 327.0 /GPU, TPOT 9.99 | 1:1 192P  2:1 327P  3:1 281D  4:1 246D
+  step time x1.003   pick 2:1,  436 lanes, 319.1 /GPU, TPOT 10.00 | 1:1 192P  2:1 319D  3:1 274D  4:1 239D
+configs/r6_15ms.json, middle: hit 0.9500
+  middle             pick 4:1,  987 lanes, 491.7 /GPU, TPOT 13.18 | 1:1 209P  2:1 298P  3:1 423P  4:1 492P
+  hit 0.935          pick 4:1,  708 lanes, 376.4 /GPU, TPOT 11.35 | 1:1 163P  2:1 244P  3:1 316P  4:1 376P
+  hit 0.960          pick 4:1, 1177 lanes, 569.1 /GPU, TPOT 15.00 | 1:1 252P  2:1 411P  3:1 519P  4:1 569D
+  acceptance x0.97   pick 4:1,  992 lanes, 494.1 /GPU, TPOT 14.03 | 1:1 208P  2:1 303P  3:1 418P  4:1 494P
+  acceptance x1.03   pick 4:1,  979 lanes, 488.6 /GPU, TPOT 12.44 | 1:1 210P  2:1 295P  3:1 426P  4:1 489P
+  P saturation x0.94 pick 4:1,  913 lanes, 456.3 /GPU, TPOT 12.47 | 1:1 199P  2:1 280P  3:1 402P  4:1 456P
+  P saturation x1.01 pick 4:1,  995 lanes, 497.6 /GPU, TPOT 13.32 | 1:1 211P  2:1 303P  3:1 426P  4:1 498P
+  step time x0.997   pick 4:1,  987 lanes, 491.3 /GPU, TPOT 13.10 | 1:1 209P  2:1 298P  3:1 424P  4:1 491P
+  step time x1.003   pick 4:1,  987 lanes, 491.9 /GPU, TPOT 13.26 | 1:1 209P  2:1 299P  3:1 423P  4:1 492P

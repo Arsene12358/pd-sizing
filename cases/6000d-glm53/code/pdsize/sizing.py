@@ -201,20 +201,20 @@ def stage1(cfg, pool):
     return dict(key=stage1_key(cfg), levels={str(b): s for b, s in pool.map(stage1_level, range(1, cfg["decode"]["max_running_per_card"] + 1))})
 
 
-def level_facts(st1, b):
+def level_facts(cfg, st1, b):
     """output length, time between requests and uncached tokens per request at b per card (simple mode): client + dataset facts
     read from stage 1, linear between levels. Uncached tokens per request = the level's mean input length x (1 - hit rate) when
     the configuration gives the prefix-cache hit rate (prefill.cache_hit_rate); else the replay's own value (a cache that loses nothing)."""
     lv = st1["levels"]; n = max(int(k) for k in lv); b = min(max(1.0, b), float(n)); i = min(n - 1, int(b)); w = b - i
     a, c = lv[str(i)], lv[str(i + 1)]
     osl, off, unc, isl = (a[k] + w * (c[k] - a[k]) for k in ("osl_mean", "off_time", "uncached_mean", "isl_mean"))
-    hit = CFG["prefill"]["cache_hit_rate"] if CFG else None
+    hit = cfg["prefill"]["cache_hit_rate"]
     return osl, off, (isl * (1.0 - hit) if hit is not None else unc)
 
 
 # ---------- simple mode ----------
 def simple_row(cfg, st1, kd, kp, b, extra):
-    d = cfg["decode"]; p = cfg["prefill"]; tp, beyond = curve_ms(d["curve"], b); osl, off, unc = level_facts(st1, b); rate = kd * b * d["ranks"] / (osl * tp / 1000.0)
+    d = cfg["decode"]; p = cfg["prefill"]; tp, beyond = curve_ms(d["curve"], b); osl, off, unc = level_facts(cfg, st1, b); rate = kd * b * d["ranks"] / (osl * tp / 1000.0)
     g = kd * d["gpus"] + kp * p["gpus"]; u = rate * unc / kp / TABLE.sat          # utilisation of one prefill engine: uncached tokens per second it gets / what it computes at saturation
     if u > TABLE.hi * (1 + cfg["settings"]["eps"]): return dict(mode="simple", kd=kd, kp=kp, gpus=g, fail="prefill load beyond the measured table (utilisation %.2f)" % u)
     tt = TABLE.at(min(u, TABLE.hi))          # b comes from a bisection: a load within the numerical precision above the top point is the top point
@@ -230,13 +230,13 @@ def simple(cfg, st1):
     if b is None: return dict(mode="simple", fail="the even curve is above the TPOT target at its first level")
     um, ended = TABLE.max_util_within(sla["ttft_s"], STAT[sla["ttft_stat"]])
     if um is None: return dict(mode="simple", fail="the prefill table is above the first-token limit at its lowest load")
-    cap = lambda x: um * TABLE.sat / level_facts(st1, x)[2]          # requests per second one prefill engine carries with the request mix of the level x
-    osl = level_facts(st1, b)[0]; rd = b * d["ranks"] / (osl * curve_ms(d["curve"], b)[0] / 1000.0); rows = []
+    cap = lambda x: um * TABLE.sat / level_facts(cfg, st1, x)[2]          # requests per second one prefill engine carries with the request mix of the level x
+    osl = level_facts(cfg, st1, b)[0]; rd = b * d["ranks"] / (osl * curve_ms(d["curve"], b)[0] / 1000.0); rows = []
     for kd in range(1, kd_max(cfg) + 1):
         for kp in range(1, (cfg["budget"]["gpus"] - kd * d["gpus"]) // p["gpus"] + 1):
             bb = b; lim = "decode"
             if kp * cap(b) < kd * rd:          # prefill carries less than decode could take at the target: the batch settles lower (the same relation read from the prefill side)
-                lim = "prefill"; h = lambda x: kp * cap(x) * level_facts(st1, x)[0] * curve_ms(d["curve"], x)[0] / 1000.0 / (kd * d["ranks"]) - x
+                lim = "prefill"; h = lambda x: kp * cap(x) * level_facts(cfg, st1, x)[0] * curve_ms(d["curve"], x)[0] / 1000.0 / (kd * d["ranks"]) - x
                 bb = bisect(h, 0.0, b, eps)
             rows.append(simple_row(cfg, st1, kd, kp, bb, dict(limited_by=lim, curve_end=curve_end and lim == "decode", p_util_limit=um, p_util_limit_from=ended, p_rate_limit=cap(bb))))
     good = [r for r in rows if not r.get("fail")]
@@ -250,7 +250,7 @@ def simple_at(cfg, st1, kd, kp, lanes):
     reach the top of their table, whichever comes first; a lane count above that batch's lanes is not an operating point."""
     d = cfg["decode"]; p = cfg["prefill"]; eps = cfg["settings"]["eps"]; g = kd * d["gpus"] + kp * p["gpus"]; top = float(d["max_running_per_card"])
     def util(b):          # load of one prefill engine when every card decodes b requests
-        osl, _, unc = level_facts(st1, b); return kd * b * d["ranks"] / (osl * curve_ms(d["curve"], b)[0] / 1000.0) * unc / kp / TABLE.sat
+        osl, _, unc = level_facts(cfg, st1, b); return kd * b * d["ranks"] / (osl * curve_ms(d["curve"], b)[0] / 1000.0) * unc / kp / TABLE.sat
     plim = util(top) > TABLE.hi
     bmax = bisect(lambda b: TABLE.hi - util(b), 0.0, top, eps) * (1 - eps) if plim else top
     most = simple_row(cfg, st1, kd, kp, bmax, {})
