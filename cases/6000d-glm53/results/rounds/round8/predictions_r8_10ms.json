@@ -1,0 +1,223 @@
+{
+ "registered_at": "2026-11-28 23:54",
+ "model_code": {
+  "sizing.py": "f6d9a0c43c",
+  "replay_agentx.py": "19c09c9174",
+  "r6_points.py": "7b7352b041"
+ },
+ "sla": {
+  "tpot_ms": 10,
+  "ttft_s": 20,
+  "tolerance": 0.05
+ },
+ "point": "2 PP4 (one node) + 1 DEP16 (24 GPUs), 304 lanes; decode first",
+ "tier": "10 ms, 900 s, first point of the boot (store empty)",
+ "predicted": {
+  "per_gpu": 215.2,
+  "tpot_ms": 9.98,
+  "ttft_s": 9.05
+ },
+ "predicted_extra": {
+  "per_gpu_over_32": 161.4,
+  "out_tok_s": 5165,
+  "ttft_p50_s": 1.26,
+  "tpot_p90_ms": 12.05,
+  "request_rate": 5.608,
+  "first_token_rate_margin": 0.087,
+  "hit_rate": 0.9511,
+  "hit_rate_without_store": 0.9481,
+  "uncached_per_request": 6580,
+  "uncached_per_request_without_store": 7033,
+  "store_first_eviction_s_into_window": [
+   null
+  ],
+  "limited_by": "decode"
+ },
+ "intermediate": {
+  "uncached_per_request": 6580,
+  "prefill_tok_s_per_engine": 18450,
+  "decoding_per_card": 3.27,
+  "prefill_load_by_formula": 0.848
+ },
+ "ranges": {
+  "per_gpu": [
+   210.9113,
+   217.9339
+  ],
+  "tpot_ms": [
+   9.6737,
+   10.2938
+  ],
+  "ttft_p90_s": [
+   8.3582,
+   9.0492
+  ],
+  "hit_rate": [
+   0.9498,
+   0.9515
+  ],
+  "request_rate": [
+   5.5189,
+   5.61
+  ]
+ },
+ "ranges_from": [
+  {
+   "name": "acc x0.97",
+   "per_gpu": 210.9,
+   "tpot_ms": 10.29,
+   "ttft_p90_s": 8.88,
+   "margin": 0.088,
+   "hit_rate": 0.9508
+  },
+  {
+   "name": "acc x1.03",
+   "per_gpu": 217.9,
+   "tpot_ms": 9.67,
+   "ttft_p90_s": 8.68,
+   "margin": 0.094,
+   "hit_rate": 0.9507
+  },
+  {
+   "name": "alpha 0.74",
+   "per_gpu": 216.1,
+   "tpot_ms": 9.9,
+   "ttft_p90_s": 8.38,
+   "margin": 0.095,
+   "hit_rate": 0.951
+  },
+  {
+   "name": "alpha 0.95",
+   "per_gpu": 213.0,
+   "tpot_ms": 9.97,
+   "ttft_p90_s": 8.78,
+   "margin": 0.092,
+   "hit_rate": 0.9508
+  },
+  {
+   "name": "psat x0.94",
+   "per_gpu": 213.8,
+   "tpot_ms": 9.99,
+   "ttft_p90_s": 8.66,
+   "margin": 0.097,
+   "hit_rate": 0.9498
+  },
+  {
+   "name": "psat x1.01",
+   "per_gpu": 214.4,
+   "tpot_ms": 9.98,
+   "ttft_p90_s": 8.53,
+   "margin": 0.096,
+   "hit_rate": 0.9505
+  },
+  {
+   "name": "writes x1.2",
+   "per_gpu": 215.2,
+   "tpot_ms": 9.98,
+   "ttft_p90_s": 9.05,
+   "margin": 0.087,
+   "hit_rate": 0.9511
+  },
+  {
+   "name": "visible after 60 s",
+   "per_gpu": 216.3,
+   "tpot_ms": 9.99,
+   "ttft_p90_s": 8.36,
+   "margin": 0.098,
+   "hit_rate": 0.9515
+  }
+ ],
+ "without_store": {
+  "per_gpu": 219.8,
+  "tpot_ms": 9.93,
+  "ttft_p90_s": 8.04,
+  "margin": 0.093
+ },
+ "formula": {
+  "hit_rate_from_replay": 0.9511,
+  "at_pick": {
+   "per_gpu": 256.4,
+   "tpot_ms": 9.59,
+   "ttft_p50_s": 1.57,
+   "ttft_p90_s": 3.42,
+   "request_rate": 6.128,
+   "decoding_per_card": 3.57,
+   "prefill_load": 0.902
+  },
+  "own_pick": {
+   "ratio": "2:1",
+   "lanes": 348,
+   "per_gpu": 285.7,
+   "tpot_ms": 9.72,
+   "ttft_p90_s": 4.05,
+   "limited_by": "prefill",
+   "rows": [
+    "1:1 167 lanes, 195.3 per GPU, prefill first",
+    "2:1 348 lanes, 285.7 per GPU, prefill first",
+    "3:1 409 lanes, 273.9 per GPU, decode first",
+    "4:1 406 lanes, 239.7 per GPU, decode first"
+   ]
+  }
+ },
+ "inputs": {
+  "config": "configs/r8_10ms.json",
+  "client": {
+   "wall": 900,
+   "seed": 20260707,
+   "start_min": 0.25,
+   "start_max": 0.75,
+   "warmup_req": 0,
+   "idle_cap": 1000000000.0,
+   "grace": 30,
+   "tail": 40
+  },
+  "decode_curve": "cases/6000d-glm53-newstack/results/stress/dcurve_ns4.json",
+  "prefill_table": "cases/6000d-glm53-newstack/results/stress/ptable_ns5_store.json",
+  "acceptance": "../results/acceptance/acc_fin.json",
+  "cache": {
+   "rule": "B",
+   "run_time_checkpoints": true,
+   "same_engine": true,
+   "no_child_cold": true,
+   "host_kv_tokens": 42915840,
+   "l3": {
+    "shared": true,
+    "retention_s": null,
+    "cap_bytes": 4800000000000.0,
+    "high": 0.9,
+    "low": 0.8,
+    "stores_checkpoints": true,
+    "refresh_on_read": false,
+    "visible_after_s": 0,
+    "kv_bytes_per_token": 5530,
+    "ckpt_bytes": 137000000.0,
+    "probe": [
+     [
+      49000,
+      1.3
+     ],
+     [
+      89000,
+      1.5
+     ],
+     [
+      172000,
+      2.2
+     ],
+     [
+      664000,
+      9.0
+     ]
+    ],
+    "source": "final end-to-end conditions (relayed 23:4x): one Mooncake store shared by the 4 prefill engines, 4.8 TB, holds 3.84-4.32 TB, eviction from 0.90 by first write time in buckets, no refresh, an existing object not written again; cleared once before the boot; bytes measured in ns5: 5.53 kB per computed token + 137 MB per request (logical, what the capacity counts); readable at once (X = 0; X = 10 / 60 s checked)"
+   }
+  }
+ },
+ "limited_by": "decode",
+ "lanes_choice": "largest lane count with TPOT p50 within the target itself: 304 lanes 9.978 ms, 312 lanes 10.039. On the old stack the replay's TPOT ran 3-6 % low, so the measured value may land between 10.0 and 10.5",
+ "neighbours": "1 PP4: about 176 lanes, about 151 per GPU (prefill at its limit), 30 % lower; 3 PP4: 185.2 per GPU at 296 lanes, 14 % lower: no candidate",
+ "store_note": "the store does not fill (this point writes about 1.3 TB incl. warm-up); without it (no-tier P table) the same 304 lanes give 219.8 per GPU, hit 0.9481; with the shared store prefill is 13 % slower (ns5 21,766 against ns1 25,105, same request set); it lowers the uncached tokens per request; at this point the two roughly cancel",
+ "warmup": "warm-up per aiperf source (cases/6000d-glm53/docs/client_rules.md 3.3-3.7, 7.1): primers only, staggered and bunched toward the end; profiling and the clock start when all have returned; no untimed full-load stretch. The end-to-end session's 23 minutes of heavy prefill before the clock fit the primer bunch (~125M tokens at ~96k tok/s)",
+ "visibility": "objects readable 60 s after the write (not measured): no change",
+ "short_window": "900 s: about 5,000 requests; the stage-1 levels jump more than over an hour"
+}
