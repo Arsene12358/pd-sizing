@@ -42,7 +42,7 @@
 |---|---|---|---|
 | 1 | 把数据集转成对话链：请求的先后、子 agent、每个请求的输入和输出长度、和上一个请求的间隔、和之前的请求共享多长的前缀 | 6 分钟 | [规则对着源码写](../wiki/client-rules-from-source.md) |
 | 2 | 读客户端的源码，把发请求的规则写出来：每一路从哪开始，预热发什么，空闲有没有上限，子 agent 怎么起，谁等谁 | 没有记下 | 同上 |
-| 3 | 回放。这一步把 P 当作理想的：首 token 当作 0，TPOT 取目标值 | 每次 2 到 3 分钟 | [路数不是在途数](../wiki/lanes-are-not-in-flight.md) |
+| 3 | 回放。这一步把 P 当作理想的：首 token 当作 0，TPOT 取目标值 | 每次 2 到 3 分钟 | [路数不是在途数](../wiki/lanes-are-not-in-flight.md) · [另外四处容易写错的地方](../wiki/demand-replay-traps.md) |
 | 4 | 对每个路数档各算一遍，不拿一个档的结果去套另一个 | 含在上一步 | [每档各算一遍](../wiki/per-level-request-mix.md) |
 | 5 | 路数少的档换几个随机种子，取中位数 | 每个种子 2 到 3 分钟 | [多跑几个种子](../wiki/seeds-at-few-lanes.md) |
 | 6 | 定命中率怎么取，写下范围 | 几分钟 | [命中率的取法](../wiki/hit-rate-how-to-take.md) · [分叉出去的对话落在哪台 P](../wiki/child-first-request-hit.md) |
