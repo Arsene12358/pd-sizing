@@ -120,10 +120,10 @@ RTX 6000D 这套环境的六个实测点，预测用的是按路回放。括号�
 
 | 内容 | 位置 |
 |---|---|
-| 六个点的实测指标 | `results/e2e/*.metrics.json` |
+| 实测指标（上表六个点，加上后来同一配置 960 路的那个点） | `results/e2e/*.metrics.json` |
 | 预测和实测的对比脚本 | `code/pdsize/validate.py` |
 | 当时起整套系统和压测的脚本 | `site/scripts/e2m_go.sh`、`site/scripts/agx_master10.sh`、`site/scripts/agx_chain5.sh` |
 | 起路由、起压测客户端的脚本 | `site/scripts/agx_r2.sh`、`site/scripts/agx_c.sh` |
 | 逐点的对比和限制 | `docs/design.md` 第 6、7 节 |
 
-把未命中 token 分类来比的脚本还在我们的工作目录里，没有放进仓库。
+把未命中 token 分类来比的脚本是 `code/pdsize/miss_classes.py`，七个实测点的逐请求记录在 `results/e2e/*.compact.json.gz`。

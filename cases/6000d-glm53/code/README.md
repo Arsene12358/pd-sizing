@@ -29,6 +29,7 @@
 | `dcurve.py` | 把 D 单压日志做成 TPOT 曲线和卡间不齐的系数 | 日志格式；曲线按每卡几个请求索引 |
 | `validate.py` | 预测和端到端实测对比 | 实测指标的格式（来自 aiperf 的导出） |
 | `pcheck.py`、`pcheck_psf.py` | 拿 P 单压自己的数据核对回放里 P 的模型 | 跟着你自己的 P 模型和客户端走 |
+| `miss_classes.py` | 把一个端到端点的未命中 token 按请求的类别拆开，回放和实测并排比。实测那一侧读 `results/e2e/*.compact.json.gz`（每个请求一行） | 你的客户端的逐请求记录格式；类别怎么分 |
 
 ## stress/：压测
 
