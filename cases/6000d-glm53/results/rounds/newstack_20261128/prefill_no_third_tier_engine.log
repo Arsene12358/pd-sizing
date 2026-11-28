@@ -1,0 +1,10 @@
+ENGINE pp4-f4 ns1-p80-a 09:52:48 09:53:33 | forwards 244 = 5.42 per s; new tokens 779520 = 17323 per s, 3195 per forward; sequences per forward 1.20; queue 0.1 running 0.0 inflight 2.0
+ENGINE pp4-f4 ns1-p80-b 09:52:48 09:53:33 | forwards 228 = 5.07 per s; new tokens 714880 = 15886 per s, 3135 per forward; sequences per forward 1.21; queue 0.3 running 0.0 inflight 2.1
+ENGINE pp4-f6 ns1-p80-a 09:53:54 09:54:39 | forwards 275 = 6.11 per s; new tokens 901120 = 20025 per s, 3277 per forward; sequences per forward 1.28; queue 0.5 running 0.0 inflight 2.9
+ENGINE pp4-f6 ns1-p80-b 09:53:54 09:54:39 | forwards 264 = 5.87 per s; new tokens 917824 = 20396 per s, 3477 per forward; sequences per forward 1.38; queue 0.5 running 0.0 inflight 2.9
+ENGINE pp4-f8 ns1-p80-a 09:54:59 09:55:44 | forwards 290 = 6.44 per s; new tokens 1060096 = 23558 per s, 3656 per forward; sequences per forward 1.44; queue 1.6 running 0.0 inflight 3.4
+ENGINE pp4-f8 ns1-p80-b 09:54:59 09:55:44 | forwards 287 = 6.38 per s; new tokens 1055360 = 23452 per s, 3677 per forward; sequences per forward 1.45; queue 1.4 running 0.0 inflight 3.5
+ENGINE pp4-f12 ns1-p80-a 09:56:04 09:56:49 | forwards 285 = 6.33 per s; new tokens 1134592 = 25213 per s, 3981 per forward; sequences per forward 1.68; queue 4.1 running 0.0 inflight 4.1
+ENGINE pp4-f12 ns1-p80-b 09:56:04 09:56:49 | forwards 280 = 6.22 per s; new tokens 1124864 = 24997 per s, 4017 per forward; sequences per forward 1.80; queue 3.1 running 0.0 inflight 4.7
+ENGINE pp4-f20 ns1-p80-a 09:57:21 09:58:06 | forwards 281 = 6.24 per s; new tokens 1121344 = 24919 per s, 3991 per forward; sequences per forward 1.98; queue 8.9 running 0.0 inflight 6.0
+ENGINE pp4-f20 ns1-p80-b 09:57:21 09:58:06 | forwards 278 = 6.18 per s; new tokens 1112896 = 24731 per s, 4003 per forward; sequences per forward 1.87; queue 10.3 running 0.0 inflight 5.2

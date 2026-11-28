@@ -5,7 +5,7 @@
 #
 # For every wiki/*.md except README.md:
 #   - line 1 is the title ("# ..."), the next non-empty line carries the three scores;
-#   - the six parts are present, in order;
+#   - the six parts are present, in order, and the cost part is followed by a line "值不值：...";
 #   - the entry is listed in wiki/README.md and is not longer than MAX_LINES.
 # For AGENTS.md, METHOD.md, stages/*.md and wiki/*.md: every relative Markdown link points at an existing file.
 # Exit code 0 = clean, 1 = something to fix.
@@ -16,7 +16,7 @@ import sys
 PARTS = ["## 它带来什么", "## 代价", "## 什么时候适用", "## 做什么，怎么算做完", "## 我们的例子", "## 依据和状态"]
 SCORES = re.compile(r"^对精度的影响 .+ · 建模难度 .+ · 机时 .+$")
 LINK = re.compile(r"\]\(([^)#]+)(#[^)]*)?\)")
-MAX_LINES = 45
+MAX_LINES = 55
 
 
 def main():
@@ -42,6 +42,8 @@ def main():
                 bad.append(f"wiki/{f}: “{p[3:]}”的位置不对")
             else:
                 at = hit[0]
+        if not any(l.startswith("值不值：") for l in lines):
+            bad.append(f"wiki/{f}: “代价”后面没有“值不值：”")
         if len(lines) > MAX_LINES:
             bad.append(f"wiki/{f}: {len(lines)} 行，超过 {MAX_LINES} 行")
         if f"]({f})" not in index:

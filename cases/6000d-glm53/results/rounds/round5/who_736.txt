@@ -1,0 +1,17 @@
+736 lanes: 41149 requests in the window, uncached 7050 per request
+  fa   first   1.6 % of requests, uncached    590 per request of the window, deepest checkpoint mean   28423 | lost: late 136, not run 2, other engine 213
+  fa   later   9.8 % of requests, uncached    899 per request of the window, deepest checkpoint mean  224378 | lost: evicted 30, kv evicted 86, late 60, not run 137, other engine 205
+  main later  44.9 % of requests, uncached   3016 per request of the window, deepest checkpoint mean  176362 | lost: evicted 96, kv evicted 353, not run 378, other engine 1
+  sa   first   7.0 % of requests, uncached   1150 per request of the window, deepest checkpoint mean    1949 | lost: kv evicted 1, late 51, other engine 47
+  sa   later  36.7 % of requests, uncached   1395 per request of the window, deepest checkpoint mean   70441 | lost: evicted 2, kv evicted 9, late 5, not run 3, other engine 58
+ages (s) of what is needed, weighted by tokens lost: checkpoint p50 / p90, first pages p50 / p90; share of these tokens served by retention 5/10/15/30/60 min (both still there)
+  all  all            1100 tokens per request: checkpoint  1267 /  3472, first pages  2270 /  4201 | 10 % 16 % 20 % 40 % 79 %
+  fa   evicted          30 tokens per request: checkpoint  3067 /  5003, first pages  3067 /  5003 | 0 % 0 % 0 % 0 % 69 %
+  fa   kv evicted       86 tokens per request: checkpoint  1880 /  3349, first pages  3009 /  4335 | 0 % 0 % 0 % 24 % 59 %
+  fa   other engine    417 tokens per request: checkpoint    64 /   634, first pages  1335 /  4212 | 16 % 26 % 31 % 62 % 85 %
+  main evicted          96 tokens per request: checkpoint  3472 /  4730, first pages  3538 /  4730 | 0 % 0 % 0 % 0 % 56 %
+  main kv evicted      353 tokens per request: checkpoint  2120 /  3401, first pages  2684 /  3833 | 0 % 0 % 0 % 14 % 78 %
+  main other engine      1 tokens per request: checkpoint   227 /   262, first pages   298 /   328 | 56 % 100 % 100 % 100 % 100 %
+  sa   evicted           2 tokens per request: checkpoint  4522 /  4522, first pages  4522 /  4522 | 0 % 0 % 0 % 0 % 0 %
+  sa   kv evicted       10 tokens per request: checkpoint  1318 /  1810, first pages  1677 /  1810 | 0 % 0 % 0 % 86 % 100 %
+  sa   other engine    106 tokens per request: checkpoint   156 /   625, first pages   396 /  1271 | 41 % 61 % 82 % 92 % 100 %
