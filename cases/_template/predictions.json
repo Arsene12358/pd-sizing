@@ -3,5 +3,5 @@
   "sla": {"tpot_ms": null, "ttft_s": null, "tolerance": 0.05},
   "point": "",
   "predicted": {"per_gpu": null, "tpot_ms": null, "ttft_s": null},
-  "intermediate": {"uncached_per_request": null, "prefill_tok_s_per_engine": null, "decoding_per_card": null}
+  "intermediate": {"uncached_per_request": null, "prefill_tok_s_per_engine": null, "decoding_per_card": null, "prefill_load_by_formula": null}
 }
