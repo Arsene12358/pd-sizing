@@ -5,6 +5,8 @@
 
 每个脚本开头也有三行：它做什么，当时的环境，换环境时要替换什么。命令的细节和文件格式见 [pdsize/README.md](pdsize/README.md)。
 
+回放里的客户端规则是照着客户端源码写的，读源码的记录在 [../docs/client_rules.md](../docs/client_rules.md)，每条带文件和行号。
+
 脚本的注释里提到过几个不在仓库里的文件：`dryrun/sim_h_aip13b.py`（客户端规则最初写在那里，现在都在 `replay_agentx.py` 里）、`dryrun/e2e_table.py`、`ptable.py`。看到时不用去找。
 
 ## dryrun/：数据集转换
