@@ -17,5 +17,6 @@
   "prefill_tok_s_per_engine": 18183,
   "decoding_per_card": 3.4
  },
- "source": "aiperf's own summary of the profiling window, as the end-to-end side saved it; intermediate values from the router's load samples and the engine logs over the same window"
+ "source": "aiperf's own summary of the profiling window, as the end-to-end side saved it; intermediate values from the router's load samples and the engine logs over the same window",
+ "note": "request_rate and out_tok_s are aiperf's own figures, taken over about 940 s (the window plus its tail); requests / 929.1 s is 5.52"
 }

@@ -42,4 +42,4 @@ RTX 6000D，GLM-5.3-Flash，新栈的试算（2026-11-28）：
 
 ## 依据和状态
 
-`../cases/6000d-glm53/results/rounds/round5/dry_run.md`、`hit_sensitivity_formula.txt`。那套栈后来还在改，这是一次试算。只做过这一次，端到端还没有验证。
+`../cases/6000d-glm53/results/rounds/round5/dry_run.md`、`hit_sensitivity_formula.txt`。那套栈后来还在改，这是一次试算。只做过这一次。后来第八轮的端到端给了一个教训：10 ms 档扫出来“配比不变”，可接受长度的范围只取了 ±3 %，实际偏了 5 %，按量准的值选点时 1 台 P 和 2 台 P 就分不出了。范围取窄了，扫出来的“不变”不算数。

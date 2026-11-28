@@ -14,11 +14,13 @@
   "store_tokens_read_per_request": 322,
   "requests_with_a_store_read": 216,
   "requests_that_gave_up_after_8_lookups": 960,
-  "store_bytes_at_window_start": 2770000000000.0,
+  "store_bytes_at_window_start": 2840000000000.0,
   "store_first_removal_s": 768,
   "accept_tokens_per_chunk_median": "3.02-3.08",
   "time_between_chunks_ms_median": 43.09,
-  "decoding_per_rank_engine_logs": "10.25-10.28"
+  "decoding_per_rank_engine_logs": "10.25-10.28",
+  "decoding_per_card_sources": "9.98 = router load samples over the window; 10.3-10.4 = engine logs",
+  "prefill_tok_s_per_engine_sources": "19,216 = router load samples; request rate x uncached per request / 4 = 19,870"
  },
  "intermediate": {
   "uncached_per_request": 6618,

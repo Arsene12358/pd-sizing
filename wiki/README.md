@@ -64,7 +64,7 @@
 | [D 有两个上限；选点落在曲线外要标出来](decode-two-limits.md) | 5 · 1 · 3 | 通用 |
 | [只取每卡正好 b 个都在解码的那一段](read-steps-at-exact-count.md) | 4 · 2 · 1 | 通用 |
 | [不齐的系数](imbalance-coefficient.md) | 5 · 2 · 2 | D 的各张卡同步走步 |
-| [端到端里负载高时 D 的每一步比单压慢](decode-step-slower-end-to-end.md) | 3 到 4 · 没有做过 · 2 | 选点在高负载，D 先到头或 TPOT 贴着线 |
+| [端到端里负载高时 D 的每一步比单压慢](decode-step-slower-end-to-end.md) | 3 到 4 · 1 · 1 | 选点在高负载，D 先到头或 TPOT 贴着线 |
 | [接受长度量两个数](acceptance-two-numbers.md) | 5 · 1 · 1 到 3 | 用了推测解码，接受长度不固定 |
 
 ### 阶段 4：算配比
