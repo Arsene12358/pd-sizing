@@ -10,13 +10,20 @@
   "request_rate": 12.01,
   "ttft_p50_s": 2.15,
   "tpot_p90_ms": 17.97,
-  "cache_read_pct": 95.02
+  "cache_read_pct": 95.02,
+  "store_tokens_read_per_request": 322,
+  "requests_with_a_store_read": 216,
+  "requests_that_gave_up_after_8_lookups": 960,
+  "store_bytes_at_window_start": 2770000000000.0,
+  "store_first_removal_s": 768,
+  "accept_tokens_per_chunk_median": "3.02-3.08",
+  "time_between_chunks_ms_median": 43.09,
+  "decoding_per_rank_engine_logs": "10.25-10.28"
  },
  "intermediate": {
-  "uncached_per_request": 6619,
+  "uncached_per_request": 6618,
   "prefill_tok_s_per_engine": 19216,
   "decoding_per_card": 9.98
  },
- "source": "aiperf's own summary of the profiling window, as the end-to-end side saved it; intermediate values from the router's load samples and the engine logs over the same window",
- "note": "uncached_per_request here is input x (1 - the rounded cache-read percentage); the exact value from the usage means is still to come"
+ "source": "aiperf's own summary of the profiling window, as the end-to-end side saved it; intermediate values from the router's load samples and the engine logs over the same window"
 }
