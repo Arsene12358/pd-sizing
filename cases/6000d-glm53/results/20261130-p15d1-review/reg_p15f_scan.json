@@ -1,0 +1,134 @@
+[
+ {
+  "name": "s",
+  "lanes": 1568,
+  "p_scale": 0.947,
+  "curve_scale": 1.05,
+  "seed": "-",
+  "latest": false,
+  "per_gpu": 580.4541,
+  "tpot_p50": 14.6146,
+  "tpot_p90": 14.9661,
+  "ttft_p50": 1.4151,
+  "ttft_p90": 6.6476,
+  "ttft_mean": 3.3866,
+  "done_rate": 23.0431,
+  "per_card": 21.1637,
+  "p_util": 0.8663,
+  "uncached": 5329.0083,
+  "hit": 0.9589,
+  "osl": 1007.5959,
+  "out_tok_s": 23218.1657,
+  "blocks_ttft_p90": [
+   4.9,
+   5.8,
+   11.8,
+   7.2,
+   6.2,
+   4.6
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "seconds": 11
+ },
+ {
+  "name": "s",
+  "lanes": 1632,
+  "p_scale": 0.947,
+  "curve_scale": 1.05,
+  "seed": "-",
+  "latest": false,
+  "per_gpu": 597.0502,
+  "tpot_p50": 14.9443,
+  "tpot_p90": 15.0817,
+  "ttft_p50": 1.9921,
+  "ttft_p90": 7.7851,
+  "ttft_mean": 3.9904,
+  "done_rate": 23.6885,
+  "per_card": 22.3648,
+  "p_util": 0.8924,
+  "uncached": 5340.3833,
+  "hit": 0.9588,
+  "osl": 1008.1704,
+  "out_tok_s": 23882.0063,
+  "blocks_ttft_p90": [
+   5.3,
+   7.8,
+   11.6,
+   7.9,
+   7.8,
+   5.3
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "seconds": 15
+ },
+ {
+  "name": "s",
+  "lanes": 1712,
+  "p_scale": 0.947,
+  "curve_scale": 1.05,
+  "seed": "-",
+  "latest": false,
+  "per_gpu": 611.2244,
+  "tpot_p50": 15.0672,
+  "tpot_p90": 15.1181,
+  "ttft_p50": 3.7402,
+  "ttft_p90": 11.3176,
+  "ttft_mean": 5.903,
+  "done_rate": 24.353,
+  "per_card": 23.1989,
+  "p_util": 0.9325,
+  "uncached": 5425.8828,
+  "hit": 0.9578,
+  "osl": 1003.9402,
+  "out_tok_s": 24448.9769,
+  "blocks_ttft_p90": [
+   8.4,
+   15.2,
+   14.6,
+   10.5,
+   11.4,
+   7.5
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "seconds": 16
+ },
+ {
+  "name": "s",
+  "lanes": 1776,
+  "p_scale": 0.947,
+  "curve_scale": 1.05,
+  "seed": "-",
+  "latest": false,
+  "per_gpu": 610.6807,
+  "tpot_p50": 15.0683,
+  "tpot_p90": 15.1217,
+  "ttft_p50": 4.9307,
+  "ttft_p90": 15.1369,
+  "ttft_mean": 7.4944,
+  "done_rate": 24.3569,
+  "per_card": 23.1897,
+  "p_util": 0.9412,
+  "uncached": 5475.1841,
+  "hit": 0.9576,
+  "osl": 1002.8887,
+  "out_tok_s": 24427.2288,
+  "blocks_ttft_p90": [
+   9.4,
+   16.5,
+   17.7,
+   19.8,
+   14.8,
+   12.0
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "seconds": 16
+ }
+]

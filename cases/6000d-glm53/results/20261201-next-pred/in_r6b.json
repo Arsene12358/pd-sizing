@@ -1,0 +1,161 @@
+{
+ "出处": "总控 12-01 22:0x 要 overlap 1.65 / 1.8 / 2.0 带不带分块 8,192 的小表；r6 没有 1.8，这里补上，其余同 in_r6.json。",
+ "cases": [
+  [
+   "ov1.8 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06176,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.8 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06176,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.8 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06176,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.8 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06176,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.8 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06176,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.8 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06176,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.8 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06176,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.8 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06176,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ]
+ ]
+}

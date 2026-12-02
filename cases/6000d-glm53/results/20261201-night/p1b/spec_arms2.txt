@@ -1,0 +1,4 @@
+# specdec 的 dr2 接受长度复核（11-30 22:3x 定）：全关 sb0a -> dr2 sb2a、sb2b（同一次起机）-> 全关 sb0b，每次回放一遍。名字|XENV|PXADD|标签。P 的基础环境照 #1，不带计时和探针。
+off|||sb0a
+ring2|SGLANG_X_DFLASH_RING_KEPT_ROWS=2||sb2a sb2b
+off2|||sb0b

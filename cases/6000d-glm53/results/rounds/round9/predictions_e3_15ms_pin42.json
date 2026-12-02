@@ -1,0 +1,128 @@
+{
+ "registered_at": "2026-11-30 09:57",
+ "requested_by": "glm53-e2e（E3）",
+ "model_code": {
+  "sizing.py": "f6d9a0c43c",
+  "replay_agentx.py（pdsize_pin4/dly）": "31a4aa3622",
+  "pin4.py": "d83e50c5f5",
+  "r10.py": "3b58470320",
+  "说明": "和 p15d 那次登记（r10_p15s_on_1712）同一套代码和输入，只改路数"
+ },
+ "inputs": {
+  "in": "e3_in_r10.json（= r10_p15s_on_1712.json，scan 改成 1568–1632，force_lanes 1600，多一项已知缺口）",
+  "config_md5": "2894956fc9",
+  "prefill_table": "ptable_tck_prov.json（13c33088cd，PP4 带 tail state）[单压]",
+  "decode_curve": "ndk16（DEP16 + fold，固定 4.20，每卡 16–28）[单压]",
+  "其余": "名额 24，预留 8,192，四个存储节点各 2.8e12 字节，延迟写状态 N = 2,000,000，tail state 开，客户端种子 20260707"
+ },
+ "sla": {
+  "tpot_ms": 15,
+  "tpot_gate_ms": 15.75,
+  "ttft_s": 20,
+  "tolerance": 0.05
+ },
+ "point": "6 台 PP4 + 1 台 DEP16（40 卡），接受长度固定 4.20，1,600 路，3,600 秒",
+ "pick_rule": "e2e 要求 P 利用率 ≤ 0.85。扫 1,376–1,648 路（e3_scan.json）：1,600 路按方法算 P 负载 0.849，每步 ×1.05 时 0.836；1,632 路按方法算 0.867，超了。所以取 1,600。",
+ "前提": "这个预测只在 D 的服务进程不卡时成立：路由器不带 --no-tokenizer（自己分词），并且一台 D 的服务进程能稳定送出每秒约 25 个请求以上。如果和 p15d 一样带 --no-tokenizer，每秒约 24 个请求远超 p15d1 里看到的每秒约 14–17 个，结果预计和 p15d1 一样：首 token 随时间一路涨，不达标。见 wiki/decode-server-output-ceiling.md。",
+ "关于 p15d1 是不是 P 过载": "不是。p15d1 时 P 只到单压饱和值的 0.63，P 算完约 2 秒后 D 就开始解码，积压在 D 的输出通路上（e2e 自己 11-30 09:19–09:44 的分析）。首 token p50 45 秒来自那里，不是 P。（e2e 11-30 已更正并作废它当初请求里“P 过载”的前提，见 e2e/results/20261130-p15d1-review/README.md。p15d1 是 1,712 路，不是 1,560。）",
+ "predicted": {
+  "per_gpu": 608.4,
+  "tpot_ms": 13.95,
+  "ttft_s": 5.76
+ },
+ "predicted_extra": {
+  "我预计实测落在的值（每步 ×1.05，这是 p15r1 量到的已知缺口）": {
+   "per_gpu": 592.2,
+   "tpot_ms": 14.87,
+   "ttft_p90_s": 6.56,
+   "per_card": 22.07,
+   "prefill_load": 0.836
+  },
+  "out_tok_s": 24335,
+  "request_rate_qps": 24.13,
+  "ttft_p50_s": 1.33,
+  "decoding_per_card": 21.15,
+  "decoding_total": 338,
+  "uncached_per_request": 5266,
+  "hit_rate": 0.9594,
+  "prefill_load_vs_saturated": 0.849,
+  "存储": "窗口内不淘汰本次写入的内容",
+  "limited_by": "扫到的范围里没有到头；P 负载按要求压在 0.85"
+ },
+ "ranges": {
+  "from": "8 个种子，加上 P 表 ×0.94/×1.01、D 曲线 ×0.99/×1.01、不齐系数 0.83/0.98",
+  "per_gpu": [
+   601.7,
+   616.2
+  ],
+  "tpot_ms": [
+   13.73,
+   14.11
+  ],
+  "ttft_p90_s": [
+   5.38,
+   7.92
+  ],
+  "request_rate": [
+   23.74,
+   24.48
+  ],
+  "每步 ×1.05 时 8 个种子": {
+   "per_gpu": [
+    590.3,
+    600.7
+   ],
+   "tpot_ms": [
+    14.84,
+    14.97
+   ],
+   "ttft_p90_s": [
+    6.1,
+    6.8
+   ]
+  }
+ },
+ "known_gaps_not_in_ranges（都按每步 ×1.05 算）": [
+  {
+   "name": "每请求现算比回放多 17 %（p15d1 实测 6,128–6,387，回放 5,417），按 P 表 ×0.86 跑",
+   "per_gpu": 571.8,
+   "tpot_ms": 14.39,
+   "ttft_p90_s": 14.88,
+   "prefill_load": 0.945
+  },
+  {
+   "name": "P 上限再低 8 %（p15a672 饱和那几分钟）",
+   "per_gpu": 586.7,
+   "tpot_ms": 14.8,
+   "ttft_p90_s": 8.29,
+   "prefill_load": 0.903
+  },
+  {
+   "name": "不开延迟写状态",
+   "per_gpu": 586.6,
+   "tpot_ms": 14.86,
+   "ttft_p90_s": 8.05,
+   "prefill_load": 0.902
+  },
+  {
+   "name": "存储什么都读不回",
+   "per_gpu": 379.9,
+   "tpot_ms": 11.18,
+   "ttft_p90_s": 99.1,
+   "prefill_load": 1.006
+  },
+  {
+   "name": "延迟写 N = 6M",
+   "per_gpu": 592.5,
+   "prefill_load": 0.859
+  },
+  {
+   "name": "存储每节点 2.4e12 而不是 2.8e12（敏感性；kvcache 已确认实际生效的就是 MCCAP 2.8e12）",
+   "per_gpu": 592.5,
+   "store_own_removal_min": 56.7
+  }
+ ],
+ "说明": "第一条缺口最要紧：如果每请求现算量真像 p15d1 那样比回放多 17 %，1,600 路时 P 实际负载约 0.95，不再满足 ≤ 0.85。要按实测现算量压到 0.85，路数要降到约 1,330–1,390。这是按扫描表里 P 负载随路数近似线性外推的：下限把负载按 1.17 倍放大，上限按缺口那一行 0.945 ÷ 0.836 = 1.13 倍放大。没有单独算，而且落在扫描范围（最低 1,376）附近或以下。",
+ "raw": "e3_scan.json、e3_r10_1600.out.json、e3_r10_1600.txt、e3_scan.py",
+ "复盘后待修订": "发给 e2e 前要改两处（见 ../20261130-p15d1-review/README.md）：1) 每请求现算按复盘预计约 5,720（前端修好、节奏那部分消失后），不是 5,417；2) 接受长度固定 4.20，不受 specdec 说的空块问题影响。按实测现算 6,153，1,600 路回放是 578 /GPU、首 token p90 11.8 s、P 0.93。"
+}

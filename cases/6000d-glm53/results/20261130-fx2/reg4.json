@@ -1,0 +1,182 @@
+{
+ "registered_at": "2026-12-01 00:26",
+ "inputs": {
+  "出处": "fx2 备用（12-01 00:2x）：080 被 kimiz 的容器占着，fx2 00:24 STOPPED。如果只剩 086 / 084 两台 P（4 PP4，32 卡）或 5 PP4（再加一台），预测是多少。P 全开 +4.69 %，D 只有 W -2.11 %，名额 24 + 8，路由关，存储照 4 台。",
+  "cases": [
+   [
+    "4 PP4（086 + 084），W，名额 24",
+    {
+     "kp": 4,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1056,
+      1120,
+      1184,
+      1248,
+      1312
+     ]
+    }
+   ],
+   [
+    "5 PP4，W，名额 24",
+    {
+     "kp": 5,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1312,
+      1376,
+      1440,
+      1504
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "4 PP4（086 + 084），W，名额 24",
+   "levers": {
+    "kp": 4,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1056,
+     1120,
+     1184,
+     1248,
+     1312
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 1056,
+    "per_gpu": 529.576,
+    "tpot_p50": 10.612,
+    "ttft_p50": 1.324,
+    "ttft_p90": 7.879,
+    "p_util": 0.894,
+    "per_card": 11.324,
+    "done_rate": 16.793,
+    "uncached": 5269.344,
+    "uncached_equivalent": 5564,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1056,
+     "per_gpu": 529.576,
+     "tpot_p50": 10.612,
+     "ttft_p50": 1.324,
+     "ttft_p90": 7.879,
+     "p_util": 0.894,
+     "per_card": 11.324,
+     "done_rate": 16.793,
+     "uncached": 5269.344,
+     "uncached_equivalent": 5564,
+     "ok": true
+    },
+    {
+     "lanes": 1120,
+     "per_gpu": 544.985,
+     "tpot_p50": 11.005,
+     "ttft_p50": 1.527,
+     "ttft_p90": 11.948,
+     "p_util": 0.923,
+     "per_card": 11.99,
+     "done_rate": 17.153,
+     "uncached": 5326.126,
+     "uncached_equivalent": 5624,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  },
+  {
+   "name": "5 PP4，W，名额 24",
+   "levers": {
+    "kp": 5,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1312,
+     1376,
+     1440,
+     1504
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1376,
+    "per_gpu": 586.491,
+    "tpot_p50": 12.792,
+    "ttft_p50": 1.316,
+    "ttft_p90": 6.854,
+    "p_util": 0.886,
+    "per_card": 16.931,
+    "done_rate": 20.807,
+    "uncached": 5267.393,
+    "uncached_equivalent": 5562,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1312,
+     "per_gpu": 575.102,
+     "tpot_p50": 12.421,
+     "ttft_p50": 1.283,
+     "ttft_p90": 6.099,
+     "p_util": 0.875,
+     "per_card": 16.274,
+     "done_rate": 20.473,
+     "uncached": 5291.295,
+     "uncached_equivalent": 5587,
+     "ok": true
+    },
+    {
+     "lanes": 1376,
+     "per_gpu": 586.491,
+     "tpot_p50": 12.792,
+     "ttft_p50": 1.316,
+     "ttft_p90": 6.854,
+     "p_util": 0.886,
+     "per_card": 16.931,
+     "done_rate": 20.807,
+     "uncached": 5267.393,
+     "uncached_equivalent": 5562,
+     "ok": true
+    },
+    {
+     "lanes": 1440,
+     "per_gpu": 601.237,
+     "tpot_p50": 13.303,
+     "ttft_p50": 1.405,
+     "ttft_p90": 9.222,
+     "p_util": 0.921,
+     "per_card": 18.021,
+     "done_rate": 21.464,
+     "uncached": 5308.074,
+     "uncached_equivalent": 5605,
+     "ok": false
+    }
+   ],
+   "seconds": 33
+  }
+ ]
+}

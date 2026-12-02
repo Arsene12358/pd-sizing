@@ -25,9 +25,11 @@ import json
 import sys
 from datetime import datetime
 
-LIMIT_TPOT = 0.10      # AGENTS.md: TPOT within 10 %
-LIMIT_TPUT = 0.10      # AGENTS.md: throughput within 10 %
-LIMIT_TTFT = 0.30      # AGENTS.md: first token within 30 %, and the same pass / fail verdict
+LIMIT_TPOT = 0.10  # AGENTS.md: TPOT within 10 %
+LIMIT_TPUT = 0.10  # AGENTS.md: throughput within 10 %
+LIMIT_TTFT = (
+    0.30  # AGENTS.md: first token within 30 %, and the same pass / fail verdict
+)
 
 
 def when(text):
@@ -66,7 +68,11 @@ def main():
     elif t_reg is None or t_run is None:
         rule("预测先登记", False, "缺登记时间或开跑时间")
     else:
-        rule("预测先登记", t_reg <= t_run, f"登记 {p['registered_at']}，开跑 {m['run_started_at']}")
+        rule(
+            "预测先登记",
+            t_reg <= t_run,
+            f"登记 {p['registered_at']}，开跑 {m['run_started_at']}",
+        )
 
     # 2. does the measured point meet the SLA (the tolerance applies to the measured TPOT only)
     tpot_limit = sla["tpot_ms"] * (1 + tol) if sla.get("tpot_ms") is not None else None
@@ -74,13 +80,24 @@ def main():
     m_ttft_ok = m["ttft_s"] <= sla["ttft_s"]
     m_err_ok = m.get("errors", 0) == 0
     m_ok = m_tpot_ok and m_ttft_ok and m_err_ok
-    print(f"实测点{'达标' if m_ok else '不达标'}："
-          f"TPOT {m['tpot_ms']:.2f} ms" + ("（这一档没有 TPOT 目标）；" if tpot_limit is None else f"（上限 {tpot_limit:.2f}）{'过' if m_tpot_ok else '不过'}；") +
-          f"首 token {m['ttft_s']:.2f} s（上限 {sla['ttft_s']}）{'过' if m_ttft_ok else '不过'}；"
-          f"失败请求 {m.get('errors', 0)} 个{'，过' if m_err_ok else '，不过'}")
+    print(
+        f"实测点{'达标' if m_ok else '不达标'}："
+        f"TPOT {m['tpot_ms']:.2f} ms"
+        + (
+            "（这一档没有 TPOT 目标）；"
+            if tpot_limit is None
+            else f"（上限 {tpot_limit:.2f}）{'过' if m_tpot_ok else '不过'}；"
+        )
+        + f"首 token {m['ttft_s']:.2f} s（上限 {sla['ttft_s']}）{'过' if m_ttft_ok else '不过'}；"
+        f"失败请求 {m.get('errors', 0)} 个{'，过' if m_err_ok else '，不过'}"
+    )
 
     # 3. the prediction's own verdict uses the target itself, and must agree with the measurement on first token
-    p_tpot_ok = pred.get("tpot_ms") is None or sla.get("tpot_ms") is None or pred["tpot_ms"] <= sla["tpot_ms"] * (1 + 1e-9)
+    p_tpot_ok = (
+        pred.get("tpot_ms") is None
+        or sla.get("tpot_ms") is None
+        or pred["tpot_ms"] <= sla["tpot_ms"] * (1 + 1e-9)
+    )
     if pred.get("ttft_s") is None:
         if "ttft_pass" not in pred:
             print("predicted.ttft_s 是空的，又没有 ttft_pass")
@@ -88,20 +105,33 @@ def main():
         p_ttft_ok = bool(pred["ttft_pass"])
     else:
         p_ttft_ok = pred["ttft_s"] <= sla["ttft_s"]
-    rule("首 token 的达标判断一致", p_ttft_ok == m_ttft_ok,
-         f"预测{'达标' if p_ttft_ok else '不达标'}，实测{'达标' if m_ttft_ok else '不达标'}")
+    rule(
+        "首 token 的达标判断一致",
+        p_ttft_ok == m_ttft_ok,
+        f"预测{'达标' if p_ttft_ok else '不达标'}，实测{'达标' if m_ttft_ok else '不达标'}",
+    )
     if not p_tpot_ok:
-        print(f"注意：预测的 TPOT {pred['tpot_ms']:.2f} ms 高于目标 {sla['tpot_ms']}，这个点不该被选中")
+        print(
+            f"注意：预测的 TPOT {pred['tpot_ms']:.2f} ms 高于目标 {sla['tpot_ms']}，这个点不该被选中"
+        )
 
     # 4. numbers
-    for name, key, limit in (("每 GPU 吞吐", "per_gpu", LIMIT_TPUT), ("TPOT", "tpot_ms", LIMIT_TPOT),
-                             ("首 token", "ttft_s", LIMIT_TTFT)):
+    for name, key, limit in (
+        ("每 GPU 吞吐", "per_gpu", LIMIT_TPUT),
+        ("TPOT", "tpot_ms", LIMIT_TPOT),
+        ("首 token", "ttft_s", LIMIT_TTFT),
+    ):
         if pred.get(key) is None:
-            rows.append(("没有数", f"{name}偏差在 ±{limit:.0%} 内", "预测没有给出这个数，跳过"))
+            rows.append(
+                ("没有数", f"{name}偏差在 ±{limit:.0%} 内", "预测没有给出这个数，跳过")
+            )
             continue
         d = dev(pred[key], m[key])
-        rule(f"{name}偏差在 ±{limit:.0%} 内", abs(d) <= limit,
-             f"预测 {pred[key]:g}，实测 {m[key]:g}，{d:+.1%}")
+        rule(
+            f"{name}偏差在 ±{limit:.0%} 内",
+            abs(d) <= limit,
+            f"预测 {pred[key]:g}，实测 {m[key]:g}，{d:+.1%}",
+        )
 
     width = max(len(r[1]) for r in rows)
     for verdict, name, text in rows:
@@ -115,7 +145,9 @@ def main():
         for k in sorted(common, key=lambda k: -abs(dev(pi[k], mi[k]))):
             print(f"  {k}: 预测 {pi[k]:g}，实测 {mi[k]:g}，{dev(pi[k], mi[k]):+.1%}")
 
-    print("配比对不对不在这里判：看选点上是谁先到头，用相邻配比的上界来确认，见 wiki/ratio-check-two-bounds.md。")
+    print(
+        "配比对不对不在这里判：看选点上是谁先到头，用相邻配比的上界来确认，见 wiki/ratio-check-two-bounds.md。"
+    )
     print("结论：" + ("这个点的预测合格" if ok else "这个点的预测不合格"))
     return 0 if ok else 1
 

@@ -1,0 +1,57 @@
+#!/bin/bash
+# KDA 改写的 D 单压（总控 11-30 21:5x 派：用户要每轮比当前最好高 5 %，WK + 名额 25 不够）。083 单机 DEP8（树 sglang-pr-dtest，补丁由 decode / kernels 打好），
+# P 用 080，接受长度固定 4.2；臂 WK -> WK+R -> WK（ABA），每卡 20 / 22 / 24，命令和 #4 一样（nsd_run.sh，上下文目标 174,000），量改写 R 在 WK 之上再省多少。
+# 判据（总控）：每卡 20 / 22 / 24 下每步平均都变短，平均 >= 1 %，且大于两次 WK 之差的 2 倍。我判完 touch rw.go（过）或 rw.skip（不过）。
+# 过了再起一次栈给 specdec 核接受长度：D = WK + R（+ SPECX），接受长度不固定；P = 080 两个 PP4（不带存储）；specdec 的 sg_screen83c.sh 两次（rw1a、rw1b，
+# 079 本机的 toklin-cli 当客户端，不碰 086）。留栈等 specdec 回话（rw.down），最多 1 h；拆栈后写 "RW83 END"。
+# 开始条件：series.log 有 "SW83 END"（宽块核对的栈已拆），并且 $T/rw.env 存在（decode / kernels 写：一行，R 的开关 K=V，补丁已打在 sglang-pr-dtest 上并核过）。
+# 文件名故意含 "d4_ab.sh"：fx2_wait 的进程检查认它，这条链没完，fx2 不会起。截止：02:45 看门狗停整个进程组，停 083 / 080，写 "RW83 END"。
+# 在 079 上脱离运行（必须 setsid）：setsid nohup bash d4_ab.sh.rw > /root/toklin-glm53/tmp_pd-sizing/rw.out 2>&1 < /dev/null &
+set -u
+S=/root/toklin-glm53/stress; T=/root/toklin-glm53/tmp_pd-sizing; L=/root/toklin-glm53/logs; H="ssh -n -o BatchMode=yes -o ConnectTimeout=10"
+BASE="SGLANG_SM120_FP4_MEGA_MOE=lsa_where_reachable DG_SM120_MEGA_MOE_BUILD_DIR=/work/dgk/build_root SGLANG_X_KDA_DEFERRED_FOLD=1 SGLANG_X_KDA_VERIFY_BV=8"
+WK=${ARMBASE:-SGLANG_X_DSA_DEC_WIDE_BLOCK=1 SGLANG_X_KDA_VERIFY_PREP=1}
+say() { echo "RW83 $* $(date +%T)" >> $L/series.log; }
+down() { for n in 83 80; do $H root@10.33.1.$n "/root/glm53-wideep/stress/node2.sh stop" > /dev/null 2>&1; done; }
+cd $S
+[ "$(ps -o pgid= $$ | tr -d ' ')" = "$$" ] || { echo "start it with setsid: the deadline stops this whole process group"; exit 2; }
+MAIN=$$; N0=$(wc -l < $L/series.log); rm -f $T/rw.go $T/rw.skip $T/rw.down
+DL=$(date -d 02:45 +%s); [ $DL -lt $(date +%s) ] && DL=$((DL + 86400))
+( trap '' TERM; while [ $(date +%s) -lt $DL ]; do sleep 30; kill -0 $MAIN 2>/dev/null || exit 0; done
+  say "deadline $(date -d @$DL +%T) reached: stopping the chain"; kill -TERM -- -$MAIN; sleep 10; down; say "END: stopped by the deadline (083 / 080 stopped)" ) &
+say "armed: waits for 'SW83 END' and $T/rw.env; arms WK WK+R WK on DEP8 83 (tree sglang-pr-dtest), P 80, acc 4.2, levels 20 22 24; then rw.go -> specdec's two replays; deadline $(date -d @$DL +%T)"
+until grep -q "^SW83 END" $L/series.log && [ -s $T/rw.env ]; do sleep 20; done
+R=$(head -n 1 $T/rw.env | tr -d '\r')
+case "$R" in SGLANG_*=*) ;; *) say "rw.env does not hold a SGLANG_ switch ([$R]): STOPPED, nothing started"; say "END: nothing started"; exit 1;; esac
+for n in 83 80; do v=$($H root@10.33.1.$n "nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | sort -n | tail -n 1"); [ "${v:-99999}" -le 1000 ] || { say "node $n not free (${v:-?} MiB): STOPPED"; say "END: STOPPED before boot, nothing started"; exit 1; }; done
+say "start: R = [$R], arms WK [$WK] -> WK+R -> WK"
+k=0
+for A in "WK|$WK" "WKR|$WK $R" "WK2|$WK"; do
+  IFS='|' read -r NAME X <<< "$A"; k=$((k + 1)); RUN=rw-$k-$NAME
+  [ -f $S/stop.rw ] && { say "stop file present before arm $k $NAME"; break; }
+  say "arm $k $NAME: start, extra decode env [$X]"
+  DN=83 N=8 BMAX=28 ACC=4.2 DTREE=/work/n2/sglang-pr-dtest/python DPLACE="--init-expert-location /work/placement/ep8_deepseek_agentx.pt" DXENV="$BASE $X" \
+    ./nsd_run.sh $RUN 80 dset_dep16_288.json "20 22 24" 174000 "" "" > $L/$RUN.nsd.out 2>&1 < /dev/null
+  say "arm $k $NAME: AGXD6 xenv: $(grep "AGXD6 $RUN-d" $L/series.log | tail -n 1 | grep -o 'xenv \[.*' | cut -c1-260)"
+  say "arm $k $NAME: steps: $(grep '^STEPS' /root/toklin-glm53/runs/$RUN/steps.log 2>/dev/null | grep -o 'b2[024]-w1\|accept [0-9.]*\| 2[024]: [0-9.]*, mean [0-9.]* ([0-9]*)' | tr '\n' ' ' | cut -c1-600)"
+done
+say "D single stress done: waiting for rw.go (R passed) or rw.skip, at most 1 h"
+for i in $(seq 1 360); do [ -f $T/rw.go ] || [ -f $T/rw.skip ] && break; sleep 10; done
+[ -f $T/rw.go ] || { down; say "END: no rw.go (skipped or 1 h without an answer); 083 / 080 stopped"; exit 0; }
+$H root@10.33.1.83 "rm -f /root/glm53-wideep/dgk/build_root/*/lock"
+PX="--enable-hierarchical-cache --hicache-size 150 --schedule-policy shortest-prefill-first --shortest-prefill-aging-factor 0.05"
+(L3=0 XENV="SGLANG_OPT_MAMBA_HOST_ONLY_CHECKPOINT=1 SGLANG_X_DSA_SKIP_EMPTY_ROPE_CAT=1 SGLANG_X_MAMBA_TAIL_CHECKPOINT=2048" PXTRA="$PX" $S/agx_p3.sh rw-p80 80 240 9000000 0.85 32 > $L/rw-p80.out 2>&1) &
+PB=$!
+DTREE=/work/n2/sglang-pr-dtest/python READY=1200 GRP=1 FP8D=2 XENV="$BASE $WK $R ${SPECX:-}" \
+  $S/agx_d6.sh rw-d 8 "83" 28 8000000 nat 16384 --init-expert-location /work/placement/ep8_deepseek_agentx.pt > $L/rw-d.out 2>&1
+wait $PB
+grep -q "AGXD rw-d .*READY" $L/series.log || { down; say "END: decode rw-d not ready; 083 / 080 stopped"; exit 1; }
+say "stack up for specdec (D rw-d on 83: [$WK $R ${SPECX:-}], acc nat; P rw-p80 off); replays on 079's toklin-cli"
+for tg in rw1a rw1b; do
+  say "sg_screen83 $tg start"
+  (cd /root/toklin-glm53/tmp_specdec && BOOT=0 DTAG=rw-d PNS=80 RARGS="--cap-out 1000" ./sg_screen83c.sh $tg ft-ctl-r8 6 n2hf32 32 > $T/rw-$tg.out 2>&1)
+  say "sg_screen83 $tg done: $(grep "SCREEN $tg acceptance" $L/n2_screen.log | tail -n 1 | cut -c1-200)"
+done
+say "SPEC DONE: stack LEFT UP for specdec's reading (D log 83:/root/glm53-wideep/logs/rw-d.node0.log); rw.down or 1 h"
+for i in $(seq 1 360); do [ -f $T/rw.down ] && break; sleep 10; done
+down; say "END: replays done, stack stopped (083 / 080 free)"

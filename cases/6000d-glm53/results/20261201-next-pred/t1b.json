@@ -1,0 +1,270 @@
+{
+ "at": "2026-12-01 11:15",
+ "inputs": {
+  "出处": "t1 里 WOF 开时存储写满、2,182 s 起淘汰、每请求现算反而多 745。补两份把“补写本身的收益”和“存储不够”拆开：存储放大 3 倍（不碰线）时 WOF 开 / 关；存储照 4 x 2.95e12、淘汰按 fx2 登记时的一遍只删 4.4 %（low 0.856）时 WOF 开。都在 1,472 路，不在第一档不过时停。",
+  "cases": [
+   [
+    "5 PP4 CA8192 WOF关 存储x3",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 3.162,
+     "grid": [
+      1472,
+      1504,
+      1536
+     ]
+    }
+   ],
+   [
+    "5 PP4 CA8192 WOF开 存储x3",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 3.162,
+     "wof": 1,
+     "grid": [
+      1472,
+      1504,
+      1536,
+      1568,
+      1600,
+      1632
+     ]
+    }
+   ],
+   [
+    "5 PP4 CA8192 WOF开 删4.4%",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "wof": 1,
+     "l3_low": 0.856,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "5 PP4 CA8192 WOF关 存储x3",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 3.162,
+    "grid": [
+     1472,
+     1504,
+     1536
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 615.451,
+    "tpot_p50": 13.664,
+    "ttft_p50": 1.379,
+    "ttft_p90": 7.509,
+    "p_util": 0.898,
+    "per_card": 19.01,
+    "done_rate": 21.948,
+    "uncached": 5060.347,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3297,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8215786108480.0,
+    "l3_end_vs_line": 0.2578,
+    "l3_peak_vs_line": 0.2578,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 615.451,
+     "tpot_p50": 13.664,
+     "ttft_p50": 1.379,
+     "ttft_p90": 7.509,
+     "p_util": 0.898,
+     "per_card": 19.01,
+     "done_rate": 21.948,
+     "uncached": 5060.347,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3297,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8215786108480.0,
+     "l3_end_vs_line": 0.2578,
+     "l3_peak_vs_line": 0.2578,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 624.026,
+     "tpot_p50": 13.899,
+     "ttft_p50": 1.402,
+     "ttft_p90": 7.738,
+     "p_util": 0.911,
+     "per_card": 19.586,
+     "done_rate": 22.216,
+     "uncached": 5070.423,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3359,
+     "l3_bytes_start": 2166425749760.0,
+     "l3_bytes_end": 8430929859200.0,
+     "l3_end_vs_line": 0.2645,
+     "l3_peak_vs_line": 0.2645,
+     "ok": false
+    }
+   ],
+   "seconds": 27
+  },
+  {
+   "name": "5 PP4 CA8192 WOF开 存储x3",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 3.162,
+    "wof": 1,
+    "grid": [
+     1472,
+     1504,
+     1536,
+     1568,
+     1600,
+     1632
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 614.755,
+    "tpot_p50": 13.657,
+    "ttft_p50": 1.384,
+    "ttft_p90": 7.61,
+    "p_util": 0.897,
+    "per_card": 19.007,
+    "done_rate": 21.94,
+    "uncached": 5059.226,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.9927,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 15683137360640.0,
+    "l3_end_vs_line": 0.4921,
+    "l3_peak_vs_line": 0.4921,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 614.755,
+     "tpot_p50": 13.657,
+     "ttft_p50": 1.384,
+     "ttft_p90": 7.61,
+     "p_util": 0.897,
+     "per_card": 19.007,
+     "done_rate": 21.94,
+     "uncached": 5059.226,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.9927,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 15683137360640.0,
+     "l3_end_vs_line": 0.4921,
+     "l3_peak_vs_line": 0.4921,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 622.478,
+     "tpot_p50": 13.874,
+     "ttft_p50": 1.415,
+     "ttft_p90": 8.321,
+     "p_util": 0.911,
+     "per_card": 19.508,
+     "done_rate": 22.193,
+     "uncached": 5077.448,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.9928,
+     "l3_bytes_start": 2166425749760.0,
+     "l3_bytes_end": 15900614474560.0,
+     "l3_end_vs_line": 0.4989,
+     "l3_peak_vs_line": 0.4989,
+     "ok": false
+    }
+   ],
+   "seconds": 30
+  },
+  {
+   "name": "5 PP4 CA8192 WOF开 删4.4%",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "wof": 1,
+    "l3_low": 0.856,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1
+   },
+   "gpus": 36,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 601.847,
+     "tpot_p50": 13.608,
+     "ttft_p50": 1.622,
+     "ttft_p90": 10.471,
+     "p_util": 0.986,
+     "per_card": 18.34,
+     "done_rate": 21.426,
+     "uncached": 5692.168,
+     "l3_first_eviction": [
+      2182.142240094598
+     ],
+     "state_write_share": 0.9938,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 10425140186880.0,
+     "l3_end_vs_line": 0.9813,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  }
+ ]
+}

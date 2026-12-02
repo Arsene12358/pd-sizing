@@ -1,0 +1,38 @@
+[
+ {
+  "kp": 3,
+  "lanes": 856,
+  "same_engine": true,
+  "store": true,
+  "lane_route": true,
+  "uncached": 5221,
+  "per_gpu": 482.6,
+  "child_first_n": 1225,
+  "hit_share": 0.442,
+  "miss_tokens_per_request": 584,
+  "why": {
+   "None": 635,
+   "late": 47,
+   "not run": 2
+  },
+  "hit_via_store": 97
+ },
+ {
+  "kp": 6,
+  "lanes": 1712,
+  "same_engine": true,
+  "store": true,
+  "lane_route": true,
+  "uncached": 5210,
+  "per_gpu": 605.3,
+  "child_first_n": 2269,
+  "hit_share": 0.481,
+  "miss_tokens_per_request": 494,
+  "why": {
+   "None": 1087,
+   "late": 72,
+   "not run": 19
+  },
+  "hit_via_store": 127
+ }
+]

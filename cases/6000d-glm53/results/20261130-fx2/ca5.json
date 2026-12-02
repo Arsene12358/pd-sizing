@@ -1,0 +1,205 @@
+{
+ "registered_at": "2026-12-01 09:11",
+ "inputs": {
+  "出处": "kvcache 12-01 09:3x 要的：下一轮 5 PP4（86:a 86:b 80:a 80:b 84:a）+ 缓存感知路由（cache_aware，门槛 8192）的路数。其余同 fx2b：P 全开 +4.69 %【单压 #1】，D 只有 W -2.11 %【单压 #4】，名额 24 + 8，fastids 开。存储四台 x 2.95e12 = 1.18e13 = fx1 回放基数 1.12e13 的 1.054 倍。另算同配置路由关作对照。",
+  "cases": [
+   [
+    "5 PP4，缓存感知路由，W，名额 24",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1376,
+      1440,
+      1504,
+      1568,
+      1632,
+      1696
+     ]
+    }
+   ],
+   [
+    "5 PP4，路由关（对照），W，名额 24",
+    {
+     "kp": 5,
+     "route": 0,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1312,
+      1376,
+      1440,
+      1504
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "5 PP4，缓存感知路由，W，名额 24",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1376,
+     1440,
+     1504,
+     1568,
+     1632,
+     1696
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1440,
+    "per_gpu": 607.112,
+    "tpot_p50": 13.435,
+    "ttft_p50": 1.331,
+    "ttft_p90": 6.806,
+    "p_util": 0.885,
+    "per_card": 18.329,
+    "done_rate": 21.649,
+    "uncached": 5058.198,
+    "uncached_equivalent": 5341,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1376,
+     "per_gpu": 590.031,
+     "tpot_p50": 12.76,
+     "ttft_p50": 1.266,
+     "ttft_p90": 5.516,
+     "p_util": 0.847,
+     "per_card": 17.018,
+     "done_rate": 20.883,
+     "uncached": 5017.325,
+     "uncached_equivalent": 5298,
+     "ok": true
+    },
+    {
+     "lanes": 1440,
+     "per_gpu": 607.112,
+     "tpot_p50": 13.435,
+     "ttft_p50": 1.331,
+     "ttft_p90": 6.806,
+     "p_util": 0.885,
+     "per_card": 18.329,
+     "done_rate": 21.649,
+     "uncached": 5058.198,
+     "uncached_equivalent": 5341,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 624.026,
+     "tpot_p50": 13.899,
+     "ttft_p50": 1.402,
+     "ttft_p90": 7.738,
+     "p_util": 0.911,
+     "per_card": 19.586,
+     "done_rate": 22.216,
+     "uncached": 5070.423,
+     "uncached_equivalent": 5354,
+     "ok": false
+    }
+   ],
+   "seconds": 37
+  },
+  {
+   "name": "5 PP4，路由关（对照），W，名额 24",
+   "levers": {
+    "kp": 5,
+    "route": 0,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1312,
+     1376,
+     1440,
+     1504
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1376,
+    "per_gpu": 586.491,
+    "tpot_p50": 12.792,
+    "ttft_p50": 1.316,
+    "ttft_p90": 6.854,
+    "p_util": 0.886,
+    "per_card": 16.931,
+    "done_rate": 20.807,
+    "uncached": 5267.393,
+    "uncached_equivalent": 5562,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1312,
+     "per_gpu": 575.102,
+     "tpot_p50": 12.421,
+     "ttft_p50": 1.283,
+     "ttft_p90": 6.099,
+     "p_util": 0.875,
+     "per_card": 16.274,
+     "done_rate": 20.473,
+     "uncached": 5291.295,
+     "uncached_equivalent": 5587,
+     "ok": true
+    },
+    {
+     "lanes": 1376,
+     "per_gpu": 586.491,
+     "tpot_p50": 12.792,
+     "ttft_p50": 1.316,
+     "ttft_p90": 6.854,
+     "p_util": 0.886,
+     "per_card": 16.931,
+     "done_rate": 20.807,
+     "uncached": 5267.393,
+     "uncached_equivalent": 5562,
+     "ok": true
+    },
+    {
+     "lanes": 1440,
+     "per_gpu": 601.237,
+     "tpot_p50": 13.303,
+     "ttft_p50": 1.405,
+     "ttft_p90": 9.222,
+     "p_util": 0.921,
+     "per_card": 18.021,
+     "done_rate": 21.464,
+     "uncached": 5308.074,
+     "uncached_equivalent": 5605,
+     "ok": false
+    }
+   ],
+   "seconds": 36
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "at": "2026-12-01 19:16",
+ "inputs": {
+  "出处": "kvcache 18:5x：N = 2M / 4M 时回放里靠存储读回的请求数和每请求摊到的读回 token（实测 fx2d：1,308 个请求、每请求约 2,600）。配置同 in_delay.json 的现状那档，1,824 路。",
+  "cases": [
+   [
+    "现状 6PP4 CA（D 1.07）名额24 N=2M 读回统计",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.054,
+     "early_slot": 1,
+     "p_gain": 0.0354,
+     "d_step_rel": 0.0165,
+     "cap": 24,
+     "delay": 2000000,
+     "grid": [
+      1824
+     ],
+     "nobreak": 1
+    }
+   ],
+   [
+    "现状 6PP4 CA（D 1.07）名额24 N=4M 读回统计",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.054,
+     "early_slot": 1,
+     "p_gain": 0.0354,
+     "d_step_rel": 0.0165,
+     "cap": 24,
+     "delay": 4000000,
+     "grid": [
+      1824
+     ],
+     "nobreak": 1
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "现状 6PP4 CA（D 1.07）名额24 N=2M 读回统计",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 2000000,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 612.228,
+    "tpot_p50": 15.182,
+    "ttft_p50": 7.749,
+    "ttft_p90": 14.964,
+    "p_util": 0.874,
+    "per_card": 23.519,
+    "done_rate": 24.496,
+    "uncached": 5233.94,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 87.6,
+     "late": 112.8,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 316,
+     "late": 243,
+     "other engine": 22
+    },
+    "state_write_share": 0.3578,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9850118418880.0,
+    "l3_end_vs_line": 0.9271,
+    "l3_peak_vs_line": 0.9271,
+    "ok": true,
+    "pool_use_mean": 0.802,
+    "pool_use_p90": 0.966,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9359,
+    "l3_read_reqs": 1694,
+    "l3_tokens_per_req": 2970.6,
+    "l3_tokens_per_read": 156686,
+    "slot_idle_share": 0.327
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 612.228,
+     "tpot_p50": 15.182,
+     "ttft_p50": 7.749,
+     "ttft_p90": 14.964,
+     "p_util": 0.874,
+     "per_card": 23.519,
+     "done_rate": 24.496,
+     "uncached": 5233.94,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.6,
+      "late": 112.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 316,
+      "late": 243,
+      "other engine": 22
+     },
+     "state_write_share": 0.3578,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9850118418880.0,
+     "l3_end_vs_line": 0.9271,
+     "l3_peak_vs_line": 0.9271,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9359,
+     "l3_read_reqs": 1694,
+     "l3_tokens_per_req": 2970.6,
+     "l3_tokens_per_read": 156686,
+     "slot_idle_share": 0.327
+    }
+   ],
+   "seconds": 15
+  },
+  {
+   "name": "现状 6PP4 CA（D 1.07）名额24 N=4M 读回统计",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 4000000,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 612.897,
+    "tpot_p50": 15.184,
+    "ttft_p50": 7.707,
+    "ttft_p90": 14.897,
+    "p_util": 0.876,
+    "per_card": 23.534,
+    "done_rate": 24.521,
+    "uncached": 5242.138,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 88.2,
+     "late": 116.7,
+     "other engine": 1.3
+    },
+    "lost_by": {
+     "not run": 316,
+     "late": 250,
+     "other engine": 28
+    },
+    "state_write_share": 0.2576,
+    "l3_bytes_start": 2601657344640.0,
+    "l3_bytes_end": 8614650581760.0,
+    "l3_end_vs_line": 0.8108,
+    "l3_peak_vs_line": 0.8108,
+    "ok": true,
+    "pool_use_mean": 0.801,
+    "pool_use_p90": 0.966,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9345,
+    "l3_read_reqs": 1671,
+    "l3_tokens_per_req": 2962.2,
+    "l3_tokens_per_read": 158544,
+    "slot_idle_share": 0.3266
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 612.897,
+     "tpot_p50": 15.184,
+     "ttft_p50": 7.707,
+     "ttft_p90": 14.897,
+     "p_util": 0.876,
+     "per_card": 23.534,
+     "done_rate": 24.521,
+     "uncached": 5242.138,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 88.2,
+      "late": 116.7,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 316,
+      "late": 250,
+      "other engine": 28
+     },
+     "state_write_share": 0.2576,
+     "l3_bytes_start": 2601657344640.0,
+     "l3_bytes_end": 8614650581760.0,
+     "l3_end_vs_line": 0.8108,
+     "l3_peak_vs_line": 0.8108,
+     "ok": true,
+     "pool_use_mean": 0.801,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9345,
+     "l3_read_reqs": 1671,
+     "l3_tokens_per_req": 2962.2,
+     "l3_tokens_per_read": 158544,
+     "slot_idle_share": 0.3266
+    }
+   ],
+   "seconds": 19
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+  存储 0.75，W 开                             1696 路： 610.2 /GPU  TPOT 15.08  首 token p50  3.64 p90 10.04  P 0.931  每卡 23.15 / 24  不过
+  存储 0.75，W 关                             1760 路： 600.1 /GPU  TPOT 15.44  首 token p50  5.51 p90 13.09  P 0.940  每卡 23.26 / 24  不过
+  存储 1.07，W 开                             1760 路： 615.9 /GPU  TPOT 15.11  首 token p50  4.68 p90 11.21  P 0.896  每卡 23.52 / 24  过
+
+                                            卡     路数    每GPU    TPOT   首p90      P       每卡
+存储 0.75，W 开                              1,632 路就不过：{'lanes': 1696, 'per_gpu': 610.214, 'tpot_p50': 15.083, 'ttft_p50': 3.637, 'ttft_p90': 10.039, 'p_util': 0.931, 'per_card': 23.146, 'done_rate': 24.335, 'uncached': 5672.113, 'uncached_equivalent': 5990, 'ok': False}
+存储 0.75，W 关                              1,632 路就不过：{'lanes': 1760, 'per_gpu': 600.055, 'tpot_p50': 15.437, 'ttft_p50': 5.515, 'ttft_p90': 13.085, 'p_util': 0.94, 'per_card': 23.259, 'done_rate': 24.012, 'uncached': 5804.261, 'uncached_equivalent': 6129, 'ok': False}
+存储 1.07，W 开                                40   1760   615.9   15.11  11.21  0.896    23.52

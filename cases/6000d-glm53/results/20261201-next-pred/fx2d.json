@@ -1,0 +1,1741 @@
+{
+ "at": "2026-12-01 15:22",
+ "inputs": {
+  "出处": "总控 12-01 15:1x：fx2d 中途数（引擎侧，非 aiperf）D 每步比 fx1 同档快 1.65–2.08 ms【decode 读日志】，约 631 /GPU，D 先满。A = 把 D 换成实测重算 fx2d（6 PP4，路由关，名额 24，1,760 路）；B / C / D = 下一轮候选。D 每步省的 ms 除以 fx1 校准后 DEP16 每卡 24 条时的 64.93 ms。P：全开 +4.69 %【单压 #1】；D 档的 P 侧各项（不改精度）：adr +1.1 %【单压】、nx +0.45 %（0.2–0.7 中值）、nc +0.4 %、mh +0.7 %【后三项估】，相乘；分块 8192 用 prefill 的中值 +2.5 %【估】。存储 4 x 2.95e12，淘汰后腾到 0.70。",
+  "cases": [
+   [
+    "A fx2d 重算 D 实测低 名额24 路由关",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 0,
+     "cap": 24,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1
+    }
+   ],
+   [
+    "A fx2d 重算 D 实测高 名额24 路由关",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 0,
+     "cap": 24,
+     "d_step_rel": 0.032,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1
+    }
+   ],
+   [
+    "B 6PP4 路由关 D实测低 名额25",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 0,
+     "cap": 25,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "B 6PP4 路由关 D实测低 名额26",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 0,
+     "cap": 26,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "B 6PP4 路由关 D实测高 名额25",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 0,
+     "cap": 25,
+     "d_step_rel": 0.032,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "B 6PP4 路由关 D实测高 名额26",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 0,
+     "cap": 26,
+     "d_step_rel": 0.032,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "C 6PP4 缓存感知 D实测低 名额24",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 1,
+     "cap": 24,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "C 6PP4 缓存感知 D实测低 名额25",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 1,
+     "cap": 25,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "C 6PP4 缓存感知 D实测低 名额26",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 1,
+     "cap": 26,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "C 6PP4 缓存感知 D实测高 名额24",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 1,
+     "cap": 24,
+     "d_step_rel": 0.032,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "C 6PP4 缓存感知 D实测高 名额25",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 1,
+     "cap": 25,
+     "d_step_rel": 0.032,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "C 6PP4 缓存感知 D实测高 名额26",
+    {
+     "kp": 6,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "route": 1,
+     "cap": 26,
+     "d_step_rel": 0.032,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "D 5PP4 缓存感知 D实测低 P不改精度四项+2.65%",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1472,
+      1536,
+      1600,
+      1664,
+      1728
+     ]
+    }
+   ],
+   [
+    "D 5PP4 缓存感知 D实测低 再加分块8192中值+2.5%",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "p_gain": 0.1013,
+     "l3_scale": 1.054,
+     "d_step_rel": 0.0254,
+     "grid": [
+      1472,
+      1536,
+      1600,
+      1664,
+      1728
+     ]
+    }
+   ],
+   [
+    "D 5PP4 缓存感知 D实测高 P不改精度四项+2.65%",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "d_step_rel": 0.032,
+     "grid": [
+      1472,
+      1536,
+      1600,
+      1664,
+      1728
+     ]
+    }
+   ],
+   [
+    "D 5PP4 缓存感知 D实测高 再加分块8192中值+2.5%",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "p_gain": 0.1013,
+     "l3_scale": 1.054,
+     "d_step_rel": 0.032,
+     "grid": [
+      1472,
+      1536,
+      1600,
+      1664,
+      1728
+     ]
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "A fx2d 重算 D 实测低 名额24 路由关",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 0,
+    "cap": 24,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 616.235,
+     "tpot_p50": 15.04,
+     "ttft_p50": 4.514,
+     "ttft_p90": 11.384,
+     "p_util": 0.902,
+     "per_card": 23.408,
+     "done_rate": 24.657,
+     "uncached": 5425.07,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 93.0,
+      "not run": 96.3,
+      "late": 156.5
+     },
+     "lost_by": {
+      "other engine": 283,
+      "not run": 311,
+      "late": 219
+     },
+     "state_write_share": 0.3476,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9783056292800.0,
+     "l3_end_vs_line": 0.9208,
+     "l3_peak_vs_line": 0.9208,
+     "ok": false
+    }
+   ],
+   "seconds": 15
+  },
+  {
+   "name": "A fx2d 重算 D 实测高 名额24 路由关",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 0,
+    "cap": 24,
+    "d_step_rel": 0.032,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 621.12,
+     "tpot_p50": 14.937,
+     "ttft_p50": 4.212,
+     "ttft_p90": 10.662,
+     "p_util": 0.901,
+     "per_card": 23.423,
+     "done_rate": 24.795,
+     "uncached": 5388.754,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 80.1,
+      "not run": 91.9,
+      "late": 153.4
+     },
+     "lost_by": {
+      "other engine": 264,
+      "not run": 312,
+      "late": 223
+     },
+     "state_write_share": 0.3475,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9810402817920.0,
+     "l3_end_vs_line": 0.9234,
+     "l3_peak_vs_line": 0.9234,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  },
+  {
+   "name": "B 6PP4 路由关 D实测低 名额25",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 0,
+    "cap": 25,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 617.659,
+    "tpot_p50": 15.393,
+    "ttft_p50": 3.607,
+    "ttft_p90": 11.124,
+    "p_util": 0.9,
+    "per_card": 23.977,
+    "done_rate": 24.729,
+    "uncached": 5398.636,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "other engine": 84.4,
+     "not run": 91.1,
+     "late": 165.6,
+     "evicted": 0.4
+    },
+    "lost_by": {
+     "other engine": 278,
+     "not run": 309,
+     "late": 222,
+     "evicted": 1
+    },
+    "state_write_share": 0.3495,
+    "l3_bytes_start": 2523452504640.0,
+    "l3_bytes_end": 9833388505600.0,
+    "l3_end_vs_line": 0.9256,
+    "l3_peak_vs_line": 0.9256,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 617.659,
+     "tpot_p50": 15.393,
+     "ttft_p50": 3.607,
+     "ttft_p90": 11.124,
+     "p_util": 0.9,
+     "per_card": 23.977,
+     "done_rate": 24.729,
+     "uncached": 5398.636,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 84.4,
+      "not run": 91.1,
+      "late": 165.6,
+      "evicted": 0.4
+     },
+     "lost_by": {
+      "other engine": 278,
+      "not run": 309,
+      "late": 222,
+      "evicted": 1
+     },
+     "state_write_share": 0.3495,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9833388505600.0,
+     "l3_end_vs_line": 0.9256,
+     "l3_peak_vs_line": 0.9256,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 624.548,
+     "tpot_p50": 15.454,
+     "ttft_p50": 5.541,
+     "ttft_p90": 13.35,
+     "p_util": 0.921,
+     "per_card": 24.413,
+     "done_rate": 25.015,
+     "uncached": 5458.948,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 81.4,
+      "not run": 93.3,
+      "late": 158.5
+     },
+     "lost_by": {
+      "other engine": 258,
+      "not run": 324,
+      "late": 243
+     },
+     "state_write_share": 0.3606,
+     "l3_bytes_start": 2611521344640.0,
+     "l3_bytes_end": 10182914894400.0,
+     "l3_end_vs_line": 0.9585,
+     "l3_peak_vs_line": 0.9585,
+     "ok": false
+    }
+   ],
+   "seconds": 37
+  },
+  {
+   "name": "B 6PP4 路由关 D实测低 名额26",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 0,
+    "cap": 26,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 618.701,
+     "tpot_p50": 15.749,
+     "ttft_p50": 2.731,
+     "ttft_p90": 9.927,
+     "p_util": 0.899,
+     "per_card": 24.607,
+     "done_rate": 24.856,
+     "uncached": 5362.361,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 75.2,
+      "not run": 88.5,
+      "late": 154.8
+     },
+     "lost_by": {
+      "other engine": 276,
+      "not run": 306,
+      "late": 220
+     },
+     "state_write_share": 0.3468,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9817785783040.0,
+     "l3_end_vs_line": 0.9241,
+     "l3_peak_vs_line": 0.9241,
+     "ok": false
+    }
+   ],
+   "seconds": 19
+  },
+  {
+   "name": "B 6PP4 路由关 D实测高 名额25",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 0,
+    "cap": 25,
+    "d_step_rel": 0.032,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 622.935,
+     "tpot_p50": 15.298,
+     "ttft_p50": 3.358,
+     "ttft_p90": 10.166,
+     "p_util": 0.904,
+     "per_card": 24.006,
+     "done_rate": 24.91,
+     "uncached": 5386.628,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 79.7,
+      "not run": 89.5,
+      "late": 157.0
+     },
+     "lost_by": {
+      "other engine": 280,
+      "not run": 311,
+      "late": 215
+     },
+     "state_write_share": 0.3472,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9841033677440.0,
+     "l3_end_vs_line": 0.9263,
+     "l3_peak_vs_line": 0.9263,
+     "ok": false
+    }
+   ],
+   "seconds": 20
+  },
+  {
+   "name": "B 6PP4 路由关 D实测高 名额26",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 0,
+    "cap": 26,
+    "d_step_rel": 0.032,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.736,
+     "tpot_p50": 15.641,
+     "ttft_p50": 2.688,
+     "ttft_p90": 9.44,
+     "p_util": 0.91,
+     "per_card": 24.575,
+     "done_rate": 25.001,
+     "uncached": 5399.422,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 92.2,
+      "not run": 91.2,
+      "late": 166.9
+     },
+     "lost_by": {
+      "other engine": 295,
+      "not run": 312,
+      "late": 220
+     },
+     "state_write_share": 0.3475,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9893974694080.0,
+     "l3_end_vs_line": 0.9313,
+     "l3_peak_vs_line": 0.9313,
+     "ok": false
+    }
+   ],
+   "seconds": 21
+  },
+  {
+   "name": "C 6PP4 缓存感知 D实测低 名额24",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 1,
+    "cap": 24,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 621.366,
+    "tpot_p50": 15.062,
+    "ttft_p50": 6.888,
+    "ttft_p90": 13.956,
+    "p_util": 0.87,
+    "per_card": 23.684,
+    "done_rate": 24.831,
+    "uncached": 5196.077,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.5,
+     "late": 102.9,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 239,
+     "other engine": 20
+    },
+    "state_write_share": 0.3538,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9918192076160.0,
+    "l3_end_vs_line": 0.9335,
+    "l3_peak_vs_line": 0.9335,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 619.128,
+     "tpot_p50": 15.053,
+     "ttft_p50": 4.618,
+     "ttft_p90": 10.558,
+     "p_util": 0.857,
+     "per_card": 23.569,
+     "done_rate": 24.764,
+     "uncached": 5135.88,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 95.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 212,
+      "other engine": 22
+     },
+     "state_write_share": 0.3423,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9608353581760.0,
+     "l3_end_vs_line": 0.9044,
+     "l3_peak_vs_line": 0.9044,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 621.366,
+     "tpot_p50": 15.062,
+     "ttft_p50": 6.888,
+     "ttft_p90": 13.956,
+     "p_util": 0.87,
+     "per_card": 23.684,
+     "done_rate": 24.831,
+     "uncached": 5196.077,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.5,
+      "late": 102.9,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 239,
+      "other engine": 20
+     },
+     "state_write_share": 0.3538,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9918192076160.0,
+     "l3_end_vs_line": 0.9335,
+     "l3_peak_vs_line": 0.9335,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 622.825,
+     "tpot_p50": 15.061,
+     "ttft_p50": 9.464,
+     "ttft_p90": 17.013,
+     "p_util": 0.88,
+     "per_card": 23.709,
+     "done_rate": 24.818,
+     "uncached": 5255.625,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.7,
+      "late": 117.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 265,
+      "other engine": 23
+     },
+     "state_write_share": 0.3723,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10253165331200.0,
+     "l3_end_vs_line": 0.9651,
+     "l3_peak_vs_line": 0.9651,
+     "ok": false
+    }
+   ],
+   "seconds": 65
+  },
+  {
+   "name": "C 6PP4 缓存感知 D实测低 名额25",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 1,
+    "cap": 25,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.143,
+     "tpot_p50": 15.449,
+     "ttft_p50": 3.574,
+     "ttft_p90": 9.401,
+     "p_util": 0.862,
+     "per_card": 24.294,
+     "done_rate": 24.939,
+     "uncached": 5127.381,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.2,
+      "late": 97.2,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 222,
+      "other engine": 26
+     },
+     "state_write_share": 0.34,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9637356464960.0,
+     "l3_end_vs_line": 0.9071,
+     "l3_peak_vs_line": 0.9071,
+     "ok": false
+    }
+   ],
+   "seconds": 20
+  },
+  {
+   "name": "C 6PP4 缓存感知 D实测低 名额26",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 1,
+    "cap": 26,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 624.776,
+     "tpot_p50": 15.821,
+     "ttft_p50": 2.759,
+     "ttft_p90": 8.178,
+     "p_util": 0.865,
+     "per_card": 24.951,
+     "done_rate": 25.055,
+     "uncached": 5121.46,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.1,
+      "late": 88.7,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 299,
+      "late": 211,
+      "other engine": 24
+     },
+     "state_write_share": 0.3385,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9644168831680.0,
+     "l3_end_vs_line": 0.9077,
+     "l3_peak_vs_line": 0.9077,
+     "ok": false
+    }
+   ],
+   "seconds": 21
+  },
+  {
+   "name": "C 6PP4 缓存感知 D实测高 名额24",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 1,
+    "cap": 24,
+    "d_step_rel": 0.032,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 625.37,
+    "tpot_p50": 14.955,
+    "ttft_p50": 6.601,
+    "ttft_p90": 13.689,
+    "p_util": 0.876,
+    "per_card": 23.656,
+    "done_rate": 24.968,
+    "uncached": 5204.36,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.7,
+     "late": 103.5,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 317,
+     "late": 243,
+     "other engine": 24
+    },
+    "state_write_share": 0.3531,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9935205728640.0,
+    "l3_end_vs_line": 0.9351,
+    "l3_peak_vs_line": 0.9351,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 621.997,
+     "tpot_p50": 14.946,
+     "ttft_p50": 4.437,
+     "ttft_p90": 10.335,
+     "p_util": 0.859,
+     "per_card": 23.499,
+     "done_rate": 24.868,
+     "uncached": 5124.643,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.5,
+      "late": 91.9,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 217,
+      "other engine": 24
+     },
+     "state_write_share": 0.3402,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9608428890560.0,
+     "l3_end_vs_line": 0.9044,
+     "l3_peak_vs_line": 0.9044,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 625.37,
+     "tpot_p50": 14.955,
+     "ttft_p50": 6.601,
+     "ttft_p90": 13.689,
+     "p_util": 0.876,
+     "per_card": 23.656,
+     "done_rate": 24.968,
+     "uncached": 5204.36,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.7,
+      "late": 103.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 317,
+      "late": 243,
+      "other engine": 24
+     },
+     "state_write_share": 0.3531,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9935205728640.0,
+     "l3_end_vs_line": 0.9351,
+     "l3_peak_vs_line": 0.9351,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 626.869,
+     "tpot_p50": 14.956,
+     "ttft_p50": 9.173,
+     "ttft_p90": 16.82,
+     "p_util": 0.887,
+     "per_card": 23.684,
+     "done_rate": 24.954,
+     "uncached": 5272.009,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.9,
+      "late": 113.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 328,
+      "late": 271,
+      "other engine": 22
+     },
+     "state_write_share": 0.3705,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10273683407680.0,
+     "l3_end_vs_line": 0.967,
+     "l3_peak_vs_line": 0.967,
+     "ok": false
+    }
+   ],
+   "seconds": 66
+  },
+  {
+   "name": "C 6PP4 缓存感知 D实测高 名额25",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 1,
+    "cap": 25,
+    "d_step_rel": 0.032,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 631.713,
+    "tpot_p50": 15.373,
+    "ttft_p50": 5.41,
+    "ttft_p90": 12.085,
+    "p_util": 0.883,
+    "per_card": 24.547,
+    "done_rate": 25.231,
+    "uncached": 5191.18,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.4,
+     "late": 95.0,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 226,
+     "other engine": 26
+    },
+    "state_write_share": 0.3534,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9985112802560.0,
+    "l3_end_vs_line": 0.9398,
+    "l3_peak_vs_line": 0.9398,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 624.6,
+     "tpot_p50": 15.33,
+     "ttft_p50": 3.441,
+     "ttft_p90": 9.148,
+     "p_util": 0.863,
+     "per_card": 24.206,
+     "done_rate": 25.023,
+     "uncached": 5112.992,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.0,
+      "late": 90.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 212,
+      "other engine": 21
+     },
+     "state_write_share": 0.34,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9655769182080.0,
+     "l3_end_vs_line": 0.9088,
+     "l3_peak_vs_line": 0.9088,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 631.713,
+     "tpot_p50": 15.373,
+     "ttft_p50": 5.41,
+     "ttft_p90": 12.085,
+     "p_util": 0.883,
+     "per_card": 24.547,
+     "done_rate": 25.231,
+     "uncached": 5191.18,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.4,
+      "late": 95.0,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 226,
+      "other engine": 26
+     },
+     "state_write_share": 0.3534,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9985112802560.0,
+     "l3_end_vs_line": 0.9398,
+     "l3_peak_vs_line": 0.9398,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 632.808,
+     "tpot_p50": 15.371,
+     "ttft_p50": 7.816,
+     "ttft_p90": 15.461,
+     "p_util": 0.897,
+     "per_card": 24.551,
+     "done_rate": 25.238,
+     "uncached": 5273.593,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.7,
+      "late": 119.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 267,
+      "other engine": 22
+     },
+     "state_write_share": 0.3699,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10359785820480.0,
+     "l3_end_vs_line": 0.9751,
+     "l3_peak_vs_line": 0.9751,
+     "ok": false
+    }
+   ],
+   "seconds": 70
+  },
+  {
+   "name": "C 6PP4 缓存感知 D实测高 名额26",
+   "levers": {
+    "kp": 6,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "route": 1,
+    "cap": 26,
+    "d_step_rel": 0.032,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 628.183,
+     "tpot_p50": 15.697,
+     "ttft_p50": 2.654,
+     "ttft_p90": 8.03,
+     "p_util": 0.866,
+     "per_card": 24.882,
+     "done_rate": 25.148,
+     "uncached": 5105.268,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.8,
+      "late": 89.7,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 210,
+      "other engine": 24
+     },
+     "state_write_share": 0.3373,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9656290183680.0,
+     "l3_end_vs_line": 0.9089,
+     "l3_peak_vs_line": 0.9089,
+     "ok": false
+    }
+   ],
+   "seconds": 21
+  },
+  {
+   "name": "D 5PP4 缓存感知 D实测低 P不改精度四项+2.65%",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1472,
+     1536,
+     1600,
+     1664,
+     1728
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 619.304,
+    "tpot_p50": 13.601,
+    "ttft_p50": 1.321,
+    "ttft_p90": 6.52,
+    "p_util": 0.878,
+    "per_card": 19.071,
+    "done_rate": 22.087,
+    "uncached": 5048.634,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 75.7,
+     "late": 65.0,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 241,
+     "late": 153,
+     "other engine": 20
+    },
+    "state_write_share": 0.3279,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8235873030400.0,
+    "l3_end_vs_line": 0.7752,
+    "l3_peak_vs_line": 0.7752,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 619.304,
+     "tpot_p50": 13.601,
+     "ttft_p50": 1.321,
+     "ttft_p90": 6.52,
+     "p_util": 0.878,
+     "per_card": 19.071,
+     "done_rate": 22.087,
+     "uncached": 5048.634,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 75.7,
+      "late": 65.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 241,
+      "late": 153,
+      "other engine": 20
+     },
+     "state_write_share": 0.3279,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8235873030400.0,
+     "l3_end_vs_line": 0.7752,
+     "l3_peak_vs_line": 0.7752,
+     "ok": true
+    },
+    {
+     "lanes": 1536,
+     "per_gpu": 634.612,
+     "tpot_p50": 14.145,
+     "ttft_p50": 1.416,
+     "ttft_p90": 8.335,
+     "p_util": 0.901,
+     "per_card": 20.236,
+     "done_rate": 22.625,
+     "uncached": 5059.051,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 63.6,
+      "late": 71.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 251,
+      "late": 174,
+      "other engine": 18
+     },
+     "state_write_share": 0.3403,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8638892283520.0,
+     "l3_end_vs_line": 0.8131,
+     "l3_peak_vs_line": 0.8131,
+     "ok": false
+    }
+   ],
+   "seconds": 34
+  },
+  {
+   "name": "D 5PP4 缓存感知 D实测低 再加分块8192中值+2.5%",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "p_gain": 0.1013,
+    "l3_scale": 1.054,
+    "d_step_rel": 0.0254,
+    "grid": [
+     1472,
+     1536,
+     1600,
+     1664,
+     1728
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1536,
+    "per_gpu": 639.531,
+    "tpot_p50": 14.248,
+    "ttft_p50": 1.351,
+    "ttft_p90": 6.468,
+    "p_util": 0.882,
+    "per_card": 20.513,
+    "done_rate": 22.781,
+    "uncached": 5039.177,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 63.7,
+     "late": 67.3,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 250,
+     "late": 166,
+     "other engine": 20
+    },
+    "state_write_share": 0.3381,
+    "l3_bytes_start": 2213286513280.0,
+    "l3_bytes_end": 8636514770560.0,
+    "l3_end_vs_line": 0.8129,
+    "l3_peak_vs_line": 0.8129,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 622.544,
+     "tpot_p50": 13.61,
+     "ttft_p50": 1.275,
+     "ttft_p90": 5.783,
+     "p_util": 0.86,
+     "per_card": 19.182,
+     "done_rate": 22.193,
+     "uncached": 5044.008,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 75.6,
+      "late": 67.3,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 242,
+      "late": 148,
+      "other engine": 17
+     },
+     "state_write_share": 0.3262,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8245789523520.0,
+     "l3_end_vs_line": 0.7761,
+     "l3_peak_vs_line": 0.7761,
+     "ok": true
+    },
+    {
+     "lanes": 1536,
+     "per_gpu": 639.531,
+     "tpot_p50": 14.248,
+     "ttft_p50": 1.351,
+     "ttft_p90": 6.468,
+     "p_util": 0.882,
+     "per_card": 20.513,
+     "done_rate": 22.781,
+     "uncached": 5039.177,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 63.7,
+      "late": 67.3,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 250,
+      "late": 166,
+      "other engine": 20
+     },
+     "state_write_share": 0.3381,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8636514770560.0,
+     "l3_end_vs_line": 0.8129,
+     "l3_peak_vs_line": 0.8129,
+     "ok": true
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 653.07,
+     "tpot_p50": 14.742,
+     "ttft_p50": 1.699,
+     "ttft_p90": 8.113,
+     "p_util": 0.912,
+     "per_card": 21.622,
+     "done_rate": 23.41,
+     "uncached": 5068.191,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 61.6,
+      "late": 78.8,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 258,
+      "late": 194,
+      "other engine": 13
+     },
+     "state_write_share": 0.3512,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9064834487040.0,
+     "l3_end_vs_line": 0.8532,
+     "l3_peak_vs_line": 0.8532,
+     "ok": false
+    }
+   ],
+   "seconds": 55
+  },
+  {
+   "name": "D 5PP4 缓存感知 D实测高 P不改精度四项+2.65%",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "d_step_rel": 0.032,
+    "grid": [
+     1472,
+     1536,
+     1600,
+     1664,
+     1728
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 621.937,
+    "tpot_p50": 13.39,
+    "ttft_p50": 1.319,
+    "ttft_p90": 6.582,
+    "p_util": 0.881,
+    "per_card": 18.872,
+    "done_rate": 22.158,
+    "uncached": 5048.147,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 73.5,
+     "late": 66.1,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 240,
+     "late": 158,
+     "other engine": 18
+    },
+    "state_write_share": 0.3274,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8248127133760.0,
+    "l3_end_vs_line": 0.7763,
+    "l3_peak_vs_line": 0.7763,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 621.937,
+     "tpot_p50": 13.39,
+     "ttft_p50": 1.319,
+     "ttft_p90": 6.582,
+     "p_util": 0.881,
+     "per_card": 18.872,
+     "done_rate": 22.158,
+     "uncached": 5048.147,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 73.5,
+      "late": 66.1,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 240,
+      "late": 158,
+      "other engine": 18
+     },
+     "state_write_share": 0.3274,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8248127133760.0,
+     "l3_end_vs_line": 0.7763,
+     "l3_peak_vs_line": 0.7763,
+     "ok": true
+    },
+    {
+     "lanes": 1536,
+     "per_gpu": 635.18,
+     "tpot_p50": 13.89,
+     "ttft_p50": 1.443,
+     "ttft_p90": 8.653,
+     "p_util": 0.905,
+     "per_card": 20.017,
+     "done_rate": 22.652,
+     "uncached": 5072.463,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 64.0,
+      "late": 69.7,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 250,
+      "late": 173,
+      "other engine": 16
+     },
+     "state_write_share": 0.3406,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8628762160000.0,
+     "l3_end_vs_line": 0.8122,
+     "l3_peak_vs_line": 0.8122,
+     "ok": false
+    }
+   ],
+   "seconds": 36
+  },
+  {
+   "name": "D 5PP4 缓存感知 D实测高 再加分块8192中值+2.5%",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "p_gain": 0.1013,
+    "l3_scale": 1.054,
+    "d_step_rel": 0.032,
+    "grid": [
+     1472,
+     1536,
+     1600,
+     1664,
+     1728
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1536,
+    "per_gpu": 640.376,
+    "tpot_p50": 14.063,
+    "ttft_p50": 1.36,
+    "ttft_p90": 6.77,
+    "p_util": 0.887,
+    "per_card": 20.288,
+    "done_rate": 22.825,
+    "uncached": 5058.132,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 62.5,
+     "late": 74.6,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 250,
+     "late": 176,
+     "other engine": 15
+    },
+    "state_write_share": 0.3377,
+    "l3_bytes_start": 2213286513280.0,
+    "l3_bytes_end": 8656980097280.0,
+    "l3_end_vs_line": 0.8148,
+    "l3_peak_vs_line": 0.8148,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 624.097,
+     "tpot_p50": 13.431,
+     "ttft_p50": 1.289,
+     "ttft_p90": 6.257,
+     "p_util": 0.863,
+     "per_card": 18.994,
+     "done_rate": 22.248,
+     "uncached": 5048.395,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 74.5,
+      "late": 65.1,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 241,
+      "late": 146,
+      "other engine": 18
+     },
+     "state_write_share": 0.3265,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8261309708160.0,
+     "l3_end_vs_line": 0.7776,
+     "l3_peak_vs_line": 0.7776,
+     "ok": true
+    },
+    {
+     "lanes": 1536,
+     "per_gpu": 640.376,
+     "tpot_p50": 14.063,
+     "ttft_p50": 1.36,
+     "ttft_p90": 6.77,
+     "p_util": 0.887,
+     "per_card": 20.288,
+     "done_rate": 22.825,
+     "uncached": 5058.132,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.5,
+      "late": 74.6,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 250,
+      "late": 176,
+      "other engine": 15
+     },
+     "state_write_share": 0.3377,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8656980097280.0,
+     "l3_end_vs_line": 0.8148,
+     "l3_peak_vs_line": 0.8148,
+     "ok": true
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 655.797,
+     "tpot_p50": 14.591,
+     "ttft_p50": 1.646,
+     "ttft_p90": 8.315,
+     "p_util": 0.911,
+     "per_card": 21.528,
+     "done_rate": 23.503,
+     "uncached": 5042.721,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 61.4,
+      "late": 69.6,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 258,
+      "late": 192,
+      "other engine": 23
+     },
+     "state_write_share": 0.3487,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9065348805760.0,
+     "l3_end_vs_line": 0.8533,
+     "l3_peak_vs_line": 0.8533,
+     "ok": false
+    }
+   ],
+   "seconds": 55
+  }
+ ]
+}

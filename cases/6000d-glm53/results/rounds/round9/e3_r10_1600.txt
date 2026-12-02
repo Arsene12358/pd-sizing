@@ -1,0 +1,17 @@
+pick 1600 lanes (cap 24 per card; first failure on the client's seed at None): 608.4 per GPU, TPOT p50 13.95, first token p90 5.76, per card 21.15, prefill load 0.849, uncached 5266; not reached on the grid
+seeds at the pick: per GPU {'min': 604.9, 'median': 609.1, 'max': 616.2}, TPOT {'min': 13.8, 'median': 13.95, 'max': 14.07}, first token p90 {'min': 5.38, 'median': 5.72, 'max': 6.12}; passing 8 of 8
+ranges: {'per_gpu': [601.683, 616.231], 'tpot_ms': [13.725, 14.106], 'ttft_p90_s': [5.379, 7.922], 'request_rate': [23.743, 24.483], 'hit_rate': [0.959, 0.962]}
+  KNOWN GAP = what I expect to be measured: decode step x1.05 (p15r1: 1.048; p15a672: 1.058; round: 592.2 per GPU, TPOT 14.87, first token p90 6.56, per card 22.07, prefill load 0.836, uncached 5305, store removes own content from minute [None]
+  decode step x1.05 and prefill ceiling x0.92 (p15a672's saturated minutes: 21-23k uncached tok/s : 586.7 per GPU, TPOT 14.80, first token p90 8.29, per card 21.73, prefill load 0.903, uncached 5320, store removes own content from minute [None]
+  decode step x1.05 and uncached tokens -4 % (p15r1: 5,902 against 6,135-6,178), run as prefill ta: 595.0 per GPU, TPOT 14.91, first token p90 5.92, per card 22.22, prefill load 0.801, uncached 5262, store removes own content from minute [None]
+  decode step x1.05, WITHOUT the delayed state write (today's store rule): 586.6 per GPU, TPOT 14.86, first token p90 8.05, per card 21.60, prefill load 0.902, uncached 5781, store removes own content from minute [30.2]
+  decode step x1.05, the store gives nothing back: 379.9 per GPU, TPOT 11.18, first token p90 99.06, per card 10.66, prefill load 1.006, uncached 10022, store removes own content from minute []
+  decode step x1.05, store 2.4e12 bytes per node instead of 2.8e12: 592.5 per GPU, TPOT 14.87, first token p90 6.58, per card 22.07, prefill load 0.838, uncached 5315, store removes own content from minute [56.7]
+  decode step x1.05, state written 6M tokens late instead of 2M: 592.5 per GPU, TPOT 14.88, first token p90 6.66, per card 22.06, prefill load 0.859, uncached 5452, store removes own content from minute [None]
+  decode step x1.05, state written 1M tokens late instead of 2M: 595.0 per GPU, TPOT 14.92, first token p90 6.03, per card 22.21, prefill load 0.824, uncached 5206, store removes own content from minute [56.0]
+  decode step x1.05, uncached +17 % as in p15d1 (6,128-6,387 measured against 5,417 replayed), run: 571.8 per GPU, TPOT 14.39, first token p90 14.88, per card 20.67, prefill load 0.945, uncached 5336, store removes own content from minute [None]
+calibrated (step x1.05), 8 seeds: per GPU [590.3, 592.2, 592.4, 593.5, 593.7, 597.6, 597.7, 600.7]; TPOT [14.84, 14.85, 14.87, 14.89, 14.9, 14.94, 14.95, 14.97]; first token p90 [6.1, 6.2, 6.3, 6.3, 6.4, 6.6, 6.6, 6.8]; inside the gates (15.75 ms, 20 s) on 8 of 8
+cards at the pick: fill 0.881 of the cap, below the cap 0.78 of the samples, pool held 0.671; store removes this run's content from minute [None]
+  1568 lanes: passes on 8 of 8 seeds; per GPU 597 603 599 599 594 606 602 599
+  1600 lanes: passes on 8 of 8 seeds; per GPU 609 612 608 610 605 616 612 608
+  1632 lanes: passes on 8 of 8 seeds; per GPU 614 620 617 617 612 622 619 614

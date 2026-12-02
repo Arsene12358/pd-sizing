@@ -1,0 +1,790 @@
+{
+ "at": "2026-12-01 11:14",
+ "inputs": {
+  "出处": "总控 11:xx 第 3 件：6 PP4 + 缓存感知 1,760 / 1,824 / 1,888 路，状态写入比例换成 38 % / 50 %。做法：同一档按回放自己的写入比例（t3n.json）算倍数 state_scale = 目标 / 原样，状态写进存储时按这个倍数记字节（只改容量账）。淘汰后腾到 0.70。",
+  "cases": [
+   [
+    "6 PP4 CA D0 名额24 写入38%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "state_scale": 1.1108
+    }
+   ],
+   [
+    "6 PP4 CA D0 名额24 写入50%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "state_scale": 1.4616
+    }
+   ],
+   [
+    "6 PP4 CA D0 名额24 写入38%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1824
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "state_scale": 1.0719
+    }
+   ],
+   [
+    "6 PP4 CA D0 名额24 写入50%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1824
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "state_scale": 1.4104
+    }
+   ],
+   [
+    "6 PP4 CA D0 名额24 写入38%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1888
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "state_scale": 1.0177
+    }
+   ],
+   [
+    "6 PP4 CA D0 名额24 写入50%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1888
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "state_scale": 1.339
+    }
+   ],
+   [
+    "6 PP4 CA D3低 名额25 写入38%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "state_scale": 1.1405
+    }
+   ],
+   [
+    "6 PP4 CA D3低 名额25 写入50%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "state_scale": 1.5006
+    }
+   ],
+   [
+    "6 PP4 CA D3低 名额25 写入38%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1824
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "state_scale": 1.1008
+    }
+   ],
+   [
+    "6 PP4 CA D3低 名额25 写入50%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1824
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "state_scale": 1.4484
+    }
+   ],
+   [
+    "6 PP4 CA D3低 名额25 写入38%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1888
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "state_scale": 1.0442
+    }
+   ],
+   [
+    "6 PP4 CA D3低 名额25 写入50%",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1888
+     ],
+     "nobreak": 1,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "state_scale": 1.374
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "6 PP4 CA D0 名额24 写入38%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.1108
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 616.392,
+    "tpot_p50": 15.119,
+    "ttft_p50": 4.787,
+    "ttft_p90": 10.863,
+    "p_util": 0.853,
+    "per_card": 23.582,
+    "done_rate": 24.677,
+    "uncached": 5128.925,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3421,
+    "l3_bytes_start": 2580209029040.0,
+    "l3_bytes_end": 10131345495200.0,
+    "l3_end_vs_line": 0.9536,
+    "l3_peak_vs_line": 0.9536,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 616.392,
+     "tpot_p50": 15.119,
+     "ttft_p50": 4.787,
+     "ttft_p90": 10.863,
+     "p_util": 0.853,
+     "per_card": 23.582,
+     "done_rate": 24.677,
+     "uncached": 5128.925,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3421,
+     "l3_bytes_start": 2580209029040.0,
+     "l3_bytes_end": 10131345495200.0,
+     "l3_end_vs_line": 0.9536,
+     "l3_peak_vs_line": 0.9536,
+     "ok": true
+    }
+   ],
+   "seconds": 17
+  },
+  {
+   "name": "6 PP4 CA D0 名额24 写入50%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.4616
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 615.346,
+    "tpot_p50": 15.118,
+    "ttft_p50": 4.839,
+    "ttft_p90": 11.045,
+    "p_util": 0.886,
+    "per_card": 23.494,
+    "done_rate": 24.619,
+    "uncached": 5336.385,
+    "l3_first_eviction": [
+     3069.508010010495
+    ],
+    "state_write_share": 0.3476,
+    "l3_bytes_start": 2759903873440.0,
+    "l3_bytes_end": 9677459386560.0,
+    "l3_end_vs_line": 0.9109,
+    "l3_peak_vs_line": 1.0,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 615.346,
+     "tpot_p50": 15.118,
+     "ttft_p50": 4.839,
+     "ttft_p90": 11.045,
+     "p_util": 0.886,
+     "per_card": 23.494,
+     "done_rate": 24.619,
+     "uncached": 5336.385,
+     "l3_first_eviction": [
+      3069.508010010495
+     ],
+     "state_write_share": 0.3476,
+     "l3_bytes_start": 2759903873440.0,
+     "l3_bytes_end": 9677459386560.0,
+     "l3_end_vs_line": 0.9109,
+     "l3_peak_vs_line": 1.0,
+     "ok": true
+    }
+   ],
+   "seconds": 22
+  },
+  {
+   "name": "6 PP4 CA D0 名额24 写入38%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.0719
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 618.589,
+    "tpot_p50": 15.128,
+    "ttft_p50": 7.162,
+    "ttft_p90": 14.144,
+    "p_util": 0.867,
+    "per_card": 23.678,
+    "done_rate": 24.73,
+    "uncached": 5197.739,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3545,
+    "l3_bytes_start": 2649249802040.0,
+    "l3_bytes_end": 10237976523060.0,
+    "l3_end_vs_line": 0.9636,
+    "l3_peak_vs_line": 0.9636,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 618.589,
+     "tpot_p50": 15.128,
+     "ttft_p50": 7.162,
+     "ttft_p90": 14.144,
+     "p_util": 0.867,
+     "per_card": 23.678,
+     "done_rate": 24.73,
+     "uncached": 5197.739,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3545,
+     "l3_bytes_start": 2649249802040.0,
+     "l3_bytes_end": 10237976523060.0,
+     "l3_end_vs_line": 0.9636,
+     "l3_peak_vs_line": 0.9636,
+     "ok": true
+    }
+   ],
+   "seconds": 23
+  },
+  {
+   "name": "6 PP4 CA D0 名额24 写入50%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.4104
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 617.646,
+     "tpot_p50": 15.126,
+     "ttft_p50": 7.143,
+     "ttft_p90": 14.367,
+     "p_util": 0.906,
+     "per_card": 23.628,
+     "done_rate": 24.693,
+     "uncached": 5439.621,
+     "l3_first_eviction": [
+      3003.1732984910823
+     ],
+     "state_write_share": 0.3606,
+     "l3_bytes_start": 2828162623040.0,
+     "l3_bytes_end": 9827230438080.0,
+     "l3_end_vs_line": 0.925,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 23
+  },
+  {
+   "name": "6 PP4 CA D0 名额24 写入38%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.0177
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1888,
+     "per_gpu": 619.818,
+     "tpot_p50": 15.13,
+     "ttft_p50": 9.765,
+     "ttft_p90": 17.537,
+     "p_util": 0.877,
+     "per_card": 23.718,
+     "done_rate": 24.694,
+     "uncached": 5267.537,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3734,
+     "l3_bytes_start": 2714146625520.0,
+     "l3_bytes_end": 10322715501660.0,
+     "l3_end_vs_line": 0.9716,
+     "l3_peak_vs_line": 0.9716,
+     "ok": false
+    }
+   ],
+   "seconds": 25
+  },
+  {
+   "name": "6 PP4 CA D0 名额24 写入50%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.339
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1888,
+     "per_gpu": 619.273,
+     "tpot_p50": 15.128,
+     "ttft_p50": 9.744,
+     "ttft_p90": 17.632,
+     "p_util": 0.924,
+     "per_card": 23.657,
+     "done_rate": 24.675,
+     "uncached": 5550.186,
+     "l3_first_eviction": [
+      2971.0545073629437
+     ],
+     "state_write_share": 0.381,
+     "l3_bytes_start": 2890042953120.0,
+     "l3_bytes_end": 9920810952360.0,
+     "l3_end_vs_line": 0.9338,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 24
+  },
+  {
+   "name": "6 PP4 CA D3低 名额25 写入38%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.1405
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 638.652,
+    "tpot_p50": 14.793,
+    "ttft_p50": 2.484,
+    "ttft_p90": 7.915,
+    "p_util": 0.876,
+    "per_card": 23.871,
+    "done_rate": 25.524,
+    "uncached": 5090.07,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3332,
+    "l3_bytes_start": 2595422646140.0,
+    "l3_bytes_end": 10412169689920.0,
+    "l3_end_vs_line": 0.98,
+    "l3_peak_vs_line": 0.98,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 638.652,
+     "tpot_p50": 14.793,
+     "ttft_p50": 2.484,
+     "ttft_p90": 7.915,
+     "p_util": 0.876,
+     "per_card": 23.871,
+     "done_rate": 25.524,
+     "uncached": 5090.07,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3332,
+     "l3_bytes_start": 2595422646140.0,
+     "l3_bytes_end": 10412169689920.0,
+     "l3_end_vs_line": 0.98,
+     "l3_peak_vs_line": 0.98,
+     "ok": true
+    }
+   ],
+   "seconds": 22
+  },
+  {
+   "name": "6 PP4 CA D3低 名额25 写入50%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.5006
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 636.254,
+     "tpot_p50": 14.784,
+     "ttft_p50": 2.578,
+     "ttft_p90": 8.426,
+     "p_util": 0.914,
+     "per_card": 23.7,
+     "done_rate": 25.417,
+     "uncached": 5333.787,
+     "l3_first_eviction": [
+      2911.16241146231
+     ],
+     "state_write_share": 0.3413,
+     "l3_bytes_start": 2779881350440.0,
+     "l3_bytes_end": 10104624198680.0,
+     "l3_end_vs_line": 0.9511,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 21
+  },
+  {
+   "name": "6 PP4 CA D3低 名额25 写入38%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.1008
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 648.711,
+    "tpot_p50": 14.851,
+    "ttft_p50": 4.086,
+    "ttft_p90": 10.741,
+    "p_util": 0.9,
+    "per_card": 24.324,
+    "done_rate": 25.871,
+    "uncached": 5160.955,
+    "l3_first_eviction": [
+     3610.6662172338383
+    ],
+    "state_write_share": 0.3452,
+    "l3_bytes_start": 2664524781440.0,
+    "l3_bytes_end": 10606380299520.0,
+    "l3_end_vs_line": 0.9983,
+    "l3_peak_vs_line": 0.9983,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 648.711,
+     "tpot_p50": 14.851,
+     "ttft_p50": 4.086,
+     "ttft_p90": 10.741,
+     "p_util": 0.9,
+     "per_card": 24.324,
+     "done_rate": 25.871,
+     "uncached": 5160.955,
+     "l3_first_eviction": [
+      3610.6662172338383
+     ],
+     "state_write_share": 0.3452,
+     "l3_bytes_start": 2664524781440.0,
+     "l3_bytes_end": 10606380299520.0,
+     "l3_end_vs_line": 0.9983,
+     "l3_peak_vs_line": 0.9983,
+     "ok": true
+    }
+   ],
+   "seconds": 20
+  },
+  {
+   "name": "6 PP4 CA D3低 名额25 写入50%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.4484
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 645.725,
+     "tpot_p50": 14.842,
+     "ttft_p50": 4.185,
+     "ttft_p90": 11.173,
+     "p_util": 0.944,
+     "per_card": 24.156,
+     "done_rate": 25.739,
+     "uncached": 5439.01,
+     "l3_first_eviction": [
+      2847.5039467622664
+     ],
+     "state_write_share": 0.3533,
+     "l3_bytes_start": 2848247371040.0,
+     "l3_bytes_end": 10282829448320.0,
+     "l3_end_vs_line": 0.9679,
+     "l3_peak_vs_line": 0.9995,
+     "ok": false
+    }
+   ],
+   "seconds": 21
+  },
+  {
+   "name": "6 PP4 CA D3低 名额25 写入38%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.0442
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1888,
+     "per_gpu": 653.34,
+     "tpot_p50": 14.89,
+     "ttft_p50": 6.397,
+     "ttft_p90": 13.782,
+     "p_util": 0.92,
+     "per_card": 24.506,
+     "done_rate": 25.956,
+     "uncached": 5259.671,
+     "l3_first_eviction": [
+      3556.3529321827937
+     ],
+     "state_write_share": 0.364,
+     "l3_bytes_start": 2728654103520.0,
+     "l3_bytes_end": 8355650767800.0,
+     "l3_end_vs_line": 0.7865,
+     "l3_peak_vs_line": 0.9983,
+     "ok": false
+    }
+   ],
+   "seconds": 25
+  },
+  {
+   "name": "6 PP4 CA D3低 名额25 写入50%",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.374
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1888,
+     "per_gpu": 647.908,
+     "tpot_p50": 14.885,
+     "ttft_p50": 6.537,
+     "ttft_p90": 14.563,
+     "p_util": 0.971,
+     "per_card": 24.165,
+     "done_rate": 25.723,
+     "uncached": 5595.308,
+     "l3_first_eviction": [
+      2817.4673331978966
+     ],
+     "state_write_share": 0.3722,
+     "l3_bytes_start": 2909203773120.0,
+     "l3_bytes_end": 10380952989280.0,
+     "l3_end_vs_line": 0.9771,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 22
+  }
+ ]
+}

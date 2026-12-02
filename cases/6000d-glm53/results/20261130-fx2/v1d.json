@@ -1,0 +1,174 @@
+{
+ "registered_at": "2026-11-30 22:04",
+ "inputs": {
+  "出处": "decode 11-30 22:1x 要的：WK -2.62 %【单压】+ P 全开 +4.69 % 再加 dr2 +1.12 %【单压，两项没一起量过，相加是假设】= +5.86 %，不带改写；名额 24 + 8（decode 的新规则：P >= 0.88 时取 24）。另算名额 25 对照。",
+  "cases": [
+   [
+    "WK + 全开 + dr2（P +5.86 %），名额 24",
+    {
+     "p_gain": 0.0586,
+     "d_step_rel": 0.0262,
+     "cap": 24,
+     "grid": [
+      1696,
+      1760,
+      1824,
+      1888
+     ]
+    }
+   ],
+   [
+    "WK + 全开 + dr2（P +5.86 %），名额 25",
+    {
+     "p_gain": 0.0586,
+     "d_step_rel": 0.0262,
+     "cap": 25,
+     "grid": [
+      1696,
+      1760,
+      1824
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "WK + 全开 + dr2（P +5.86 %），名额 24",
+   "levers": {
+    "p_gain": 0.0586,
+    "d_step_rel": 0.0262,
+    "cap": 24,
+    "grid": [
+     1696,
+     1760,
+     1824,
+     1888
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 618.038,
+    "tpot_p50": 15.032,
+    "ttft_p50": 4.514,
+    "ttft_p90": 10.992,
+    "p_util": 0.891,
+    "per_card": 23.478,
+    "done_rate": 24.725,
+    "uncached": 5404.475,
+    "uncached_equivalent": 5707,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 615.089,
+     "tpot_p50": 15.011,
+     "ttft_p50": 3.517,
+     "ttft_p90": 9.433,
+     "p_util": 0.881,
+     "per_card": 23.243,
+     "done_rate": 24.521,
+     "uncached": 5390.806,
+     "uncached_equivalent": 5693,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 618.038,
+     "tpot_p50": 15.032,
+     "ttft_p50": 4.514,
+     "ttft_p90": 10.992,
+     "p_util": 0.891,
+     "per_card": 23.478,
+     "done_rate": 24.725,
+     "uncached": 5404.475,
+     "uncached_equivalent": 5707,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 620.784,
+     "tpot_p50": 15.04,
+     "ttft_p50": 6.708,
+     "ttft_p90": 14.71,
+     "p_util": 0.906,
+     "per_card": 23.6,
+     "done_rate": 24.797,
+     "uncached": 5480.498,
+     "uncached_equivalent": 5787,
+     "ok": false
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "WK + 全开 + dr2（P +5.86 %），名额 25",
+   "levers": {
+    "p_gain": 0.0586,
+    "d_step_rel": 0.0262,
+    "cap": 25,
+    "grid": [
+     1696,
+     1760,
+     1824
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1696,
+    "per_gpu": 617.653,
+    "tpot_p50": 15.359,
+    "ttft_p50": 2.619,
+    "ttft_p90": 8.227,
+    "p_util": 0.887,
+    "per_card": 23.909,
+    "done_rate": 24.671,
+    "uncached": 5393.76,
+    "uncached_equivalent": 5696,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 617.653,
+     "tpot_p50": 15.359,
+     "ttft_p50": 2.619,
+     "ttft_p90": 8.227,
+     "p_util": 0.887,
+     "per_card": 23.909,
+     "done_rate": 24.671,
+     "uncached": 5393.76,
+     "uncached_equivalent": 5696,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 622.533,
+     "tpot_p50": 15.427,
+     "ttft_p50": 3.527,
+     "ttft_p90": 9.698,
+     "p_util": 0.897,
+     "per_card": 24.239,
+     "done_rate": 24.922,
+     "uncached": 5400.023,
+     "uncached_equivalent": 5702,
+     "ok": false
+    }
+   ],
+   "seconds": 33
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# specdec 的回放（11-30 最终定的：三行，每行单开一个会动数值的开关，各回放两次）。名字|XENV|PXADD|标签
+# 没过 #1 P 单压的那一行删掉（全关那行总是跑）。
+off|||sg0a sg0b
+pack|SGLANG_X_KDA_FI_PACK=1||sk1a sk1b
+ring2|SGLANG_X_DFLASH_RING_KEPT_ROWS=2||sg2a sg2b

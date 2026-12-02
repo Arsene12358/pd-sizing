@@ -1,0 +1,435 @@
+{
+ "registered_at": "2026-11-30 19:54",
+ "inputs": {
+  "出处": "预览：5 PP4 和 6 PP4 并列，路由开 / 关，P 端 +0 % / +3 %（占位，等 #1 实测）；D 不变（等 #4 实测）",
+  "cases": [
+   [
+    "6 PP4，路由关",
+    {
+     "kp": 6
+    }
+   ],
+   [
+    "6 PP4，路由开",
+    {
+     "kp": 6,
+     "route": 1
+    }
+   ],
+   [
+    "5 PP4，路由关",
+    {
+     "kp": 5,
+     "grid": [
+      1248,
+      1312,
+      1376,
+      1440,
+      1504,
+      1568
+     ]
+    }
+   ],
+   [
+    "5 PP4，路由开",
+    {
+     "kp": 5,
+     "route": 1,
+     "grid": [
+      1248,
+      1312,
+      1376,
+      1440,
+      1504,
+      1568,
+      1632
+     ]
+    }
+   ],
+   [
+    "5 PP4，路由开，P +3 %",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.03,
+     "grid": [
+      1312,
+      1376,
+      1440,
+      1504,
+      1568,
+      1632,
+      1696
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "6 PP4，路由关",
+   "levers": {
+    "kp": 6
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 588.976,
+    "tpot_p50": 15.308,
+    "ttft_p50": 2.378,
+    "ttft_p90": 8.47,
+    "p_util": 0.888,
+    "per_card": 22.664,
+    "done_rate": 23.439,
+    "uncached": 5370.225,
+    "uncached_equivalent": 5671,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 588.976,
+    "tpot_p50": 15.308,
+    "ttft_p50": 2.378,
+    "ttft_p90": 8.47,
+    "p_util": 0.888,
+    "per_card": 22.664,
+    "done_rate": 23.439,
+    "uncached": 5370.225,
+    "uncached_equivalent": 5671,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 588.976,
+     "tpot_p50": 15.308,
+     "ttft_p50": 2.378,
+     "ttft_p90": 8.47,
+     "p_util": 0.888,
+     "per_card": 22.664,
+     "done_rate": 23.439,
+     "uncached": 5370.225,
+     "uncached_equivalent": 5671,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 600.633,
+     "tpot_p50": 15.415,
+     "ttft_p50": 4.156,
+     "ttft_p90": 10.878,
+     "p_util": 0.919,
+     "per_card": 23.379,
+     "done_rate": 24.016,
+     "uncached": 5419.448,
+     "uncached_equivalent": 5723,
+     "ok": false
+    }
+   ],
+   "seconds": 29
+  },
+  {
+   "name": "6 PP4，路由开",
+   "levers": {
+    "kp": 6,
+    "route": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 591.322,
+    "tpot_p50": 15.335,
+    "ttft_p50": 2.302,
+    "ttft_p90": 7.778,
+    "p_util": 0.846,
+    "per_card": 22.843,
+    "done_rate": 23.531,
+    "uncached": 5096.356,
+    "uncached_equivalent": 5382,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 591.322,
+    "tpot_p50": 15.335,
+    "ttft_p50": 2.302,
+    "ttft_p90": 7.778,
+    "p_util": 0.846,
+    "per_card": 22.843,
+    "done_rate": 23.531,
+    "uncached": 5096.356,
+    "uncached_equivalent": 5382,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 591.322,
+     "tpot_p50": 15.335,
+     "ttft_p50": 2.302,
+     "ttft_p90": 7.778,
+     "p_util": 0.846,
+     "per_card": 22.843,
+     "done_rate": 23.531,
+     "uncached": 5096.356,
+     "uncached_equivalent": 5382,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 601.844,
+     "tpot_p50": 15.435,
+     "ttft_p50": 4.272,
+     "ttft_p90": 10.521,
+     "p_util": 0.875,
+     "per_card": 23.469,
+     "done_rate": 24.071,
+     "uncached": 5150.951,
+     "uncached_equivalent": 5439,
+     "ok": false
+    }
+   ],
+   "seconds": 33
+  },
+  {
+   "name": "5 PP4，路由关",
+   "levers": {
+    "kp": 5,
+    "grid": [
+     1248,
+     1312,
+     1376,
+     1440,
+     1504,
+     1568
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1248,
+    "per_gpu": 544.97,
+    "tpot_p50": 12.312,
+    "ttft_p50": 1.331,
+    "ttft_p90": 7.594,
+    "p_util": 0.871,
+    "per_card": 15.264,
+    "done_rate": 19.351,
+    "uncached": 5319.005,
+    "uncached_equivalent": 5617,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1248,
+     "per_gpu": 544.97,
+     "tpot_p50": 12.312,
+     "ttft_p50": 1.331,
+     "ttft_p90": 7.594,
+     "p_util": 0.871,
+     "per_card": 15.264,
+     "done_rate": 19.351,
+     "uncached": 5319.005,
+     "uncached_equivalent": 5617,
+     "ok": true
+    },
+    {
+     "lanes": 1312,
+     "per_gpu": 565.214,
+     "tpot_p50": 12.856,
+     "ttft_p50": 1.366,
+     "ttft_p90": 8.052,
+     "p_util": 0.908,
+     "per_card": 16.469,
+     "done_rate": 20.149,
+     "uncached": 5325.772,
+     "uncached_equivalent": 5624,
+     "ok": false
+    }
+   ],
+   "seconds": 25
+  },
+  {
+   "name": "5 PP4，路由开",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "grid": [
+     1248,
+     1312,
+     1376,
+     1440,
+     1504,
+     1568,
+     1632
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1376,
+    "per_gpu": 581.984,
+    "tpot_p50": 13.175,
+    "ttft_p50": 1.332,
+    "ttft_p90": 6.463,
+    "p_util": 0.877,
+    "per_card": 17.348,
+    "done_rate": 20.646,
+    "uncached": 5022.663,
+    "uncached_equivalent": 5304,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1248,
+     "per_gpu": 550.199,
+     "tpot_p50": 12.319,
+     "ttft_p50": 1.276,
+     "ttft_p90": 5.866,
+     "p_util": 0.831,
+     "per_card": 15.434,
+     "done_rate": 19.532,
+     "uncached": 5029.067,
+     "uncached_equivalent": 5311,
+     "ok": true
+    },
+    {
+     "lanes": 1312,
+     "per_gpu": 569.887,
+     "tpot_p50": 12.89,
+     "ttft_p50": 1.302,
+     "ttft_p90": 5.982,
+     "p_util": 0.864,
+     "per_card": 16.658,
+     "done_rate": 20.325,
+     "uncached": 5026.316,
+     "uncached_equivalent": 5308,
+     "ok": true
+    },
+    {
+     "lanes": 1376,
+     "per_gpu": 581.984,
+     "tpot_p50": 13.175,
+     "ttft_p50": 1.332,
+     "ttft_p90": 6.463,
+     "p_util": 0.877,
+     "per_card": 17.348,
+     "done_rate": 20.646,
+     "uncached": 5022.663,
+     "uncached_equivalent": 5304,
+     "ok": true
+    },
+    {
+     "lanes": 1440,
+     "per_gpu": 595.137,
+     "tpot_p50": 13.816,
+     "ttft_p50": 1.463,
+     "ttft_p90": 9.356,
+     "p_util": 0.919,
+     "per_card": 18.505,
+     "done_rate": 21.296,
+     "uncached": 5097.893,
+     "uncached_equivalent": 5383,
+     "ok": false
+    }
+   ],
+   "seconds": 55
+  },
+  {
+   "name": "5 PP4，路由开，P +3 %",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.03,
+    "grid": [
+     1312,
+     1376,
+     1440,
+     1504,
+     1568,
+     1632,
+     1696
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1440,
+    "per_gpu": 600.391,
+    "tpot_p50": 13.863,
+    "ttft_p50": 1.365,
+    "ttft_p90": 7.395,
+    "p_util": 0.892,
+    "per_card": 18.761,
+    "done_rate": 21.465,
+    "uncached": 5056.315,
+    "uncached_equivalent": 5339,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1312,
+     "per_gpu": 571.43,
+     "tpot_p50": 12.894,
+     "ttft_p50": 1.274,
+     "ttft_p90": 5.536,
+     "p_util": 0.84,
+     "per_card": 16.721,
+     "done_rate": 20.365,
+     "uncached": 5021.969,
+     "uncached_equivalent": 5303,
+     "ok": true
+    },
+    {
+     "lanes": 1376,
+     "per_gpu": 584.53,
+     "tpot_p50": 13.18,
+     "ttft_p50": 1.287,
+     "ttft_p90": 5.747,
+     "p_util": 0.853,
+     "per_card": 17.459,
+     "done_rate": 20.723,
+     "uncached": 5012.856,
+     "uncached_equivalent": 5293,
+     "ok": true
+    },
+    {
+     "lanes": 1440,
+     "per_gpu": 600.391,
+     "tpot_p50": 13.863,
+     "ttft_p50": 1.365,
+     "ttft_p90": 7.395,
+     "p_util": 0.892,
+     "per_card": 18.761,
+     "done_rate": 21.465,
+     "uncached": 5056.315,
+     "uncached_equivalent": 5339,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 614.568,
+     "tpot_p50": 14.351,
+     "ttft_p50": 1.463,
+     "ttft_p90": 8.587,
+     "p_util": 0.918,
+     "per_card": 19.885,
+     "done_rate": 21.936,
+     "uncached": 5090.667,
+     "uncached_equivalent": 5376,
+     "ok": false
+    }
+   ],
+   "seconds": 55
+  }
+ ]
+}

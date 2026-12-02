@@ -1,0 +1,26 @@
+#!/bin/bash
+# #4 的尾巴（总控 11-30 21:4x 裁定：A WK W K A 改成 A WK W A，去掉单开 K 那一臂；K 的贡献 = WK − W，两臂都是实测）。
+# 文件名故意含 "d4_ab.sh"：sw_chain.sh 和 fx2_wait.sh 都按进程名 d4_ab.sh 认 #4 还没完，这个尾巴跑完之前它们都不会开始。
+# 做法：等 series.log 出现 "D4AB arm 3 W: start"，touch stress/stop.d4ab。d4_ab.sh 只在每臂开头查这个文件，所以 W 臂照常跑完，
+#   然后在 K 臂前停下，写 "D4AB end"。等原来的 d4_ab.sh（pid 由参数给）退出，删 stop.d4ab，再跑最后那个 A（第 5 臂，命令和原来的第 5 臂一样），
+#   最后再写一次 "D4AB end"。
+# 在 079 上脱离运行：setsid nohup bash d4_ab.sh.tail PID > /root/toklin-glm53/tmp_pd-sizing/d4tail.out 2>&1 < /dev/null &
+set -u
+P0=$1
+S=/root/toklin-glm53/stress; L=/root/toklin-glm53/logs; H="ssh -n -o BatchMode=yes -o ConnectTimeout=10"
+BASE="SGLANG_SM120_FP4_MEGA_MOE=lsa_where_reachable DG_SM120_MEGA_MOE_BUILD_DIR=/work/dgk/build_root SGLANG_X_KDA_DEFERRED_FOLD=1 SGLANG_X_KDA_VERIFY_BV=8"
+say() { echo "D4AB $* $(date +%T)" >> $L/series.log; }
+cd $S
+kill -0 $P0 2>/dev/null || { say "tail: d4_ab.sh (pid $P0) is not running: nothing done"; exit 1; }
+say "tail armed (control 21:4x: arms A WK W A, the lone K arm dropped): touches stop.d4ab once arm 3 W has started, then runs arm 5 A after d4_ab.sh (pid $P0) ends"
+until grep -q "^D4AB arm 3 W: start" $L/series.log || ! kill -0 $P0 2>/dev/null; do sleep 10; done
+touch $S/stop.d4ab; say "tail: stop.d4ab touched (arm 3 W runs to its end; d4_ab.sh stops before arm 4 K)"
+while kill -0 $P0 2>/dev/null; do sleep 10; done
+rm -f $S/stop.d4ab
+say "tail: d4_ab.sh ended ($(grep '^D4AB stop file present before arm' $L/series.log | tail -n 1 | cut -c6-80)); stop.d4ab removed; arm 5 A next"
+k=5; NAME=A; X=""; RUN=d4-$k-$NAME
+say "arm $k $NAME: start, extra decode env [$X]"
+DN=83 N=8 BMAX=28 ACC=4.2 DTREE=/work/n2/sglang-pr-dtest/python DPLACE="--init-expert-location /work/placement/ep8_deepseek_agentx.pt" DXENV="$BASE $X" \
+  ./nsd_run.sh $RUN 80 dset_dep16_288.json "20 22 24" 174000 "" "" > $L/$RUN.nsd.out 2>&1 < /dev/null
+say "arm $k $NAME: steps: $(grep '^STEPS' /root/toklin-glm53/runs/$RUN/steps.log 2>/dev/null | cut -c1-140 | tr '\n' ';' | cut -c1-600)"
+say "end"

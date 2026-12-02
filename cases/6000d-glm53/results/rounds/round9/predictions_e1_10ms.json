@@ -1,0 +1,57 @@
+{
+ "registered_at": "2026-11-30 09:53",
+ "requested_by": "glm53-e2e（E1）",
+ "model_code": {
+  "sizing.py": "f6d9a0c43c",
+  "replay_agentx.py": "19c09c9174",
+  "pts_acc.py（r6_points.py 加 acc_file 覆盖项）": "a707a1344a",
+  "和第八轮同一份代码": true
+ },
+ "inputs": {
+  "config": "e1_config.json（= 测试 agent 的 r8_10ms.json，wall 改成 3600；md5 1db539f549）",
+  "acceptance": "第八轮两个窗口量到的接受长度，k=1（acc_windows_k1.json，31ddb9d43e）和 k=2（eb56eefb49）；96 路、304 路两个窗口共 6,874 个请求",
+  "decode_curve": "dcurve_ns4.json（第八轮最终配置的 DEP16 曲线）[单压]",
+  "prefill_table": "ptable_ns5_store.json（开着共享存储的 PP4）[单压]",
+  "store": "起机时清空，E1 是这次起机的第一个点；如果 E1 排在别的点之后，请告诉我，我重算",
+  "client_seed": 20260707
+ },
+ "sla": {"tpot_ms": 10, "tpot_gate_ms": 10.5, "ttft_s": 20, "tolerance": 0.05},
+ "point": "2 台 PP4 + 1 台 DEP16（24 卡），自然接受长度，272 路，3,600 秒",
+ "pick_rule": "取 16 的倍数里最大的路数，要求 8 个种子、两种接受长度取法下 TPOT p50 都不超过 10.5 ms，并留约 0.2 ms 余量。第八轮换成窗口量到的接受长度以后，回放的 TPOT 在 240 路和 304 路都和实测差 1 % 左右。288 路：8 个种子（k=1）是 10.24–10.40 ms，离判定线只有 0.1 ms，没选。",
+ "predicted": {
+  "per_gpu": 196.5,
+  "tpot_ms": 10.3,
+  "ttft_s": 5.92
+ },
+ "predicted_extra": {
+  "接受长度取 k=2 时": {"per_gpu": 196.7, "tpot_ms": 10.19, "ttft_p90_s": 6.0},
+  "out_tok_s": 4716,
+  "request_rate_qps": 4.67,
+  "ttft_p50_s": 1.26,
+  "ttft_mean_s": 2.93,
+  "tpot_p90_ms": 12.99,
+  "decoding_per_card": 2.87,
+  "decoding_total": 46,
+  "uncached_per_request": 5858,
+  "hit_rate": 0.9603,
+  "prefill_load_vs_saturated": 0.629,
+  "acceptance_median_request": 3.03,
+  "acceptance_token_average": 3.24,
+  "limited_by": "D（TPOT）；P 用到饱和吞吐的 0.63"
+ },
+ "ranges": {
+  "from": "客户端种子加另外 7 个种子（k=1），再加客户端种子 k=2",
+  "per_gpu": [185.3, 196.7],
+  "tpot_ms": [10.15, 10.3],
+  "ttft_p90_s": [5.32, 6.39],
+  "request_rate": [4.30, 4.68],
+  "decoding_per_card": [2.66, 2.87]
+ },
+ "known_biases_not_corrected": [
+  "第八轮里回放的首 token p90 高了 40–84 %（p50 低 14–33 %）。不修正（不加凑出来的系数）。",
+  "第八轮 240 路、304 路：回放里完成的请求少 2–4 %，所以每 GPU 吞吐低 2–4 %。",
+  "每一路从对话中间接着跑；3,600 秒的窗口里每路的请求速率比第八轮 900 秒的窗口低（回放的 240 路：900 秒时每秒 5.0 个，3,600 秒时 4.07 个）。这一档 3,600 秒的端到端没有对过。"
+ ],
+ "scan_client_seed": "e1_scan.json（208–288 路，k=1 和 k=2）",
+ "seeds": "e1_seeds.json（272 路和 288 路，种子 1–7，k=1）"
+}

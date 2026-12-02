@@ -1,0 +1,292 @@
+{
+ "出处": "总控 12-01 18:5x：(1) overlap 按 specdec 的预测净省 1.65 ms（1.3–2.0，已扣“结束的请求多跑一步”），P 侧点值 2.1 %，KV 0.989；(2) 同一档再加共享专家 FP8（0.9 / 1.6 ms）；(3) 名额 25 / 26 要过 D 的 KV 池：回放的 D 每 rank 池 6,529,664 token（fx2d 实测 6,526,464），留位 = 提示 + 8,192，放不下就排着，输出加了池占用均值 / p90 / 最高和等 KV 的请求占比，并用 fx2d 重算作对照（实测均值 0.77、p90 0.93）；(4) 存储每台 3.2e12（l3_scale 1.1429，淘汰线 1.152e13）。1,824 路为主、1,888 路备查。D 底数 1.07 ms，K + 小开关 0.72 ms（D5 出来后换实测），早分配。 名额 25 / 26 时总位置保持 32（25 + 7、26 + 6，decode 结论，总控 19:0x 转），extra = 32 − 名额。",
+ "cases": [
+  [
+   "0 fx2d 重算（D 1.07，早分配，路由关，名额24，存储 2.95e12）KV 池对照",
+   {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0165,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "early_slot": 1,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净低1.3（specdec 预测）名额24",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0476,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净低1.3（specdec 预测）名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0476,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O1 路5 overlap净低1.3（specdec 预测）名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0476,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O1 路5 overlap净点1.65（specdec 预测）名额24",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.053,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净点1.65（specdec 预测）名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.053,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O1 路5 overlap净点1.65（specdec 预测）名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.053,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O1 路5 overlap净高2.0（specdec 预测）名额24",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0584,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净高2.0（specdec 预测）名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0584,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O1 路5 overlap净高2.0（specdec 预测）名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0584,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8低0.9 名额24",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0668,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8低0.9 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0668,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8低0.9 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0668,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8高1.6 名额24",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0776,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8高1.6 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0776,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8高1.6 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0776,
+    "cap": 26,
+    "extra": 6
+   }
+  ]
+ ]
+}

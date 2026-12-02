@@ -1,0 +1,149 @@
+{
+ "出处": "kvcache 12-01 18:0x：扫延迟写状态的 N = 2M / 4M / 8M（6 PP4 + 缓存感知，1,824 / 1,888 路），给状态写入比例、窗口末存储、首次淘汰、每请求现算；另算存储每台上限 3.278e12（淘汰线 1.180e13，kvcache 建议，待总控定）。P 容量 × 0.989（KV 事件），早分配，D 底数 1.07 ms。两种配置：现状（名额 24）和下一轮最好那档（K + 小开关 + overlap 2.7 + P 实测三项，名额 25）。",
+ "cases": [
+  [
+   "现状 6PP4 CA（D 1.07）名额24 N=2M",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 2000000,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "现状 6PP4 CA（D 1.07）名额24 N=4M",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 4000000,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "现状 6PP4 CA（D 1.07）名额24 N=8M",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 8000000,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "现状 6PP4 CA（D 1.07）名额24 N=2M 存储每台3.278e12",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1707,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "grid": [
+     1824,
+     1888,
+     1952
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "overlap2.7+P实测三项 名额25 N=2M",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.052,
+    "d_step_rel": 0.0692,
+    "cap": 25,
+    "delay": 2000000,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "overlap2.7+P实测三项 名额25 N=4M",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.052,
+    "d_step_rel": 0.0692,
+    "cap": 25,
+    "delay": 4000000,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "overlap2.7+P实测三项 名额25 N=8M",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.052,
+    "d_step_rel": 0.0692,
+    "cap": 25,
+    "delay": 8000000,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "overlap2.7+P实测三项 名额25 N=2M 存储每台3.278e12",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1707,
+    "early_slot": 1,
+    "p_gain": 0.052,
+    "d_step_rel": 0.0692,
+    "cap": 25,
+    "grid": [
+     1824,
+     1888,
+     1952
+    ],
+    "nobreak": 1
+   }
+  ]
+ ]
+}

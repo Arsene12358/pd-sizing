@@ -1,0 +1,125 @@
+[
+ {
+  "name": "burst，3,600 s",
+  "burst": true,
+  "wall": 3600,
+  "per_gpu": 460.8,
+  "ttft_p50": 54.78,
+  "ttft_p90": 145.45,
+  "tpot": 14.34,
+  "sent_in_first_second": 1665,
+  "store_first_eviction_s": [
+   2230.5843716214954
+  ],
+  "store_first_own_eviction_s": [
+   2230.5843716214954
+  ],
+  "lost_by": {
+   "kv evicted": 394,
+   "not run": 439,
+   "late": 326,
+   "other engine": 128,
+   "evicted": 17
+  },
+  "new_trees_by_block": [
+   115,
+   214,
+   196,
+   135,
+   70,
+   58
+  ],
+  "blocks": [
+   {
+    "started": 10664,
+    "uncached": 10056.86,
+    "l3_tokens": 70828.1,
+    "l3_reads": 3832,
+    "ttft_p50": 106.05,
+    "ttft_p90": 173.96,
+    "no_first_token": 0,
+    "per_gpu": 418.59,
+    "rate": 14.37,
+    "p_tok_s": 23657.67,
+    "p_backlog_tokens_at_start": 44433536,
+    "p_wait_mean_s": 110.15,
+    "p_load": 0.99
+   },
+   {
+    "started": 12547,
+    "uncached": 6154.74,
+    "l3_tokens": 37119.41,
+    "l3_reads": 2340,
+    "ttft_p50": 63.42,
+    "ttft_p90": 102.06,
+    "no_first_token": 0,
+    "per_gpu": 513.7,
+    "rate": 21.54,
+    "p_tok_s": 23499.25,
+    "p_backlog_tokens_at_start": 22078784,
+    "p_wait_mean_s": 68.41,
+    "p_load": 0.98
+   },
+   {
+    "started": 13957,
+    "uncached": 5357.29,
+    "l3_tokens": 25708.09,
+    "l3_reads": 1642,
+    "ttft_p50": 43.72,
+    "ttft_p90": 63.21,
+    "no_first_token": 0,
+    "per_gpu": 610.74,
+    "rate": 23.73,
+    "p_tok_s": 22120.0,
+    "p_backlog_tokens_at_start": 14705024,
+    "p_wait_mean_s": 43.69,
+    "p_load": 0.92
+   },
+   {
+    "started": 14431,
+    "uncached": 6685.39,
+    "l3_tokens": 16185.39,
+    "l3_reads": 1161,
+    "ttft_p50": 38.33,
+    "ttft_p90": 60.28,
+    "no_first_token": 0,
+    "per_gpu": 607.47,
+    "rate": 24.16,
+    "p_tok_s": 22983.79,
+    "p_backlog_tokens_at_start": 9844736,
+    "p_wait_mean_s": 39.93,
+    "p_load": 0.96
+   },
+   {
+    "started": 9273,
+    "uncached": 12428.24,
+    "l3_tokens": 10230.17,
+    "l3_reads": 660,
+    "ttft_p50": 70.88,
+    "ttft_p90": 193.87,
+    "no_first_token": 0,
+    "per_gpu": 423.56,
+    "rate": 14.98,
+    "p_tok_s": 23692.18,
+    "p_backlog_tokens_at_start": 23579904,
+    "p_wait_mean_s": 98.79,
+    "p_load": 0.99
+   },
+   {
+    "started": 2781,
+    "uncached": 9662.46,
+    "l3_tokens": 12240.13,
+    "l3_reads": 223,
+    "ttft_p50": 173.83,
+    "ttft_p90": 277.92,
+    "no_first_token": 0,
+    "per_gpu": 215.95,
+    "rate": 7.01,
+    "p_tok_s": 21837.85,
+    "p_backlog_tokens_at_start": 65777664,
+    "p_wait_mean_s": 188.71,
+    "p_load": 0.91
+   }
+  ]
+ }
+]

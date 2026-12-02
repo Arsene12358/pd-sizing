@@ -9,23 +9,39 @@ list per sub-agent. Here the inner requests of a sub-agent are split by TIME (ai
 the chain file): requests in start order; a request joins the chain that ended last before it started, otherwise opens a new
 chain. Every chain becomes its own sub-agent entry with the original marker time, outer index, duration and status.
 usage: split_subagents.py IN.json OUT.json"""
+
 import json, sys
-D = json.load(open(sys.argv[1])); n_sa = n_ch = n_multi = 0
+
+D = json.load(open(sys.argv[1]))
+n_sa = n_ch = n_multi = 0
 for tr in D:
     out = []
     for s in tr["subagents"]:
         n_sa += 1
-        if len(s["inner"]) < 2: out.append(s); n_ch += 1; continue
+        if len(s["inner"]) < 2:
+            out.append(s)
+            n_ch += 1
+            continue
         chains = []
         for x in sorted(s["inner"], key=lambda x: x["t"]):
             best = None
             for c in chains:
                 e = c[-1]["t"] + c[-1]["api"]
-                if e <= x["t"] + 1e-6 and (best is None or e > best[-1]["t"] + best[-1]["api"]): best = c
-            if best is None: chains.append([x])
-            else: best.append(x)
-        n_ch += len(chains); n_multi += len(chains) > 1
-        for j, c in enumerate(chains): out.append(dict(s, agent_id="%s:c%d" % (s.get("agent_id"), j), inner=c))
+                if e <= x["t"] + 1e-6 and (
+                    best is None or e > best[-1]["t"] + best[-1]["api"]
+                ):
+                    best = c
+            if best is None:
+                chains.append([x])
+            else:
+                best.append(x)
+        n_ch += len(chains)
+        n_multi += len(chains) > 1
+        for j, c in enumerate(chains):
+            out.append(dict(s, agent_id="%s:c%d" % (s.get("agent_id"), j), inner=c))
     tr["subagents"] = out
 json.dump(D, open(sys.argv[2], "w"))
-print("sub-agents %d -> chains %d (%d sub-agents with more than one chain)" % (n_sa, n_ch, n_multi))
+print(
+    "sub-agents %d -> chains %d (%d sub-agents with more than one chain)"
+    % (n_sa, n_ch, n_multi)
+)

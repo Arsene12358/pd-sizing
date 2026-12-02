@@ -1,0 +1,216 @@
+{
+ "which": "p15d1",
+ "registered_uncached": 5417.2372,
+ "pin4": {
+  "name": "p15d1",
+  "kp": 6,
+  "lanes": 1712,
+  "seed": 20260707,
+  "ranks": 16,
+  "engines": 1,
+  "gpus": 40,
+  "wall": 3600,
+  "sat": 25260.5,
+  "per_gpu": 615.9707967032966,
+  "out_tok_s": 24638.831868131867,
+  "started": 89288,
+  "records": 89152,
+  "rate": 24.802222222222223,
+  "done_rate": 24.49230769230769,
+  "osl": 1005.9824569274946,
+  "isl": 128931.88423976346,
+  "uncached": 5417.237165128573,
+  "hit": 0.9579837276320681,
+  "p_util": 0.8864928775492699,
+  "uncached_tok_s_per_engine": 22393.25333333333,
+  "tpot_p50": 15.100948636606725,
+  "tpot_p90": 15.12810266580859,
+  "ttft_mean": 5.429523954644799,
+  "ttft_p50": 4.007593907803312,
+  "ttft_p90": 10.035745745530221,
+  "ttft_p99": 28.18028763424445,
+  "per_card": 23.440774475730823,
+  "decoding": 375.05239161169317,
+  "excess": 0.4107795453310723,
+  "busiest_p99": 24,
+  "beyond_curve_share": 0.0,
+  "kv_peak": 1.0,
+  "kv_wait_share": 0.08163471015142013,
+  "slot_wait_share": 0.7686086683417085,
+  "slot_wait_mean": 2.8473935846887217,
+  "latency_mean": 20.522177919123173,
+  "off_time": 48.50389501340975,
+  "ctx_in_decode": 170810.31621032755,
+  "whole_share": 0.11845936744019353,
+  "lost_by": {
+   "other engine": 281,
+   "not run": 298,
+   "late": 226
+  },
+  "l3_tokens": 3396.532927157065,
+  "l3_first_eviction": [
+   null
+  ],
+  "l3_first_own_eviction": [
+   null
+  ],
+  "whole_per_hour": 10574.0,
+  "whole_tokens_per_request": 2650.734386216798,
+  "whole_mean_tokens": 22348.994893134102,
+  "via_t_per_hour": 879.0,
+  "via_t_mean_uncached": 6772.423208191126,
+  "via_t_mean_prompt": 82713.84755403869,
+  "uncached_recorded": 5412.234745154343
+ },
+ "blocks": [
+  {
+   "started": 15740,
+   "uncached": 5381.765692503177,
+   "l3_tokens": 5024.658703939009,
+   "l3_reads": 513,
+   "ttft_p50": 3.0071836053712104,
+   "ttft_p90": 8.44757572586559,
+   "no_first_token": 0,
+   "per_gpu": 560.7753749999999,
+   "rate": 25.388333333333332,
+   "p_tok_s": 22721.795555555556
+  },
+  {
+   "started": 15036,
+   "uncached": 5571.924447991487,
+   "l3_tokens": 2761.823889332269,
+   "l3_reads": 276,
+   "ttft_p50": 5.750067165577093,
+   "ttft_p90": 11.636038037172057,
+   "no_first_token": 0,
+   "per_gpu": 635.2394583333333,
+   "rate": 24.941666666666666,
+   "p_tok_s": 23233.564444444444
+  },
+  {
+   "started": 15058,
+   "uncached": 5579.955903838491,
+   "l3_tokens": 2915.03041572586,
+   "l3_reads": 257,
+   "ttft_p50": 5.067600633866277,
+   "ttft_p90": 11.581828621098794,
+   "no_first_token": 0,
+   "per_gpu": 634.8456666666667,
+   "rate": 25.201666666666668,
+   "p_tok_s": 23351.306666666667
+  },
+  {
+   "started": 14686,
+   "uncached": 5604.366607653547,
+   "l3_tokens": 2847.028190113033,
+   "l3_reads": 252,
+   "ttft_p50": 4.019470128360808,
+   "ttft_p90": 9.701671743621773,
+   "no_first_token": 0,
+   "per_gpu": 627.7050833333334,
+   "rate": 24.533333333333335,
+   "p_tok_s": 22814.044444444444
+  },
+  {
+   "started": 14529,
+   "uncached": 5235.260788767293,
+   "l3_tokens": 3620.9842384197123,
+   "l3_reads": 317,
+   "ttft_p50": 3.515477086980354,
+   "ttft_p90": 9.412271920123203,
+   "no_first_token": 0,
+   "per_gpu": 627.3565,
+   "rate": 24.18,
+   "p_tok_s": 21700.195555555558
+  },
+  {
+   "started": 14103,
+   "uncached": 5079.153087995462,
+   "l3_tokens": 3011.9707863575127,
+   "l3_reads": 268,
+   "ttft_p50": 2.615261869845199,
+   "ttft_p90": 7.391631770957247,
+   "no_first_token": 0,
+   "per_gpu": 625.7810416666666,
+   "rate": 23.836666666666666,
+   "p_tok_s": 20285.884444444444
+  }
+ ],
+ "summarize": {
+  "uncached_mean": 5417.237165128573,
+  "hit_rate": 0.9579837276320681,
+  "whole_share": 0.11845936744019353,
+  "lost_by": {
+   "other engine": 281,
+   "not run": 298,
+   "late": 226
+  },
+  "lost_tokens_by": {
+   "other engine": 86.86246752083147,
+   "not run": 73.61634262162889,
+   "late": 155.18322730938087
+  },
+  "lost_tokens_mean": 315.66203745184123,
+  "cold_tokens": 188.42254278290477,
+  "l3_read_share": 0.021167458113072305,
+  "l3_kv_read_share": 0.021167458113072305,
+  "l3_wait_mean": 0.046740240545976565,
+  "host_kv_peak_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "child_first": {
+   "requests": 8020,
+   "share": 0.08982170056446555,
+   "other_engine": 0.023566084788029924,
+   "age_ck_p50": 35.53403184215131,
+   "age_ck_p90": 969.7001643989397,
+   "age_kv_p50": 133.9071857542067,
+   "age_kv_p90": 1605.7161473982324,
+   "with_age": 1381
+  },
+  "recomputed_share": 0.0
+ },
+ "over": {
+  "acc": 4.2,
+  "ranks": 16,
+  "gpus": 16,
+  "pool": 6529664,
+  "max_running_per_card": 24,
+  "alpha": [
+   [
+    3.0,
+    0.942
+   ],
+   [
+    6.0,
+    0.917
+   ],
+   [
+    15.0,
+    0.81
+   ],
+   [
+    22.0,
+    0.904
+   ]
+  ],
+  "l3": {
+   "prefill_bytes": 0.0,
+   "cap_bytes": 11200000000000.0,
+   "high": 0.9,
+   "low": 0.856
+  },
+  "gate": true,
+  "dataset": "/Users/yuanzhe/toklin-work/pdsize_pin4/kt/weka_chains_ckpt8_hsplit_kt.json",
+  "cold_t": true,
+  "table": "/Users/yuanzhe/toklin-work/pdsize_pin4/ptable_tck_prov.json",
+  "l3_delay_tokens": 2000000,
+  "reserve": 8192,
+  "curve_scale": 1.05
+ }
+}

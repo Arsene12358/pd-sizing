@@ -1,0 +1,53 @@
+{
+ "出处": "12-01 15:4x：回放加了 EARLY_SLOT（名额在 KV 留位时就占，= 现在引擎的做法）。先看 fx1 和 fx2d 在早 / 晚分配下各是多少，和实测对。 第二遍：早分配时一张卡最多占 24 + 8 个位置（引擎的 extra slots），在解的不超过 24。",
+ "cases": [
+  [
+   "fx1 重放 早分配 24+8",
+   {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0,
+    "d_step_rel": 0.0,
+    "l3_scale": 1.0,
+    "grid": [
+     1632
+    ],
+    "nobreak": 1,
+    "early_slot": 1
+   }
+  ],
+  [
+   "fx2d 重算 D实测低 早分配 24+8",
+   {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0254,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "early_slot": 1
+   }
+  ],
+  [
+   "fx2d 重算 D实测高 早分配 24+8",
+   {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.032,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "early_slot": 1
+   }
+  ]
+ ]
+}

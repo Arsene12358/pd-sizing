@@ -1,0 +1,92 @@
+[
+ {
+  "name": "cache_aware，门槛 16,384",
+  "switches": {
+   "ca": 16384
+  },
+  "per_gpu": 599.1,
+  "uncached_replay": 5144,
+  "uncached_equivalent": 5432,
+  "ttft_p50": 1.94,
+  "ttft_p90": 7.26,
+  "tpot": 14.95,
+  "p_load": 0.862,
+  "per_card": 22.49,
+  "p_tok_s_by_engine": [
+   22071,
+   20473,
+   20271,
+   19304,
+   19965,
+   21668
+  ],
+  "p_max_over_mean": 1.07,
+  "p_min_over_mean": 0.936,
+  "requests_by_engine": [
+   15688,
+   13453,
+   14947,
+   14105,
+   14125,
+   14294
+  ],
+  "continuation_moved_engine": 0.0096,
+  "by_prefix_share": 0.0,
+  "blocks_ttft_p90": [
+   5.4,
+   7.6,
+   10.2,
+   7.4,
+   7.1,
+   4.6
+  ],
+  "seconds": 13,
+  "fa_child_first_hit": "294 个，命中 78.2 %",
+  "sa_child_first_hit": "1975 个，命中 39.9 %"
+ },
+ {
+  "name": "cache_aware，门槛 32,768",
+  "switches": {
+   "ca": 32768
+  },
+  "per_gpu": 579.7,
+  "uncached_replay": 5967,
+  "uncached_equivalent": 6301,
+  "ttft_p50": 2.54,
+  "ttft_p90": 14.92,
+  "tpot": 14.74,
+  "p_load": 0.972,
+  "per_card": 21.29,
+  "p_tok_s_by_engine": [
+   23284,
+   22848,
+   23248,
+   22808,
+   23772,
+   23524
+  ],
+  "p_max_over_mean": 1.023,
+  "p_min_over_mean": 0.981,
+  "requests_by_engine": [
+   14572,
+   13855,
+   13782,
+   14591,
+   13848,
+   13502
+  ],
+  "continuation_moved_engine": 0.0566,
+  "by_prefix_share": 0.0,
+  "blocks_ttft_p90": [
+   7.8,
+   15.4,
+   28.7,
+   14.2,
+   11.4,
+   6.8
+  ],
+  "seconds": 16,
+  "fa_child_first_hit": "286 个，命中 78.7 %",
+  "sa_child_first_hit": "1926 个，命中 28.5 %"
+ }
+]

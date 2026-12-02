@@ -1,0 +1,39 @@
+{
+ "出处": "kvcache 18:5x：N = 2M / 4M 时回放里靠存储读回的请求数和每请求摊到的读回 token（实测 fx2d：1,308 个请求、每请求约 2,600）。配置同 in_delay.json 的现状那档，1,824 路。",
+ "cases": [
+  [
+   "现状 6PP4 CA（D 1.07）名额24 N=2M 读回统计",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 2000000,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1
+   }
+  ],
+  [
+   "现状 6PP4 CA（D 1.07）名额24 N=4M 读回统计",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.054,
+    "early_slot": 1,
+    "p_gain": 0.0354,
+    "d_step_rel": 0.0165,
+    "cap": 24,
+    "delay": 4000000,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1
+   }
+  ]
+ ]
+}

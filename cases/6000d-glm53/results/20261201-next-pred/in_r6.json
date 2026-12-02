@@ -1,0 +1,1097 @@
+{
+ "出处": "总控 12-01 21:2x：给 P 找回余量以后 D 侧收益能兑现多少。共同：路 5，存储 3.2e12，早分配，总位置 32，D 底数 1.07 + K 实测 0.88 ms，“多占一步”新算法（hold=1，每步省时用不扣 0.26 的值），P 侧草稿行第 2 档 1.4 %。四种 P：KV 0.989（p_gain 0.0499）；KV 0.998（0.0594）；分块 8,192 = P 容量 +4 % 且每条请求在 P 里多待 0.7 s（0.0919，p_extra 0.7）；两样同开（0.1018，p_extra 0.7）。名额 25 / 26，1,824 / 1,888 路。",
+ "cases": [
+  [
+   "ov1.65 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov1.65+SE0.6 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov2.0 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov2.0 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov2.0 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "ov2.0 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "ov2.0 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov2.0 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov2.0 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "ov2.0 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省1.5 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+D再省2.5 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192+KV0.998 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192+KV0.998 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ]
+ ]
+}

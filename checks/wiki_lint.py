@@ -13,7 +13,14 @@ import os
 import re
 import sys
 
-PARTS = ["## 它带来什么", "## 代价", "## 什么时候适用", "## 做什么，怎么算做完", "## 我们的例子", "## 依据和状态"]
+PARTS = [
+    "## 它带来什么",
+    "## 代价",
+    "## 什么时候适用",
+    "## 做什么，怎么算做完",
+    "## 我们的例子",
+    "## 依据和状态",
+]
 SCORES = re.compile(r"^对精度的影响 .+ · 建模难度 .+ · 机时 .+$")
 LINK = re.compile(r"\]\(([^)#]+)(#[^)]*)?\)")
 MAX_LINES = 55
@@ -24,7 +31,9 @@ def main():
     wiki = os.path.join(root, "wiki")
     bad = []
     index = open(os.path.join(wiki, "README.md")).read()
-    entries = sorted(f for f in os.listdir(wiki) if f.endswith(".md") and f != "README.md")
+    entries = sorted(
+        f for f in os.listdir(wiki) if f.endswith(".md") and f != "README.md"
+    )
     for f in entries:
         lines = open(os.path.join(wiki, f)).read().splitlines()
         body = [l for l in lines if l.strip()]
@@ -52,13 +61,19 @@ def main():
         if name not in entries:
             bad.append(f"wiki/README.md: 列了不存在的条目 {name}")
     pages = [os.path.join(root, p) for p in ("AGENTS.md", "METHOD.md")]
-    pages += [os.path.join(root, "stages", f) for f in sorted(os.listdir(os.path.join(root, "stages"))) if f.endswith(".md")]
+    pages += [
+        os.path.join(root, "stages", f)
+        for f in sorted(os.listdir(os.path.join(root, "stages")))
+        if f.endswith(".md")
+    ]
     pages += [os.path.join(wiki, f) for f in entries + ["README.md"]]
     for p in pages:
         for target, _ in LINK.findall(open(p).read()):
             if "://" in target:
                 continue
-            if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p), target))):
+            if not os.path.exists(
+                os.path.normpath(os.path.join(os.path.dirname(p), target))
+            ):
                 bad.append(f"{os.path.relpath(p, root)}: 链接指向不存在的文件 {target}")
     for b in bad:
         print(b)

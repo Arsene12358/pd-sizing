@@ -1,0 +1,71 @@
+{
+ "出处": "WRITE_ON_FREE 的收益：原样的回放里被释放的那一轮状态仍算在主机层，补写没东西可救（diag.json）。加 free_drop=1（释放了就不在主机层）后，WOF 开 / 关各算一遍，存储 x3（不碰线）和照实（4 x 2.95e12）两种。",
+ "cases": [
+  [
+   "free_drop WOF关 存储x3",
+   {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 3.162
+   }
+  ],
+  [
+   "free_drop WOF开 存储x3",
+   {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 3.162,
+    "wof": 1
+   }
+  ],
+  [
+   "free_drop WOF关 存储照实",
+   {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 1.054
+   }
+  ],
+  [
+   "free_drop WOF开 存储照实",
+   {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 1.054,
+    "wof": 1
+   }
+  ]
+ ]
+}

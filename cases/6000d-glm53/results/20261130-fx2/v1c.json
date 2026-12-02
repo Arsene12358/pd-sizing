@@ -1,0 +1,269 @@
+{
+ "registered_at": "2026-11-30 21:59",
+ "inputs": {
+  "出处": "fx2 第一版补充（11-30 22:0x）：D 快了以后 6 PP4 的 P 先到头，所以补算 P 的两种加法。dr2 +1.12 %【单压，#1，和全开没一起量过，相加是假设】；7 PP4（44 卡，多起 085 的 a）。改写合计 -2.8 ms 仍是假设。",
+  "cases": [
+   [
+    "6 PP4，WK + 改写，名额 25，低路数",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0441,
+     "cap": 25,
+     "grid": [
+      1632,
+      1664
+     ]
+    }
+   ],
+   [
+    "6 PP4，WK + 改写 + dr2（P +5.86 %），名额 25",
+    {
+     "p_gain": 0.0586,
+     "d_step_rel": 0.0441,
+     "cap": 25,
+     "grid": [
+      1696,
+      1760,
+      1824
+     ]
+    }
+   ],
+   [
+    "7 PP4，WK，名额 25",
+    {
+     "kp": 7,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0262,
+     "cap": 25,
+     "grid": [
+      1696,
+      1760,
+      1824,
+      1888
+     ]
+    }
+   ],
+   [
+    "7 PP4，WK + 改写，名额 26",
+    {
+     "kp": 7,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0441,
+     "cap": 26,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "6 PP4，WK + 改写，名额 25，低路数",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0441,
+    "cap": 25,
+    "grid": [
+     1632,
+     1664
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1664,
+    "per_gpu": 613.404,
+    "tpot_p50": 14.918,
+    "ttft_p50": 1.788,
+    "ttft_p90": 7.494,
+    "p_util": 0.884,
+    "per_card": 22.966,
+    "done_rate": 24.373,
+    "uncached": 5384.745,
+    "uncached_equivalent": 5686,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 602.698,
+    "tpot_p50": 14.789,
+    "ttft_p50": 1.465,
+    "ttft_p90": 7.326,
+    "p_util": 0.86,
+    "per_card": 22.256,
+    "done_rate": 23.88,
+    "uncached": 5345.59,
+    "uncached_equivalent": 5645,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 602.698,
+     "tpot_p50": 14.789,
+     "ttft_p50": 1.465,
+     "ttft_p90": 7.326,
+     "p_util": 0.86,
+     "per_card": 22.256,
+     "done_rate": 23.88,
+     "uncached": 5345.59,
+     "uncached_equivalent": 5645,
+     "ok": true
+    },
+    {
+     "lanes": 1664,
+     "per_gpu": 613.404,
+     "tpot_p50": 14.918,
+     "ttft_p50": 1.788,
+     "ttft_p90": 7.494,
+     "p_util": 0.884,
+     "per_card": 22.966,
+     "done_rate": 24.373,
+     "uncached": 5384.745,
+     "uncached_equivalent": 5686,
+     "ok": true
+    }
+   ],
+   "seconds": 31
+  },
+  {
+   "name": "6 PP4，WK + 改写 + dr2（P +5.86 %），名额 25",
+   "levers": {
+    "p_gain": 0.0586,
+    "d_step_rel": 0.0441,
+    "cap": 25,
+    "grid": [
+     1696,
+     1760,
+     1824
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1696,
+    "per_gpu": 625.233,
+    "tpot_p50": 15.031,
+    "ttft_p50": 2.291,
+    "ttft_p90": 7.777,
+    "p_util": 0.893,
+    "per_card": 23.629,
+    "done_rate": 24.913,
+    "uncached": 5376.772,
+    "uncached_equivalent": 5678,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 625.233,
+     "tpot_p50": 15.031,
+     "ttft_p50": 2.291,
+     "ttft_p90": 7.777,
+     "p_util": 0.893,
+     "per_card": 23.629,
+     "done_rate": 24.913,
+     "uncached": 5376.772,
+     "uncached_equivalent": 5678,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 629.235,
+     "tpot_p50": 15.094,
+     "ttft_p50": 2.968,
+     "ttft_p90": 9.491,
+     "p_util": 0.901,
+     "per_card": 23.946,
+     "done_rate": 25.142,
+     "uncached": 5376.506,
+     "uncached_equivalent": 5677,
+     "ok": false
+    }
+   ],
+   "seconds": 36
+  },
+  {
+   "name": "7 PP4，WK，名额 25",
+   "levers": {
+    "kp": 7,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0262,
+    "cap": 25,
+    "grid": [
+     1696,
+     1760,
+     1824,
+     1888
+    ]
+   },
+   "gpus": 44,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 564.234,
+     "tpot_p50": 15.405,
+     "ttft_p50": 2.706,
+     "ttft_p90": 7.97,
+     "p_util": 0.777,
+     "per_card": 24.052,
+     "done_rate": 24.756,
+     "uncached": 5432.472,
+     "uncached_equivalent": 5737,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  },
+  {
+   "name": "7 PP4，WK + 改写，名额 26",
+   "levers": {
+    "kp": 7,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0441,
+    "cap": 26,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ]
+   },
+   "gpus": 44,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 577.669,
+     "tpot_p50": 15.504,
+     "ttft_p50": 2.379,
+     "ttft_p90": 7.317,
+     "p_util": 0.785,
+     "per_card": 24.841,
+     "done_rate": 25.405,
+     "uncached": 5347.648,
+     "uncached_equivalent": 5647,
+     "ok": false
+    }
+   ],
+   "seconds": 18
+  }
+ ]
+}

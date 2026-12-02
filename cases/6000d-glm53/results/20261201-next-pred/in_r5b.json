@@ -1,0 +1,94 @@
+{
+ "出处": "总控 12-01 20:5x：r5 加两格【假设，不进结论】：overlap 1.65（不带共享专家）和 1.65 + 共享专家 0.6 上，D 再省 1.5 / 2.5 ms（合并 MoE 的 token 次序补丁，kernels 折到引擎约每步 −2.5 ms【算】），名额 25，1,824 / 1,888 路，P 侧 1.4 %。看 D 再快时 P 会不会先到头。其余同 in_r5.json。",
+ "cases": [
+  [
+   "F【假设】ov1.65 + D 再省 1.5 ms P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.07855,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "F【假设】ov1.65 + D 再省 2.5 ms P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09395,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "F【假设】ov1.65+SE0.6 + D 再省 1.5 ms P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08779,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "F【假设】ov1.65+SE0.6 + D 再省 2.5 ms P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.10319,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "核对（同 r4 输入，新开关关着；r4 得 641.6）O1 路5 overlap净点1.65名额25 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05552,
+    "cap": 25,
+    "extra": 7
+   }
+  ]
+ ]
+}

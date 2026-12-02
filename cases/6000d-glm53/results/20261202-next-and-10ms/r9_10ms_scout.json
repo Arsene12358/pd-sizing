@@ -1,0 +1,2821 @@
+{
+ "at": "2026-12-02 09:37",
+ "elapsed_s": 245.7,
+ "rule": "10ms 档选点线: P <= 0.90, 首 token p90 <= 15 s (SLA 20s), TPOT p50 <= 10.25 ms (SLA 10.50ms), 0 Evict",
+ "results": [
+  {
+   "name": "10ms fx2d旧D基线 DEP16+4PP4(32卡,3存) cap11+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 11,
+    "extra": 8,
+    "opt_on": false,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     832,
+     896
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 896,
+    "per_gpu": 469.336,
+    "tpot_p50": 9.84,
+    "tpot_p90": 9.991,
+    "ttft_p50": 1.331,
+    "ttft_p90": 5.638,
+    "p_util": 0.741,
+    "per_card": 9.264,
+    "done_rate": 14.62,
+    "uncached": 5034.636,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2858,
+    "l3_bytes_end": 5014911009920.0,
+    "l3_end_vs_line": 0.5804,
+    "l3_peak_vs_line": 0.5804,
+    "pool_use_mean": 0.312,
+    "pool_use_p90": 0.419,
+    "pool_use_max": 0.73,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.2357,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 832,
+     "per_gpu": 431.005,
+     "tpot_p50": 9.569,
+     "tpot_p90": 9.886,
+     "ttft_p50": 1.216,
+     "ttft_p90": 4.207,
+     "p_util": 0.681,
+     "per_card": 8.313,
+     "done_rate": 13.393,
+     "uncached": 5051.97,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2781,
+     "l3_bytes_end": 4561190255040.0,
+     "l3_end_vs_line": 0.5279,
+     "l3_peak_vs_line": 0.5279,
+     "pool_use_mean": 0.274,
+     "pool_use_p90": 0.377,
+     "pool_use_max": 0.648,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1738,
+     "ok": true
+    },
+    {
+     "lanes": 896,
+     "per_gpu": 469.336,
+     "tpot_p50": 9.84,
+     "tpot_p90": 9.991,
+     "ttft_p50": 1.331,
+     "ttft_p90": 5.638,
+     "p_util": 0.741,
+     "per_card": 9.264,
+     "done_rate": 14.62,
+     "uncached": 5034.636,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2858,
+     "l3_bytes_end": 5014911009920.0,
+     "l3_end_vs_line": 0.5804,
+     "l3_peak_vs_line": 0.5804,
+     "pool_use_mean": 0.312,
+     "pool_use_p90": 0.419,
+     "pool_use_max": 0.73,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2357,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms fx2d旧D基线 DEP16+5PP4(36卡,4存) cap11+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 11,
+    "extra": 8,
+    "opt_on": false,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1024,
+     1088
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1088,
+    "per_gpu": 472.632,
+    "tpot_p50": 10.04,
+    "tpot_p90": 10.044,
+    "ttft_p50": 4.554,
+    "ttft_p90": 11.538,
+    "p_util": 0.679,
+    "per_card": 10.778,
+    "done_rate": 16.693,
+    "uncached": 5045.286,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2781,
+    "l3_bytes_end": 5770090868160.0,
+    "l3_end_vs_line": 0.5009,
+    "l3_peak_vs_line": 0.5009,
+    "pool_use_mean": 0.42,
+    "pool_use_p90": 0.544,
+    "pool_use_max": 0.891,
+    "kv_wait_share": 0.1455,
+    "slot_idle_share": 0.5222,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1024,
+     "per_gpu": 462.333,
+     "tpot_p50": 10.011,
+     "tpot_p90": 10.044,
+     "ttft_p50": 2.633,
+     "ttft_p90": 8.394,
+     "p_util": 0.656,
+     "per_card": 10.502,
+     "done_rate": 16.332,
+     "uncached": 4983.534,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2654,
+     "l3_bytes_end": 5453822004480.0,
+     "l3_end_vs_line": 0.4734,
+     "l3_peak_vs_line": 0.4734,
+     "pool_use_mean": 0.377,
+     "pool_use_p90": 0.496,
+     "pool_use_max": 0.809,
+     "kv_wait_share": 0.0449,
+     "slot_idle_share": 0.3641,
+     "ok": true
+    },
+    {
+     "lanes": 1088,
+     "per_gpu": 472.632,
+     "tpot_p50": 10.04,
+     "tpot_p90": 10.044,
+     "ttft_p50": 4.554,
+     "ttft_p90": 11.538,
+     "p_util": 0.679,
+     "per_card": 10.778,
+     "done_rate": 16.693,
+     "uncached": 5045.286,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2781,
+     "l3_bytes_end": 5770090868160.0,
+     "l3_end_vs_line": 0.5009,
+     "l3_peak_vs_line": 0.5009,
+     "pool_use_mean": 0.42,
+     "pool_use_p90": 0.544,
+     "pool_use_max": 0.891,
+     "kv_wait_share": 0.1455,
+     "slot_idle_share": 0.5222,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+3PP4(28卡,3存) CHUNK4k cap12+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 3,
+    "cap": 12,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     640,
+     704
+    ]
+   },
+   "gpus": 28,
+   "pick": {
+    "lanes": 704,
+    "per_gpu": 438.82,
+    "tpot_p50": 8.452,
+    "tpot_p90": 8.746,
+    "ttft_p50": 1.234,
+    "ttft_p90": 4.596,
+    "p_util": 0.808,
+    "per_card": 6.547,
+    "done_rate": 12.155,
+    "uncached": 4948.963,
+    "gpus": 28,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.278,
+    "l3_bytes_end": 4059542877440.0,
+    "l3_end_vs_line": 0.4699,
+    "l3_peak_vs_line": 0.4699,
+    "pool_use_mean": 0.225,
+    "pool_use_p90": 0.322,
+    "pool_use_max": 0.546,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.1637,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 640,
+     "per_gpu": 399.385,
+     "tpot_p50": 8.124,
+     "tpot_p90": 8.513,
+     "ttft_p50": 1.218,
+     "ttft_p90": 4.273,
+     "p_util": 0.727,
+     "per_card": 5.785,
+     "done_rate": 10.946,
+     "uncached": 4946.896,
+     "gpus": 28,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2674,
+     "l3_bytes_end": 3607158576320.0,
+     "l3_end_vs_line": 0.4175,
+     "l3_peak_vs_line": 0.4175,
+     "pool_use_mean": 0.199,
+     "pool_use_p90": 0.285,
+     "pool_use_max": 0.555,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1354,
+     "ok": true
+    },
+    {
+     "lanes": 704,
+     "per_gpu": 438.82,
+     "tpot_p50": 8.452,
+     "tpot_p90": 8.746,
+     "ttft_p50": 1.234,
+     "ttft_p90": 4.596,
+     "p_util": 0.808,
+     "per_card": 6.547,
+     "done_rate": 12.155,
+     "uncached": 4948.963,
+     "gpus": 28,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.278,
+     "l3_bytes_end": 4059542877440.0,
+     "l3_end_vs_line": 0.4699,
+     "l3_peak_vs_line": 0.4699,
+     "pool_use_mean": 0.225,
+     "pool_use_p90": 0.322,
+     "pool_use_max": 0.546,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1637,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+3PP4(28卡,3存) CHUNK8k cap12+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 3,
+    "cap": 12,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 3,
+    "grid": [
+     672,
+     736
+    ]
+   },
+   "gpus": 28,
+   "pick": {
+    "lanes": 736,
+    "per_gpu": 442.769,
+    "tpot_p50": 8.53,
+    "tpot_p90": 8.851,
+    "ttft_p50": 1.916,
+    "ttft_p90": 5.137,
+    "p_util": 0.781,
+    "per_card": 6.692,
+    "done_rate": 12.083,
+    "uncached": 5010.298,
+    "gpus": 28,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2853,
+    "l3_bytes_end": 4142964211200.0,
+    "l3_end_vs_line": 0.4795,
+    "l3_peak_vs_line": 0.4795,
+    "pool_use_mean": 0.24,
+    "pool_use_p90": 0.334,
+    "pool_use_max": 0.6,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.199,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 672,
+     "per_gpu": 413.663,
+     "tpot_p50": 8.263,
+     "tpot_p90": 8.665,
+     "ttft_p50": 1.902,
+     "ttft_p90": 4.82,
+     "p_util": 0.733,
+     "per_card": 6.09,
+     "done_rate": 11.384,
+     "uncached": 4989.965,
+     "gpus": 28,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2764,
+     "l3_bytes_end": 3827784560320.0,
+     "l3_end_vs_line": 0.443,
+     "l3_peak_vs_line": 0.443,
+     "pool_use_mean": 0.218,
+     "pool_use_p90": 0.311,
+     "pool_use_max": 0.622,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1776,
+     "ok": true
+    },
+    {
+     "lanes": 736,
+     "per_gpu": 442.769,
+     "tpot_p50": 8.53,
+     "tpot_p90": 8.851,
+     "ttft_p50": 1.916,
+     "ttft_p90": 5.137,
+     "p_util": 0.781,
+     "per_card": 6.692,
+     "done_rate": 12.083,
+     "uncached": 5010.298,
+     "gpus": 28,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2853,
+     "l3_bytes_end": 4142964211200.0,
+     "l3_end_vs_line": 0.4795,
+     "l3_peak_vs_line": 0.4795,
+     "pool_use_mean": 0.24,
+     "pool_use_p90": 0.334,
+     "pool_use_max": 0.6,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.199,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK4k cap11+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 11,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     864,
+     928
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 928,
+    "per_gpu": 494.525,
+    "tpot_p50": 9.145,
+    "tpot_p90": 9.265,
+    "ttft_p50": 1.325,
+    "ttft_p90": 5.583,
+    "p_util": 0.784,
+    "per_card": 9.107,
+    "done_rate": 15.365,
+    "uncached": 5067.744,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2904,
+    "l3_bytes_end": 5292482278720.0,
+    "l3_end_vs_line": 0.6126,
+    "l3_peak_vs_line": 0.6126,
+    "pool_use_mean": 0.31,
+    "pool_use_p90": 0.421,
+    "pool_use_max": 0.679,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.2533,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 864,
+     "per_gpu": 458.896,
+     "tpot_p50": 8.958,
+     "tpot_p90": 9.185,
+     "ttft_p50": 1.234,
+     "ttft_p90": 4.678,
+     "p_util": 0.729,
+     "per_card": 8.304,
+     "done_rate": 14.28,
+     "uncached": 5068.283,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2842,
+     "l3_bytes_end": 4894333961600.0,
+     "l3_end_vs_line": 0.5665,
+     "l3_peak_vs_line": 0.5665,
+     "pool_use_mean": 0.28,
+     "pool_use_p90": 0.381,
+     "pool_use_max": 0.632,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2033,
+     "ok": true
+    },
+    {
+     "lanes": 928,
+     "per_gpu": 494.525,
+     "tpot_p50": 9.145,
+     "tpot_p90": 9.265,
+     "ttft_p50": 1.325,
+     "ttft_p90": 5.583,
+     "p_util": 0.784,
+     "per_card": 9.107,
+     "done_rate": 15.365,
+     "uncached": 5067.744,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2904,
+     "l3_bytes_end": 5292482278720.0,
+     "l3_end_vs_line": 0.6126,
+     "l3_peak_vs_line": 0.6126,
+     "pool_use_mean": 0.31,
+     "pool_use_p90": 0.421,
+     "pool_use_max": 0.679,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2533,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK4k cap12+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 12,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     864,
+     928
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 928,
+    "per_gpu": 495.145,
+    "tpot_p50": 9.309,
+    "tpot_p90": 9.537,
+    "ttft_p50": 1.251,
+    "ttft_p90": 4.988,
+    "p_util": 0.783,
+    "per_card": 9.243,
+    "done_rate": 15.372,
+    "uncached": 5057.608,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2892,
+    "l3_bytes_end": 5295722424960.0,
+    "l3_end_vs_line": 0.6129,
+    "l3_peak_vs_line": 0.6129,
+    "pool_use_mean": 0.311,
+    "pool_use_p90": 0.418,
+    "pool_use_max": 0.75,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.2146,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 864,
+     "per_gpu": 460.204,
+     "tpot_p50": 8.956,
+     "tpot_p90": 9.411,
+     "ttft_p50": 1.221,
+     "ttft_p90": 4.275,
+     "p_util": 0.729,
+     "per_card": 8.368,
+     "done_rate": 14.278,
+     "uncached": 5068.942,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2831,
+     "l3_bytes_end": 4890854169920.0,
+     "l3_end_vs_line": 0.5661,
+     "l3_peak_vs_line": 0.5661,
+     "pool_use_mean": 0.279,
+     "pool_use_p90": 0.382,
+     "pool_use_max": 0.691,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1762,
+     "ok": true
+    },
+    {
+     "lanes": 928,
+     "per_gpu": 495.145,
+     "tpot_p50": 9.309,
+     "tpot_p90": 9.537,
+     "ttft_p50": 1.251,
+     "ttft_p90": 4.988,
+     "p_util": 0.783,
+     "per_card": 9.243,
+     "done_rate": 15.372,
+     "uncached": 5057.608,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2892,
+     "l3_bytes_end": 5295722424960.0,
+     "l3_end_vs_line": 0.6129,
+     "l3_peak_vs_line": 0.6129,
+     "pool_use_mean": 0.311,
+     "pool_use_p90": 0.418,
+     "pool_use_max": 0.75,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2146,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK4k cap13+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     864,
+     928
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 928,
+    "per_gpu": 494.246,
+    "tpot_p50": 9.33,
+    "tpot_p90": 9.768,
+    "ttft_p50": 1.239,
+    "ttft_p90": 4.955,
+    "p_util": 0.783,
+    "per_card": 9.299,
+    "done_rate": 15.352,
+    "uncached": 5066.885,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2904,
+    "l3_bytes_end": 5284783974080.0,
+    "l3_end_vs_line": 0.6117,
+    "l3_peak_vs_line": 0.6117,
+    "pool_use_mean": 0.311,
+    "pool_use_p90": 0.42,
+    "pool_use_max": 0.681,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.1982,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 864,
+     "per_gpu": 458.512,
+     "tpot_p50": 8.959,
+     "tpot_p90": 9.578,
+     "ttft_p50": 1.22,
+     "ttft_p90": 4.287,
+     "p_util": 0.729,
+     "per_card": 8.388,
+     "done_rate": 14.277,
+     "uncached": 5069.0,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.284,
+     "l3_bytes_end": 4894650464960.0,
+     "l3_end_vs_line": 0.5665,
+     "l3_peak_vs_line": 0.5665,
+     "pool_use_mean": 0.28,
+     "pool_use_p90": 0.383,
+     "pool_use_max": 0.658,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1632,
+     "ok": true
+    },
+    {
+     "lanes": 928,
+     "per_gpu": 494.246,
+     "tpot_p50": 9.33,
+     "tpot_p90": 9.768,
+     "ttft_p50": 1.239,
+     "ttft_p90": 4.955,
+     "p_util": 0.783,
+     "per_card": 9.299,
+     "done_rate": 15.352,
+     "uncached": 5066.885,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2904,
+     "l3_bytes_end": 5284783974080.0,
+     "l3_end_vs_line": 0.6117,
+     "l3_peak_vs_line": 0.6117,
+     "pool_use_mean": 0.311,
+     "pool_use_p90": 0.42,
+     "pool_use_max": 0.681,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1982,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK4k cap14+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     864,
+     928
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 928,
+    "per_gpu": 494.197,
+    "tpot_p50": 9.311,
+    "tpot_p90": 9.938,
+    "ttft_p50": 1.236,
+    "ttft_p90": 4.687,
+    "p_util": 0.782,
+    "per_card": 9.338,
+    "done_rate": 15.353,
+    "uncached": 5059.7,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2911,
+    "l3_bytes_end": 5294996288640.0,
+    "l3_end_vs_line": 0.6128,
+    "l3_peak_vs_line": 0.6128,
+    "pool_use_mean": 0.311,
+    "pool_use_p90": 0.418,
+    "pool_use_max": 0.737,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.1799,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 864,
+     "per_gpu": 459.424,
+     "tpot_p50": 8.97,
+     "tpot_p90": 9.516,
+     "ttft_p50": 1.217,
+     "ttft_p90": 4.15,
+     "p_util": 0.728,
+     "per_card": 8.388,
+     "done_rate": 14.273,
+     "uncached": 5068.752,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.284,
+     "l3_bytes_end": 4889880248000.0,
+     "l3_end_vs_line": 0.566,
+     "l3_peak_vs_line": 0.566,
+     "pool_use_mean": 0.28,
+     "pool_use_p90": 0.384,
+     "pool_use_max": 0.736,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1506,
+     "ok": true
+    },
+    {
+     "lanes": 928,
+     "per_gpu": 494.197,
+     "tpot_p50": 9.311,
+     "tpot_p90": 9.938,
+     "ttft_p50": 1.236,
+     "ttft_p90": 4.687,
+     "p_util": 0.782,
+     "per_card": 9.338,
+     "done_rate": 15.353,
+     "uncached": 5059.7,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2911,
+     "l3_bytes_end": 5294996288640.0,
+     "l3_end_vs_line": 0.6128,
+     "l3_peak_vs_line": 0.6128,
+     "pool_use_mean": 0.311,
+     "pool_use_p90": 0.418,
+     "pool_use_max": 0.737,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.1799,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK8k cap13+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 3,
+    "grid": [
+     896,
+     960,
+     1024
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 1024,
+    "per_gpu": 528.114,
+    "tpot_p50": 9.668,
+    "tpot_p90": 9.858,
+    "ttft_p50": 1.967,
+    "ttft_p90": 5.923,
+    "p_util": 0.805,
+    "per_card": 10.275,
+    "done_rate": 16.55,
+    "uncached": 5026.386,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2876,
+    "l3_bytes_end": 5701848441600.0,
+    "l3_end_vs_line": 0.6599,
+    "l3_peak_vs_line": 0.6599,
+    "pool_use_mean": 0.363,
+    "pool_use_p90": 0.482,
+    "pool_use_max": 0.745,
+    "kv_wait_share": 0.0002,
+    "slot_idle_share": 0.2775,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 896,
+     "per_gpu": 472.26,
+     "tpot_p50": 9.203,
+     "tpot_p90": 9.694,
+     "ttft_p50": 1.91,
+     "ttft_p90": 5.123,
+     "p_util": 0.719,
+     "per_card": 8.774,
+     "done_rate": 14.674,
+     "uncached": 5060.812,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2873,
+     "l3_bytes_end": 5033359766400.0,
+     "l3_end_vs_line": 0.5826,
+     "l3_peak_vs_line": 0.5826,
+     "pool_use_mean": 0.304,
+     "pool_use_p90": 0.413,
+     "pool_use_max": 0.786,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2229,
+     "ok": true
+    },
+    {
+     "lanes": 960,
+     "per_gpu": 497.372,
+     "tpot_p50": 9.41,
+     "tpot_p90": 9.735,
+     "ttft_p50": 1.915,
+     "ttft_p90": 5.163,
+     "p_util": 0.756,
+     "per_card": 9.428,
+     "done_rate": 15.562,
+     "uncached": 5014.609,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2826,
+     "l3_bytes_end": 5302685931840.0,
+     "l3_end_vs_line": 0.6137,
+     "l3_peak_vs_line": 0.6137,
+     "pool_use_mean": 0.329,
+     "pool_use_p90": 0.441,
+     "pool_use_max": 0.747,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2395,
+     "ok": true
+    },
+    {
+     "lanes": 1024,
+     "per_gpu": 528.114,
+     "tpot_p50": 9.668,
+     "tpot_p90": 9.858,
+     "ttft_p50": 1.967,
+     "ttft_p90": 5.923,
+     "p_util": 0.805,
+     "per_card": 10.275,
+     "done_rate": 16.55,
+     "uncached": 5026.386,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2876,
+     "l3_bytes_end": 5701848441600.0,
+     "l3_end_vs_line": 0.6599,
+     "l3_peak_vs_line": 0.6599,
+     "pool_use_mean": 0.363,
+     "pool_use_p90": 0.482,
+     "pool_use_max": 0.745,
+     "kv_wait_share": 0.0002,
+     "slot_idle_share": 0.2775,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK8k cap14+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 3,
+    "grid": [
+     896,
+     960,
+     1024
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 1024,
+    "per_gpu": 526.851,
+    "tpot_p50": 9.754,
+    "tpot_p90": 10.087,
+    "ttft_p50": 1.936,
+    "ttft_p90": 5.81,
+    "p_util": 0.805,
+    "per_card": 10.366,
+    "done_rate": 16.514,
+    "uncached": 5034.226,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2889,
+    "l3_bytes_end": 5712263231360.0,
+    "l3_end_vs_line": 0.6611,
+    "l3_peak_vs_line": 0.6611,
+    "pool_use_mean": 0.365,
+    "pool_use_p90": 0.484,
+    "pool_use_max": 0.792,
+    "kv_wait_share": 0,
+    "slot_idle_share": 0.2578,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 896,
+     "per_gpu": 472.472,
+     "tpot_p50": 9.18,
+     "tpot_p90": 9.804,
+     "ttft_p50": 1.907,
+     "ttft_p90": 4.875,
+     "p_util": 0.72,
+     "per_card": 8.797,
+     "done_rate": 14.682,
+     "uncached": 5065.828,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.286,
+     "l3_bytes_end": 5028051294400.0,
+     "l3_end_vs_line": 0.582,
+     "l3_peak_vs_line": 0.582,
+     "pool_use_mean": 0.303,
+     "pool_use_p90": 0.41,
+     "pool_use_max": 0.755,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2003,
+     "ok": true
+    },
+    {
+     "lanes": 960,
+     "per_gpu": 497.656,
+     "tpot_p50": 9.39,
+     "tpot_p90": 9.88,
+     "ttft_p50": 1.911,
+     "ttft_p90": 5.09,
+     "p_util": 0.754,
+     "per_card": 9.462,
+     "done_rate": 15.567,
+     "uncached": 5003.681,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2805,
+     "l3_bytes_end": 5300133230080.0,
+     "l3_end_vs_line": 0.6134,
+     "l3_peak_vs_line": 0.6134,
+     "pool_use_mean": 0.329,
+     "pool_use_p90": 0.443,
+     "pool_use_max": 0.74,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2174,
+     "ok": true
+    },
+    {
+     "lanes": 1024,
+     "per_gpu": 526.851,
+     "tpot_p50": 9.754,
+     "tpot_p90": 10.087,
+     "ttft_p50": 1.936,
+     "ttft_p90": 5.81,
+     "p_util": 0.805,
+     "per_card": 10.366,
+     "done_rate": 16.514,
+     "uncached": 5034.226,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2889,
+     "l3_bytes_end": 5712263231360.0,
+     "l3_end_vs_line": 0.6611,
+     "l3_peak_vs_line": 0.6611,
+     "pool_use_mean": 0.365,
+     "pool_use_p90": 0.484,
+     "pool_use_max": 0.792,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2578,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK4k cap11+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 11,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1088,
+     1152
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1152,
+    "per_gpu": 504.509,
+    "tpot_p50": 9.352,
+    "tpot_p90": 9.354,
+    "ttft_p50": 4.95,
+    "ttft_p90": 12.251,
+    "p_util": 0.723,
+    "per_card": 10.765,
+    "done_rate": 17.818,
+    "uncached": 5033.473,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.287,
+    "l3_bytes_end": 6204301411840.0,
+    "l3_end_vs_line": 0.5386,
+    "l3_peak_vs_line": 0.5386,
+    "pool_use_mean": 0.426,
+    "pool_use_p90": 0.552,
+    "pool_use_max": 0.875,
+    "kv_wait_share": 0.3059,
+    "slot_idle_share": 0.5601,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1088,
+     "per_gpu": 493.174,
+     "tpot_p50": 9.326,
+     "tpot_p90": 9.353,
+     "ttft_p50": 2.691,
+     "ttft_p90": 8.484,
+     "p_util": 0.701,
+     "per_card": 10.448,
+     "done_rate": 17.343,
+     "uncached": 5020.763,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2718,
+     "l3_bytes_end": 5863114428160.0,
+     "l3_end_vs_line": 0.509,
+     "l3_peak_vs_line": 0.509,
+     "pool_use_mean": 0.382,
+     "pool_use_p90": 0.501,
+     "pool_use_max": 0.826,
+     "kv_wait_share": 0.0485,
+     "slot_idle_share": 0.3937,
+     "ok": true
+    },
+    {
+     "lanes": 1152,
+     "per_gpu": 504.509,
+     "tpot_p50": 9.352,
+     "tpot_p90": 9.354,
+     "ttft_p50": 4.95,
+     "ttft_p90": 12.251,
+     "p_util": 0.723,
+     "per_card": 10.765,
+     "done_rate": 17.818,
+     "uncached": 5033.473,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.287,
+     "l3_bytes_end": 6204301411840.0,
+     "l3_end_vs_line": 0.5386,
+     "l3_peak_vs_line": 0.5386,
+     "pool_use_mean": 0.426,
+     "pool_use_p90": 0.552,
+     "pool_use_max": 0.875,
+     "kv_wait_share": 0.3059,
+     "slot_idle_share": 0.5601,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK4k cap12+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 12,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1088,
+     1152,
+     1216
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1216,
+    "per_gpu": 534.286,
+    "tpot_p50": 9.714,
+    "tpot_p90": 9.716,
+    "ttft_p50": 5.245,
+    "ttft_p90": 12.277,
+    "p_util": 0.767,
+    "per_card": 11.82,
+    "done_rate": 18.856,
+    "uncached": 5046.923,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3001,
+    "l3_bytes_end": 6673606177920.0,
+    "l3_end_vs_line": 0.5793,
+    "l3_peak_vs_line": 0.5793,
+    "pool_use_mean": 0.464,
+    "pool_use_p90": 0.589,
+    "pool_use_max": 0.918,
+    "kv_wait_share": 0.3273,
+    "slot_idle_share": 0.5589,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1088,
+     "per_gpu": 497.995,
+     "tpot_p50": 9.602,
+     "tpot_p90": 9.697,
+     "ttft_p50": 1.57,
+     "ttft_p90": 6.167,
+     "p_util": 0.707,
+     "per_card": 10.832,
+     "done_rate": 17.527,
+     "uncached": 5006.336,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2706,
+     "l3_bytes_end": 5889471374080.0,
+     "l3_end_vs_line": 0.5112,
+     "l3_peak_vs_line": 0.5112,
+     "pool_use_mean": 0.372,
+     "pool_use_p90": 0.487,
+     "pool_use_max": 0.759,
+     "kv_wait_share": 0.0129,
+     "slot_idle_share": 0.2764,
+     "ok": true
+    },
+    {
+     "lanes": 1152,
+     "per_gpu": 518.02,
+     "tpot_p50": 9.686,
+     "tpot_p90": 9.716,
+     "ttft_p50": 2.836,
+     "ttft_p90": 8.778,
+     "p_util": 0.742,
+     "per_card": 11.408,
+     "done_rate": 18.302,
+     "uncached": 5029.131,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2852,
+     "l3_bytes_end": 6318147640960.0,
+     "l3_end_vs_line": 0.5485,
+     "l3_peak_vs_line": 0.5485,
+     "pool_use_mean": 0.414,
+     "pool_use_p90": 0.536,
+     "pool_use_max": 0.845,
+     "kv_wait_share": 0.0739,
+     "slot_idle_share": 0.3951,
+     "ok": true
+    },
+    {
+     "lanes": 1216,
+     "per_gpu": 534.286,
+     "tpot_p50": 9.714,
+     "tpot_p90": 9.716,
+     "ttft_p50": 5.245,
+     "ttft_p90": 12.277,
+     "p_util": 0.767,
+     "per_card": 11.82,
+     "done_rate": 18.856,
+     "uncached": 5046.923,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3001,
+     "l3_bytes_end": 6673606177920.0,
+     "l3_end_vs_line": 0.5793,
+     "l3_peak_vs_line": 0.5793,
+     "pool_use_mean": 0.464,
+     "pool_use_p90": 0.589,
+     "pool_use_max": 0.918,
+     "kv_wait_share": 0.3273,
+     "slot_idle_share": 0.5589,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK4k cap13+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1152,
+     1216
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1216,
+    "per_gpu": 550.244,
+    "tpot_p50": 9.974,
+    "tpot_p90": 9.988,
+    "ttft_p50": 2.835,
+    "ttft_p90": 8.99,
+    "p_util": 0.782,
+    "per_card": 12.498,
+    "done_rate": 19.416,
+    "uncached": 4996.955,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2973,
+    "l3_bytes_end": 6807725056960.0,
+    "l3_end_vs_line": 0.5909,
+    "l3_peak_vs_line": 0.5909,
+    "pool_use_mean": 0.449,
+    "pool_use_p90": 0.576,
+    "pool_use_max": 0.919,
+    "kv_wait_share": 0.107,
+    "slot_idle_share": 0.3907,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1152,
+     "per_gpu": 524.661,
+     "tpot_p50": 9.933,
+     "tpot_p90": 9.981,
+     "ttft_p50": 1.648,
+     "ttft_p90": 6.298,
+     "p_util": 0.749,
+     "per_card": 11.832,
+     "done_rate": 18.564,
+     "uncached": 5009.087,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2845,
+     "l3_bytes_end": 6359275068480.0,
+     "l3_end_vs_line": 0.552,
+     "l3_peak_vs_line": 0.552,
+     "pool_use_mean": 0.401,
+     "pool_use_p90": 0.524,
+     "pool_use_max": 0.83,
+     "kv_wait_share": 0.0053,
+     "slot_idle_share": 0.2811,
+     "ok": true
+    },
+    {
+     "lanes": 1216,
+     "per_gpu": 550.244,
+     "tpot_p50": 9.974,
+     "tpot_p90": 9.988,
+     "ttft_p50": 2.835,
+     "ttft_p90": 8.99,
+     "p_util": 0.782,
+     "per_card": 12.498,
+     "done_rate": 19.416,
+     "uncached": 4996.955,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2973,
+     "l3_bytes_end": 6807725056960.0,
+     "l3_end_vs_line": 0.5909,
+     "l3_peak_vs_line": 0.5909,
+     "pool_use_mean": 0.449,
+     "pool_use_p90": 0.576,
+     "pool_use_max": 0.919,
+     "kv_wait_share": 0.107,
+     "slot_idle_share": 0.3907,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK4k cap14+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1152,
+     1216,
+     1280
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1280,
+    "per_gpu": 573.749,
+    "tpot_p50": 10.24,
+    "tpot_p90": 10.261,
+    "ttft_p50": 3.06,
+    "ttft_p90": 9.271,
+    "p_util": 0.821,
+    "per_card": 13.396,
+    "done_rate": 20.291,
+    "uncached": 5017.86,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3012,
+    "l3_bytes_end": 7174878497920.0,
+    "l3_end_vs_line": 0.6228,
+    "l3_peak_vs_line": 0.6228,
+    "pool_use_mean": 0.485,
+    "pool_use_p90": 0.617,
+    "pool_use_max": 0.94,
+    "kv_wait_share": 0.1464,
+    "slot_idle_share": 0.3974,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1152,
+     "per_gpu": 526.208,
+     "tpot_p50": 10.15,
+     "tpot_p90": 10.226,
+     "ttft_p50": 1.33,
+     "ttft_p90": 5.215,
+     "p_util": 0.752,
+     "per_card": 12.077,
+     "done_rate": 18.641,
+     "uncached": 5004.717,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2858,
+     "l3_bytes_end": 6402628433920.0,
+     "l3_end_vs_line": 0.5558,
+     "l3_peak_vs_line": 0.5558,
+     "pool_use_mean": 0.398,
+     "pool_use_p90": 0.517,
+     "pool_use_max": 0.804,
+     "kv_wait_share": 0.0028,
+     "slot_idle_share": 0.2275,
+     "ok": true
+    },
+    {
+     "lanes": 1216,
+     "per_gpu": 556.767,
+     "tpot_p50": 10.206,
+     "tpot_p90": 10.25,
+     "ttft_p50": 1.742,
+     "ttft_p90": 6.637,
+     "p_util": 0.788,
+     "per_card": 12.931,
+     "done_rate": 19.632,
+     "uncached": 4983.893,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2969,
+     "l3_bytes_end": 6849098476160.0,
+     "l3_end_vs_line": 0.5945,
+     "l3_peak_vs_line": 0.5945,
+     "pool_use_mean": 0.438,
+     "pool_use_p90": 0.564,
+     "pool_use_max": 0.841,
+     "kv_wait_share": 0.0434,
+     "slot_idle_share": 0.2871,
+     "ok": true
+    },
+    {
+     "lanes": 1280,
+     "per_gpu": 573.749,
+     "tpot_p50": 10.24,
+     "tpot_p90": 10.261,
+     "ttft_p50": 3.06,
+     "ttft_p90": 9.271,
+     "p_util": 0.821,
+     "per_card": 13.396,
+     "done_rate": 20.291,
+     "uncached": 5017.86,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3012,
+     "l3_bytes_end": 7174878497920.0,
+     "l3_end_vs_line": 0.6228,
+     "l3_peak_vs_line": 0.6228,
+     "pool_use_mean": 0.485,
+     "pool_use_p90": 0.617,
+     "pool_use_max": 0.94,
+     "kv_wait_share": 0.1464,
+     "slot_idle_share": 0.3974,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK8k cap13+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 4,
+    "grid": [
+     1152,
+     1216,
+     1280
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1280,
+    "per_gpu": 558.621,
+    "tpot_p50": 9.983,
+    "tpot_p90": 9.989,
+    "ttft_p50": 5.376,
+    "ttft_p90": 12.476,
+    "p_util": 0.77,
+    "per_card": 12.71,
+    "done_rate": 19.715,
+    "uncached": 5040.463,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3061,
+    "l3_bytes_end": 7076667808640.0,
+    "l3_end_vs_line": 0.6143,
+    "l3_peak_vs_line": 0.6143,
+    "pool_use_mean": 0.494,
+    "pool_use_p90": 0.627,
+    "pool_use_max": 0.995,
+    "kv_wait_share": 0.4507,
+    "slot_idle_share": 0.5313,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1152,
+     "per_gpu": 519.741,
+     "tpot_p50": 9.92,
+     "tpot_p90": 9.978,
+     "ttft_p50": 2.245,
+     "ttft_p90": 6.786,
+     "p_util": 0.715,
+     "per_card": 11.714,
+     "done_rate": 18.376,
+     "uncached": 5019.034,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2852,
+     "l3_bytes_end": 6334610083840.0,
+     "l3_end_vs_line": 0.5499,
+     "l3_peak_vs_line": 0.5499,
+     "pool_use_mean": 0.411,
+     "pool_use_p90": 0.531,
+     "pool_use_max": 0.836,
+     "kv_wait_share": 0.0085,
+     "slot_idle_share": 0.3247,
+     "ok": true
+    },
+    {
+     "lanes": 1216,
+     "per_gpu": 546.349,
+     "tpot_p50": 9.965,
+     "tpot_p90": 9.986,
+     "ttft_p50": 3.316,
+     "ttft_p90": 9.053,
+     "p_util": 0.748,
+     "per_card": 12.393,
+     "done_rate": 19.296,
+     "uncached": 5003.247,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2982,
+     "l3_bytes_end": 6786867519360.0,
+     "l3_end_vs_line": 0.5891,
+     "l3_peak_vs_line": 0.5891,
+     "pool_use_mean": 0.453,
+     "pool_use_p90": 0.58,
+     "pool_use_max": 0.953,
+     "kv_wait_share": 0.1112,
+     "slot_idle_share": 0.4205,
+     "ok": true
+    },
+    {
+     "lanes": 1280,
+     "per_gpu": 558.621,
+     "tpot_p50": 9.983,
+     "tpot_p90": 9.989,
+     "ttft_p50": 5.376,
+     "ttft_p90": 12.476,
+     "p_util": 0.77,
+     "per_card": 12.71,
+     "done_rate": 19.715,
+     "uncached": 5040.463,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3061,
+     "l3_bytes_end": 7076667808640.0,
+     "l3_end_vs_line": 0.6143,
+     "l3_peak_vs_line": 0.6143,
+     "pool_use_mean": 0.494,
+     "pool_use_p90": 0.627,
+     "pool_use_max": 0.995,
+     "kv_wait_share": 0.4507,
+     "slot_idle_share": 0.5313,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK8k cap14+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 4,
+    "grid": [
+     1216,
+     1280
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1280,
+    "per_gpu": 570.423,
+    "tpot_p50": 10.236,
+    "tpot_p90": 10.26,
+    "ttft_p50": 3.508,
+    "ttft_p90": 9.422,
+    "p_util": 0.785,
+    "per_card": 13.297,
+    "done_rate": 20.157,
+    "uncached": 5023.57,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3027,
+    "l3_bytes_end": 7146346541760.0,
+    "l3_end_vs_line": 0.6203,
+    "l3_peak_vs_line": 0.6203,
+    "pool_use_mean": 0.491,
+    "pool_use_p90": 0.625,
+    "pool_use_max": 0.987,
+    "kv_wait_share": 0.1617,
+    "slot_idle_share": 0.4246,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1216,
+     "per_gpu": 552.389,
+     "tpot_p50": 10.194,
+     "tpot_p90": 10.247,
+     "ttft_p50": 2.345,
+     "ttft_p90": 7.096,
+     "p_util": 0.753,
+     "per_card": 12.806,
+     "done_rate": 19.466,
+     "uncached": 4992.524,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2965,
+     "l3_bytes_end": 6805322564800.0,
+     "l3_end_vs_line": 0.5907,
+     "l3_peak_vs_line": 0.5907,
+     "pool_use_mean": 0.446,
+     "pool_use_p90": 0.571,
+     "pool_use_max": 0.898,
+     "kv_wait_share": 0.0457,
+     "slot_idle_share": 0.3286,
+     "ok": true
+    },
+    {
+     "lanes": 1280,
+     "per_gpu": 570.423,
+     "tpot_p50": 10.236,
+     "tpot_p90": 10.26,
+     "ttft_p50": 3.508,
+     "ttft_p90": 9.422,
+     "p_util": 0.785,
+     "per_card": 13.297,
+     "done_rate": 20.157,
+     "uncached": 5023.57,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3027,
+     "l3_bytes_end": 7146346541760.0,
+     "l3_end_vs_line": 0.6203,
+     "l3_peak_vs_line": 0.6203,
+     "pool_use_mean": 0.491,
+     "pool_use_p90": 0.625,
+     "pool_use_max": 0.987,
+     "kv_wait_share": 0.1617,
+     "slot_idle_share": 0.4246,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+6PP4(40卡,4存) CHUNK4k cap12+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 6,
+    "cap": 12,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1216,
+     1280,
+     1344
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1216,
+    "per_gpu": 482.17,
+    "tpot_p50": 9.716,
+    "tpot_p90": 9.716,
+    "ttft_p50": 5.194,
+    "ttft_p90": 12.179,
+    "p_util": 0.638,
+    "per_card": 11.861,
+    "done_rate": 18.899,
+    "uncached": 5024.531,
+    "gpus": 40,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2806,
+    "l3_bytes_end": 6503371236160.0,
+    "l3_end_vs_line": 0.5645,
+    "l3_peak_vs_line": 0.5645,
+    "pool_use_mean": 0.461,
+    "pool_use_p90": 0.587,
+    "pool_use_max": 0.887,
+    "kv_wait_share": 0.3114,
+    "slot_idle_share": 0.5473,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1216,
+     "per_gpu": 482.17,
+     "tpot_p50": 9.716,
+     "tpot_p90": 9.716,
+     "ttft_p50": 5.194,
+     "ttft_p90": 12.179,
+     "p_util": 0.638,
+     "per_card": 11.861,
+     "done_rate": 18.899,
+     "uncached": 5024.531,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2806,
+     "l3_bytes_end": 6503371236160.0,
+     "l3_end_vs_line": 0.5645,
+     "l3_peak_vs_line": 0.5645,
+     "pool_use_mean": 0.461,
+     "pool_use_p90": 0.587,
+     "pool_use_max": 0.887,
+     "kv_wait_share": 0.3114,
+     "slot_idle_share": 0.5473,
+     "ok": true
+    },
+    {
+     "lanes": 1280,
+     "per_gpu": 484.953,
+     "tpot_p50": 9.716,
+     "tpot_p90": 9.716,
+     "ttft_p50": 8.208,
+     "ttft_p90": 16.162,
+     "p_util": 0.641,
+     "per_card": 11.936,
+     "done_rate": 18.933,
+     "uncached": 5042.883,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.286,
+     "l3_bytes_end": 6675277756480.0,
+     "l3_end_vs_line": 0.5795,
+     "l3_peak_vs_line": 0.5795,
+     "pool_use_mean": 0.491,
+     "pool_use_p90": 0.625,
+     "pool_use_max": 0.982,
+     "kv_wait_share": 0.7746,
+     "slot_idle_share": 0.6465,
+     "ok": false
+    },
+    {
+     "lanes": 1344,
+     "per_gpu": 484.594,
+     "tpot_p50": 9.716,
+     "tpot_p90": 9.716,
+     "ttft_p50": 10.287,
+     "ttft_p90": 18.383,
+     "p_util": 0.645,
+     "per_card": 11.944,
+     "done_rate": 18.979,
+     "uncached": 5059.632,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2849,
+     "l3_bytes_end": 6778578794560.0,
+     "l3_end_vs_line": 0.5884,
+     "l3_peak_vs_line": 0.5884,
+     "pool_use_mean": 0.5,
+     "pool_use_p90": 0.629,
+     "pool_use_max": 0.913,
+     "kv_wait_share": 0.9575,
+     "slot_idle_share": 0.6649,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+6PP4(40卡,4存) CHUNK4k cap13+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 6,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1216,
+     1280,
+     1344
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1344,
+    "per_gpu": 509.4,
+    "tpot_p50": 9.989,
+    "tpot_p90": 9.989,
+    "ttft_p50": 6.921,
+    "ttft_p90": 13.89,
+    "p_util": 0.67,
+    "per_card": 12.914,
+    "done_rate": 19.975,
+    "uncached": 4994.182,
+    "gpus": 40,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2801,
+    "l3_bytes_end": 6959571601280.0,
+    "l3_end_vs_line": 0.6041,
+    "l3_peak_vs_line": 0.6041,
+    "pool_use_mean": 0.517,
+    "pool_use_p90": 0.648,
+    "pool_use_max": 0.978,
+    "kv_wait_share": 0.6547,
+    "slot_idle_share": 0.5768,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1216,
+     "per_gpu": 498.137,
+     "tpot_p50": 9.979,
+     "tpot_p90": 9.989,
+     "ttft_p50": 2.882,
+     "ttft_p90": 8.494,
+     "p_util": 0.65,
+     "per_card": 12.562,
+     "done_rate": 19.49,
+     "uncached": 4965.817,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2773,
+     "l3_bytes_end": 6615079024960.0,
+     "l3_end_vs_line": 0.5742,
+     "l3_peak_vs_line": 0.5742,
+     "pool_use_mean": 0.444,
+     "pool_use_p90": 0.572,
+     "pool_use_max": 0.91,
+     "kv_wait_share": 0.0944,
+     "slot_idle_share": 0.3718,
+     "ok": true
+    },
+    {
+     "lanes": 1280,
+     "per_gpu": 506.714,
+     "tpot_p50": 9.988,
+     "tpot_p90": 9.989,
+     "ttft_p50": 5.126,
+     "ttft_p90": 12.032,
+     "p_util": 0.669,
+     "per_card": 12.82,
+     "done_rate": 19.835,
+     "uncached": 5020.423,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2839,
+     "l3_bytes_end": 6874894981760.0,
+     "l3_end_vs_line": 0.5968,
+     "l3_peak_vs_line": 0.5968,
+     "pool_use_mean": 0.49,
+     "pool_use_p90": 0.627,
+     "pool_use_max": 0.977,
+     "kv_wait_share": 0.412,
+     "slot_idle_share": 0.5034,
+     "ok": true
+    },
+    {
+     "lanes": 1344,
+     "per_gpu": 509.4,
+     "tpot_p50": 9.989,
+     "tpot_p90": 9.989,
+     "ttft_p50": 6.921,
+     "ttft_p90": 13.89,
+     "p_util": 0.67,
+     "per_card": 12.914,
+     "done_rate": 19.975,
+     "uncached": 4994.182,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2801,
+     "l3_bytes_end": 6959571601280.0,
+     "l3_end_vs_line": 0.6041,
+     "l3_peak_vs_line": 0.6041,
+     "pool_use_mean": 0.517,
+     "pool_use_p90": 0.648,
+     "pool_use_max": 0.978,
+     "kv_wait_share": 0.6547,
+     "slot_idle_share": 0.5768,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+6PP4(40卡,4存) CHUNK4k cap14+8",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 6,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1216,
+     1280,
+     1344
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1216,
+    "per_gpu": 504.675,
+    "tpot_p50": 10.211,
+    "tpot_p90": 10.256,
+    "ttft_p50": 1.62,
+    "ttft_p90": 6.162,
+    "p_util": 0.655,
+    "per_card": 13.014,
+    "done_rate": 19.756,
+    "uncached": 4936.712,
+    "gpus": 40,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2757,
+    "l3_bytes_end": 6650488833280.0,
+    "l3_end_vs_line": 0.5773,
+    "l3_peak_vs_line": 0.5773,
+    "pool_use_mean": 0.431,
+    "pool_use_p90": 0.554,
+    "pool_use_max": 0.874,
+    "kv_wait_share": 0.0309,
+    "slot_idle_share": 0.2589,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1216,
+     "per_gpu": 504.675,
+     "tpot_p50": 10.211,
+     "tpot_p90": 10.256,
+     "ttft_p50": 1.62,
+     "ttft_p90": 6.162,
+     "p_util": 0.655,
+     "per_card": 13.014,
+     "done_rate": 19.756,
+     "uncached": 4936.712,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2757,
+     "l3_bytes_end": 6650488833280.0,
+     "l3_end_vs_line": 0.5773,
+     "l3_peak_vs_line": 0.5773,
+     "pool_use_mean": 0.431,
+     "pool_use_p90": 0.554,
+     "pool_use_max": 0.874,
+     "kv_wait_share": 0.0309,
+     "slot_idle_share": 0.2589,
+     "ok": true
+    },
+    {
+     "lanes": 1280,
+     "per_gpu": 518.911,
+     "tpot_p50": 10.251,
+     "tpot_p90": 10.261,
+     "ttft_p50": 3.079,
+     "ttft_p90": 8.816,
+     "p_util": 0.68,
+     "per_card": 13.472,
+     "done_rate": 20.377,
+     "uncached": 4972.761,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2801,
+     "l3_bytes_end": 6957547832000.0,
+     "l3_end_vs_line": 0.604,
+     "l3_peak_vs_line": 0.604,
+     "pool_use_mean": 0.48,
+     "pool_use_p90": 0.617,
+     "pool_use_max": 0.919,
+     "kv_wait_share": 0.1252,
+     "slot_idle_share": 0.3749,
+     "ok": false
+    },
+    {
+     "lanes": 1344,
+     "per_gpu": 527.583,
+     "tpot_p50": 10.259,
+     "tpot_p90": 10.261,
+     "ttft_p50": 4.234,
+     "ttft_p90": 10.17,
+     "p_util": 0.691,
+     "per_card": 13.707,
+     "done_rate": 20.674,
+     "uncached": 4974.905,
+     "gpus": 40,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2764,
+     "l3_bytes_end": 7083042100160.0,
+     "l3_end_vs_line": 0.6148,
+     "l3_peak_vs_line": 0.6148,
+     "pool_use_mean": 0.511,
+     "pool_use_p90": 0.648,
+     "pool_use_max": 0.949,
+     "kv_wait_share": 0.2909,
+     "slot_idle_share": 0.4414,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP8+2PP4(16卡,2存) CHUNK4k cap9+6",
+   "levers": {
+    "kind": "DEP8",
+    "kp": 2,
+    "cap": 9,
+    "extra": 6,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 2,
+    "grid": [
+     384,
+     416
+    ]
+   },
+   "gpus": 16,
+   "pick": {
+    "lanes": 416,
+    "per_gpu": 423.124,
+    "tpot_p50": 10.041,
+    "tpot_p90": 10.046,
+    "ttft_p50": 4.816,
+    "ttft_p90": 13.635,
+    "p_util": 0.665,
+    "per_card": 8.598,
+    "done_rate": 6.723,
+    "uncached": 4909.12,
+    "gpus": 16,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.2976,
+    "l3_bytes_end": 2360108480000.0,
+    "l3_end_vs_line": 0.4097,
+    "l3_peak_vs_line": 0.4097,
+    "pool_use_mean": 0.454,
+    "pool_use_p90": 0.626,
+    "pool_use_max": 0.998,
+    "kv_wait_share": 0.3756,
+    "slot_idle_share": 0.4756,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 384,
+     "per_gpu": 407.359,
+     "tpot_p50": 9.973,
+     "tpot_p90": 10.046,
+     "ttft_p50": 1.816,
+     "ttft_p90": 7.674,
+     "p_util": 0.641,
+     "per_card": 8.229,
+     "done_rate": 6.489,
+     "uncached": 4906.594,
+     "gpus": 16,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2868,
+     "l3_bytes_end": 2217551431680.0,
+     "l3_end_vs_line": 0.385,
+     "l3_peak_vs_line": 0.385,
+     "pool_use_mean": 0.395,
+     "pool_use_p90": 0.554,
+     "pool_use_max": 0.993,
+     "kv_wait_share": 0.0585,
+     "slot_idle_share": 0.297,
+     "ok": true
+    },
+    {
+     "lanes": 416,
+     "per_gpu": 423.124,
+     "tpot_p50": 10.041,
+     "tpot_p90": 10.046,
+     "ttft_p50": 4.816,
+     "ttft_p90": 13.635,
+     "p_util": 0.665,
+     "per_card": 8.598,
+     "done_rate": 6.723,
+     "uncached": 4909.12,
+     "gpus": 16,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2976,
+     "l3_bytes_end": 2360108480000.0,
+     "l3_end_vs_line": 0.4097,
+     "l3_peak_vs_line": 0.4097,
+     "pool_use_mean": 0.454,
+     "pool_use_p90": 0.626,
+     "pool_use_max": 0.998,
+     "kv_wait_share": 0.3756,
+     "slot_idle_share": 0.4756,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP8+2PP4(16卡,2存) CHUNK4k cap10+6",
+   "levers": {
+    "kind": "DEP8",
+    "kp": 2,
+    "cap": 10,
+    "extra": 6,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 2,
+    "grid": [
+     416,
+     448
+    ]
+   },
+   "gpus": 16,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 416,
+     "per_gpu": 432.992,
+     "tpot_p50": 10.365,
+     "tpot_p90": 10.42,
+     "ttft_p50": 2.313,
+     "ttft_p90": 9.345,
+     "p_util": 0.668,
+     "per_card": 9.043,
+     "done_rate": 6.87,
+     "uncached": 4824.711,
+     "gpus": 16,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2935,
+     "l3_bytes_end": 2363537109440.0,
+     "l3_end_vs_line": 0.4103,
+     "l3_peak_vs_line": 0.4103,
+     "pool_use_mean": 0.444,
+     "pool_use_p90": 0.612,
+     "pool_use_max": 0.999,
+     "kv_wait_share": 0.1419,
+     "slot_idle_share": 0.3256,
+     "ok": false
+    },
+    {
+     "lanes": 448,
+     "per_gpu": 452.618,
+     "tpot_p50": 10.407,
+     "tpot_p90": 10.42,
+     "ttft_p50": 4.194,
+     "ttft_p90": 14.25,
+     "p_util": 0.712,
+     "per_card": 9.52,
+     "done_rate": 7.14,
+     "uncached": 4946.804,
+     "gpus": 16,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3089,
+     "l3_bytes_end": 2551591584640.0,
+     "l3_end_vs_line": 0.443,
+     "l3_peak_vs_line": 0.443,
+     "pool_use_mean": 0.478,
+     "pool_use_p90": 0.649,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.3663,
+     "slot_idle_share": 0.4124,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 2xDEP8+4PP4(32卡,3存) CHUNK4k cap10+6",
+   "levers": {
+    "kind": "2xDEP8",
+    "kp": 4,
+    "cap": 10,
+    "extra": 6,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     832,
+     896
+    ]
+   },
+   "gpus": 32,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 832,
+     "per_gpu": 421.575,
+     "tpot_p50": 10.258,
+     "tpot_p90": 10.408,
+     "ttft_p50": 1.364,
+     "ttft_p90": 5.938,
+     "p_util": 0.662,
+     "per_card": 8.737,
+     "done_rate": 13.115,
+     "uncached": 5014.351,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2795,
+     "l3_bytes_end": 4505739544640.0,
+     "l3_end_vs_line": 0.5215,
+     "l3_peak_vs_line": 0.5215,
+     "pool_use_mean": 0.413,
+     "pool_use_p90": 0.561,
+     "pool_use_max": 0.973,
+     "kv_wait_share": 0.0074,
+     "slot_idle_share": 0.2287,
+     "ok": false
+    },
+    {
+     "lanes": 896,
+     "per_gpu": 452.108,
+     "tpot_p50": 10.388,
+     "tpot_p90": 10.42,
+     "ttft_p50": 2.846,
+     "ttft_p90": 9.99,
+     "p_util": 0.721,
+     "per_card": 9.504,
+     "done_rate": 14.077,
+     "uncached": 5081.502,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2926,
+     "l3_bytes_end": 4947423256640.0,
+     "l3_end_vs_line": 0.5726,
+     "l3_peak_vs_line": 0.5726,
+     "pool_use_mean": 0.479,
+     "pool_use_p90": 0.637,
+     "pool_use_max": 0.963,
+     "kv_wait_share": 0.1304,
+     "slot_idle_share": 0.3655,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK4k cap13+8 冲顶",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 3,
+    "grid": [
+     1024,
+     1088,
+     1152
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 1088,
+    "per_gpu": 552.052,
+    "tpot_p50": 9.803,
+    "tpot_p90": 9.927,
+    "ttft_p50": 1.504,
+    "ttft_p90": 7.733,
+    "p_util": 0.878,
+    "per_card": 10.868,
+    "done_rate": 17.3,
+    "uncached": 5042.112,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.298,
+    "l3_bytes_end": 6096031300160.0,
+    "l3_end_vs_line": 0.7056,
+    "l3_peak_vs_line": 0.7056,
+    "pool_use_mean": 0.39,
+    "pool_use_p90": 0.514,
+    "pool_use_max": 0.798,
+    "kv_wait_share": 0.0224,
+    "slot_idle_share": 0.3148,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1024,
+     "per_gpu": 531.309,
+     "tpot_p50": 9.685,
+     "tpot_p90": 9.863,
+     "ttft_p50": 1.326,
+     "ttft_p90": 6.062,
+     "p_util": 0.846,
+     "per_card": 10.342,
+     "done_rate": 16.66,
+     "uncached": 5044.524,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2873,
+     "l3_bytes_end": 5727527950080.0,
+     "l3_end_vs_line": 0.6629,
+     "l3_peak_vs_line": 0.6629,
+     "pool_use_mean": 0.361,
+     "pool_use_p90": 0.484,
+     "pool_use_max": 0.864,
+     "kv_wait_share": 0,
+     "slot_idle_share": 0.2559,
+     "ok": true
+    },
+    {
+     "lanes": 1088,
+     "per_gpu": 552.052,
+     "tpot_p50": 9.803,
+     "tpot_p90": 9.927,
+     "ttft_p50": 1.504,
+     "ttft_p90": 7.733,
+     "p_util": 0.878,
+     "per_card": 10.868,
+     "done_rate": 17.3,
+     "uncached": 5042.112,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.298,
+     "l3_bytes_end": 6096031300160.0,
+     "l3_end_vs_line": 0.7056,
+     "l3_peak_vs_line": 0.7056,
+     "pool_use_mean": 0.39,
+     "pool_use_p90": 0.514,
+     "pool_use_max": 0.798,
+     "kv_wait_share": 0.0224,
+     "slot_idle_share": 0.3148,
+     "ok": true
+    },
+    {
+     "lanes": 1152,
+     "per_gpu": 571.972,
+     "tpot_p50": 9.894,
+     "tpot_p90": 9.967,
+     "ttft_p50": 2.085,
+     "ttft_p90": 10.798,
+     "p_util": 0.92,
+     "per_card": 11.424,
+     "done_rate": 18.018,
+     "uncached": 5068.72,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3167,
+     "l3_bytes_end": 6545818392960.0,
+     "l3_end_vs_line": 0.7576,
+     "l3_peak_vs_line": 0.7576,
+     "pool_use_mean": 0.426,
+     "pool_use_p90": 0.556,
+     "pool_use_max": 0.846,
+     "kv_wait_share": 0.0823,
+     "slot_idle_share": 0.3971,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK8k cap13+8 冲顶",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 3,
+    "grid": [
+     1088,
+     1152,
+     1184
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 1184,
+    "per_gpu": 586.366,
+    "tpot_p50": 9.915,
+    "tpot_p90": 9.97,
+    "ttft_p50": 2.977,
+    "ttft_p90": 10.466,
+    "p_util": 0.897,
+    "per_card": 11.742,
+    "done_rate": 18.398,
+    "uncached": 5034.367,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3257,
+    "l3_bytes_end": 6756214145280.0,
+    "l3_end_vs_line": 0.782,
+    "l3_peak_vs_line": 0.782,
+    "pool_use_mean": 0.446,
+    "pool_use_p90": 0.578,
+    "pool_use_max": 0.944,
+    "kv_wait_share": 0.1296,
+    "slot_idle_share": 0.4451,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1088,
+     "per_gpu": 550.502,
+     "tpot_p50": 9.792,
+     "tpot_p90": 9.927,
+     "ttft_p50": 2.089,
+     "ttft_p90": 7.058,
+     "p_util": 0.846,
+     "per_card": 10.825,
+     "done_rate": 17.224,
+     "uncached": 5071.91,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3,
+     "l3_bytes_end": 6094100231040.0,
+     "l3_end_vs_line": 0.7053,
+     "l3_peak_vs_line": 0.7053,
+     "pool_use_mean": 0.393,
+     "pool_use_p90": 0.511,
+     "pool_use_max": 0.933,
+     "kv_wait_share": 0.0195,
+     "slot_idle_share": 0.3299,
+     "ok": true
+    },
+    {
+     "lanes": 1152,
+     "per_gpu": 573.889,
+     "tpot_p50": 9.883,
+     "tpot_p90": 9.96,
+     "ttft_p50": 2.546,
+     "ttft_p90": 8.856,
+     "p_util": 0.885,
+     "per_card": 11.463,
+     "done_rate": 18.048,
+     "uncached": 5062.57,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3163,
+     "l3_bytes_end": 6541295968640.0,
+     "l3_end_vs_line": 0.7571,
+     "l3_peak_vs_line": 0.7571,
+     "pool_use_mean": 0.428,
+     "pool_use_p90": 0.557,
+     "pool_use_max": 0.847,
+     "kv_wait_share": 0.0701,
+     "slot_idle_share": 0.4005,
+     "ok": true
+    },
+    {
+     "lanes": 1184,
+     "per_gpu": 586.366,
+     "tpot_p50": 9.915,
+     "tpot_p90": 9.97,
+     "ttft_p50": 2.977,
+     "ttft_p90": 10.466,
+     "p_util": 0.897,
+     "per_card": 11.742,
+     "done_rate": 18.398,
+     "uncached": 5034.367,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3257,
+     "l3_bytes_end": 6756214145280.0,
+     "l3_end_vs_line": 0.782,
+     "l3_peak_vs_line": 0.782,
+     "pool_use_mean": 0.446,
+     "pool_use_p90": 0.578,
+     "pool_use_max": 0.944,
+     "kv_wait_share": 0.1296,
+     "slot_idle_share": 0.4451,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+4PP4(32卡,3存) CHUNK8k cap14+8 冲顶",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 4,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 8192,
+    "store_nodes": 3,
+    "grid": [
+     1088,
+     1152,
+     1184
+    ]
+   },
+   "gpus": 32,
+   "pick": {
+    "lanes": 1152,
+    "per_gpu": 574.285,
+    "tpot_p50": 10.112,
+    "tpot_p90": 10.196,
+    "ttft_p50": 2.224,
+    "ttft_p90": 8.568,
+    "p_util": 0.885,
+    "per_card": 11.685,
+    "done_rate": 18.068,
+    "uncached": 5059.055,
+    "gpus": 32,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3163,
+    "l3_bytes_end": 6555989800320.0,
+    "l3_end_vs_line": 0.7588,
+    "l3_peak_vs_line": 0.7588,
+    "pool_use_mean": 0.429,
+    "pool_use_p90": 0.559,
+    "pool_use_max": 0.884,
+    "kv_wait_share": 0.0405,
+    "slot_idle_share": 0.3586,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1088,
+     "per_gpu": 550.295,
+     "tpot_p50": 9.996,
+     "tpot_p90": 10.152,
+     "ttft_p50": 2.011,
+     "ttft_p90": 6.87,
+     "p_util": 0.846,
+     "per_card": 10.993,
+     "done_rate": 17.209,
+     "uncached": 5076.824,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2994,
+     "l3_bytes_end": 6090238839040.0,
+     "l3_end_vs_line": 0.7049,
+     "l3_peak_vs_line": 0.7049,
+     "pool_use_mean": 0.394,
+     "pool_use_p90": 0.516,
+     "pool_use_max": 0.837,
+     "kv_wait_share": 0.0035,
+     "slot_idle_share": 0.2947,
+     "ok": true
+    },
+    {
+     "lanes": 1152,
+     "per_gpu": 574.285,
+     "tpot_p50": 10.112,
+     "tpot_p90": 10.196,
+     "ttft_p50": 2.224,
+     "ttft_p90": 8.568,
+     "p_util": 0.885,
+     "per_card": 11.685,
+     "done_rate": 18.068,
+     "uncached": 5059.055,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3163,
+     "l3_bytes_end": 6555989800320.0,
+     "l3_end_vs_line": 0.7588,
+     "l3_peak_vs_line": 0.7588,
+     "pool_use_mean": 0.429,
+     "pool_use_p90": 0.559,
+     "pool_use_max": 0.884,
+     "kv_wait_share": 0.0405,
+     "slot_idle_share": 0.3586,
+     "ok": true
+    },
+    {
+     "lanes": 1184,
+     "per_gpu": 587.264,
+     "tpot_p50": 10.135,
+     "tpot_p90": 10.206,
+     "ttft_p50": 2.448,
+     "ttft_p90": 9.934,
+     "p_util": 0.902,
+     "per_card": 12.002,
+     "done_rate": 18.437,
+     "uncached": 5052.081,
+     "gpus": 32,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3257,
+     "l3_bytes_end": 6779173688320.0,
+     "l3_end_vs_line": 0.7846,
+     "l3_peak_vs_line": 0.7846,
+     "pool_use_mean": 0.448,
+     "pool_use_p90": 0.581,
+     "pool_use_max": 0.974,
+     "kv_wait_share": 0.0858,
+     "slot_idle_share": 0.3968,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK4k cap13+8 冲顶",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 13,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1280,
+     1344
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1344,
+    "per_gpu": 564.221,
+    "tpot_p50": 9.988,
+    "tpot_p90": 9.989,
+    "ttft_p50": 6.912,
+    "ttft_p90": 14.386,
+    "p_util": 0.806,
+    "per_card": 12.866,
+    "done_rate": 19.903,
+    "uncached": 5025.095,
+    "gpus": 36,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3037,
+    "l3_bytes_end": 7196012850240.0,
+    "l3_end_vs_line": 0.6247,
+    "l3_peak_vs_line": 0.6247,
+    "pool_use_mean": 0.519,
+    "pool_use_p90": 0.653,
+    "pool_use_max": 0.951,
+    "kv_wait_share": 0.6645,
+    "slot_idle_share": 0.5865,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1280,
+     "per_gpu": 560.553,
+     "tpot_p50": 9.987,
+     "tpot_p90": 9.989,
+     "ttft_p50": 5.116,
+     "ttft_p90": 12.386,
+     "p_util": 0.802,
+     "per_card": 12.767,
+     "done_rate": 19.774,
+     "uncached": 5034.915,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3064,
+     "l3_bytes_end": 7091260065280.0,
+     "l3_end_vs_line": 0.6156,
+     "l3_peak_vs_line": 0.6156,
+     "pool_use_mean": 0.493,
+     "pool_use_p90": 0.628,
+     "pool_use_max": 0.979,
+     "kv_wait_share": 0.4102,
+     "slot_idle_share": 0.5176,
+     "ok": true
+    },
+    {
+     "lanes": 1344,
+     "per_gpu": 564.221,
+     "tpot_p50": 9.988,
+     "tpot_p90": 9.989,
+     "ttft_p50": 6.912,
+     "ttft_p90": 14.386,
+     "p_util": 0.806,
+     "per_card": 12.866,
+     "done_rate": 19.903,
+     "uncached": 5025.095,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3037,
+     "l3_bytes_end": 7196012850240.0,
+     "l3_end_vs_line": 0.6247,
+     "l3_peak_vs_line": 0.6247,
+     "pool_use_mean": 0.519,
+     "pool_use_p90": 0.653,
+     "pool_use_max": 0.951,
+     "kv_wait_share": 0.6645,
+     "slot_idle_share": 0.5865,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "10ms 新栈 DEP16+5PP4(36卡,4存) CHUNK4k cap14+8 冲顶",
+   "levers": {
+    "kind": "DEP16",
+    "kp": 5,
+    "cap": 14,
+    "extra": 8,
+    "opt_on": true,
+    "chunk": 4096,
+    "store_nodes": 4,
+    "grid": [
+     1344
+    ]
+   },
+   "gpus": 36,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1344,
+     "per_gpu": 583.0,
+     "tpot_p50": 10.255,
+     "tpot_p90": 10.261,
+     "ttft_p50": 4.266,
+     "ttft_p90": 10.718,
+     "p_util": 0.83,
+     "per_card": 13.627,
+     "done_rate": 20.574,
+     "uncached": 5006.128,
+     "gpus": 36,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.2997,
+     "l3_bytes_end": 7314111213120.0,
+     "l3_end_vs_line": 0.6349,
+     "l3_peak_vs_line": 0.6349,
+     "pool_use_mean": 0.517,
+     "pool_use_p90": 0.651,
+     "pool_use_max": 0.985,
+     "kv_wait_share": 0.3328,
+     "slot_idle_share": 0.4634,
+     "ok": false
+    }
+   ]
+  }
+ ]
+}

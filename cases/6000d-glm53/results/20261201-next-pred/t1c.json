@@ -1,0 +1,320 @@
+{
+ "at": "2026-12-01 11:18",
+ "inputs": {
+  "出处": "WRITE_ON_FREE 的收益：原样的回放里被释放的那一轮状态仍算在主机层，补写没东西可救（diag.json）。加 free_drop=1（释放了就不在主机层）后，WOF 开 / 关各算一遍，存储 x3（不碰线）和照实（4 x 2.95e12）两种。",
+  "cases": [
+   [
+    "free_drop WOF关 存储x3",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1,
+     "free_drop": 1,
+     "l3_scale": 3.162
+    }
+   ],
+   [
+    "free_drop WOF开 存储x3",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1,
+     "free_drop": 1,
+     "l3_scale": 3.162,
+     "wof": 1
+    }
+   ],
+   [
+    "free_drop WOF关 存储照实",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1,
+     "free_drop": 1,
+     "l3_scale": 1.054
+    }
+   ],
+   [
+    "free_drop WOF开 存储照实",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1,
+     "free_drop": 1,
+     "l3_scale": 1.054,
+     "wof": 1
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "free_drop WOF关 存储x3",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 3.162
+   },
+   "gpus": 36,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 613.107,
+     "tpot_p50": 13.631,
+     "ttft_p50": 1.403,
+     "ttft_p90": 8.722,
+     "p_util": 0.908,
+     "per_card": 18.904,
+     "done_rate": 21.902,
+     "uncached": 5130.958,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 79.5,
+      "late": 70.2,
+      "evicted": 28.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 245,
+      "late": 169,
+      "evicted": 80,
+      "other engine": 17
+     },
+     "state_write_share": 0.3322,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8265954646080.0,
+     "l3_end_vs_line": 0.2593,
+     "l3_peak_vs_line": 0.2593,
+     "ok": false
+    }
+   ],
+   "seconds": 12
+  },
+  {
+   "name": "free_drop WOF开 存储x3",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 3.162,
+    "wof": 1
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 614.952,
+    "tpot_p50": 13.645,
+    "ttft_p50": 1.381,
+    "ttft_p90": 7.484,
+    "p_util": 0.899,
+    "per_card": 19.001,
+    "done_rate": 21.95,
+    "uncached": 5067.053,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 76.5,
+     "late": 68.6,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 242,
+     "late": 159,
+     "other engine": 18
+    },
+    "state_write_share": 0.9938,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 15691333054720.0,
+    "l3_end_vs_line": 0.4923,
+    "l3_peak_vs_line": 0.4923,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 614.952,
+     "tpot_p50": 13.645,
+     "ttft_p50": 1.381,
+     "ttft_p90": 7.484,
+     "p_util": 0.899,
+     "per_card": 19.001,
+     "done_rate": 21.95,
+     "uncached": 5067.053,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 76.5,
+      "late": 68.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 242,
+      "late": 159,
+      "other engine": 18
+     },
+     "state_write_share": 0.9938,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 15691333054720.0,
+     "l3_end_vs_line": 0.4923,
+     "l3_peak_vs_line": 0.4923,
+     "ok": true
+    }
+   ],
+   "seconds": 16
+  },
+  {
+   "name": "free_drop WOF关 存储照实",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 1.054
+   },
+   "gpus": 36,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 613.107,
+     "tpot_p50": 13.631,
+     "ttft_p50": 1.403,
+     "ttft_p90": 8.722,
+     "p_util": 0.908,
+     "per_card": 18.904,
+     "done_rate": 21.902,
+     "uncached": 5130.958,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 79.5,
+      "late": 70.2,
+      "evicted": 28.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 245,
+      "late": 169,
+      "evicted": 80,
+      "other engine": 17
+     },
+     "state_write_share": 0.3322,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8265954646080.0,
+     "l3_end_vs_line": 0.778,
+     "l3_peak_vs_line": 0.778,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  },
+  {
+   "name": "free_drop WOF开 存储照实",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "free_drop": 1,
+    "l3_scale": 1.054,
+    "wof": 1
+   },
+   "gpus": 36,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 591.248,
+     "tpot_p50": 13.57,
+     "ttft_p50": 1.709,
+     "ttft_p90": 12.6,
+     "p_util": 0.987,
+     "per_card": 17.92,
+     "done_rate": 21.077,
+     "uncached": 5792.27,
+     "l3_first_eviction": [
+      2181.641980039393
+     ],
+     "lost_tokens_by": {
+      "evicted": 181.7,
+      "not run": 201.1,
+      "late": 87.3,
+      "kv evicted": 372.9,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "evicted": 69,
+      "not run": 249,
+      "late": 175,
+      "kv evicted": 111,
+      "other engine": 15
+     },
+     "state_write_share": 0.994,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8356794379200.0,
+     "l3_end_vs_line": 0.7866,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  }
+ ]
+}

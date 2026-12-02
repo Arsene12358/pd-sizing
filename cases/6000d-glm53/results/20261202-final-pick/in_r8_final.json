@@ -1,0 +1,227 @@
+{
+ "出处": "2026-12-02 04:49 终审定稿选点（12-02-04 端到端发车）：100% 纯保精度实测锁定 KV 0.989 + P1.4% + D5(0.88ms) + D6F满载实测(b24=1.820ms, b25=1.895ms) + D7同机OVL=1叠加实测(DEP8保底 0.410ms vs DEP16 L2同步预期 1.700ms)，hold=1、early_slot=1、cap+extra=32、存储每台 3.2e12。",
+ "cases": [
+  [
+   "real_floor(b24:+2.23ms) CHUNK4096 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06438,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "real_floor(b24:+2.23ms) CHUNK4096 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06438,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "real_floor(b24:+2.23ms) CHUNK8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06438,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "real_floor(b24:+2.23ms) CHUNK8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06438,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "real_floor(b25:+2.31ms) CHUNK4096 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06553,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "real_floor(b25:+2.31ms) CHUNK4096 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06553,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "real_floor(b25:+2.31ms) CHUNK8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06553,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "real_floor(b25:+2.31ms) CHUNK8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06553,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】dep16_l2_sync(+3.52ms) CHUNK4096 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08424,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】dep16_l2_sync(+3.52ms) CHUNK4096 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08424,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "【假设】dep16_l2_sync(+3.52ms) CHUNK8192 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.08424,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ],
+  [
+   "【假设】dep16_l2_sync(+3.52ms) CHUNK8192 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.08424,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   }
+  ]
+ ]
+}

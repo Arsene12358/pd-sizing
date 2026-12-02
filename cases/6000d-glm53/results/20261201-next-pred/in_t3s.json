@@ -1,0 +1,197 @@
+{
+ "出处": "总控 11:xx 第 3 件：6 PP4 + 缓存感知 1,760 / 1,824 / 1,888 路，状态写入比例换成 38 % / 50 %。做法：同一档按回放自己的写入比例（t3n.json）算倍数 state_scale = 目标 / 原样，状态写进存储时按这个倍数记字节（只改容量账）。淘汰后腾到 0.70。",
+ "cases": [
+  [
+   "6 PP4 CA D0 名额24 写入38%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.1108
+   }
+  ],
+  [
+   "6 PP4 CA D0 名额24 写入50%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.4616
+   }
+  ],
+  [
+   "6 PP4 CA D0 名额24 写入38%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.0719
+   }
+  ],
+  [
+   "6 PP4 CA D0 名额24 写入50%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.4104
+   }
+  ],
+  [
+   "6 PP4 CA D0 名额24 写入38%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.0177
+   }
+  ],
+  [
+   "6 PP4 CA D0 名额24 写入50%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "state_scale": 1.339
+   }
+  ],
+  [
+   "6 PP4 CA D3低 名额25 写入38%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.1405
+   }
+  ],
+  [
+   "6 PP4 CA D3低 名额25 写入50%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.5006
+   }
+  ],
+  [
+   "6 PP4 CA D3低 名额25 写入38%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.1008
+   }
+  ],
+  [
+   "6 PP4 CA D3低 名额25 写入50%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1824
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.4484
+   }
+  ],
+  [
+   "6 PP4 CA D3低 名额25 写入38%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.0442
+   }
+  ],
+  [
+   "6 PP4 CA D3低 名额25 写入50%",
+   {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "state_scale": 1.374
+   }
+  ]
+ ]
+}

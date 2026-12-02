@@ -1,0 +1,1306 @@
+{
+ "出处": "总控 12-01 20:3x 复核后要补的档。共同：路 5（6 PP4 + 缓存感知），存储每台 3.2e12，早分配，总位置 32（名额 + extra），D 底数 1.07 ms + K 与小开关实测 0.88 ms（D5），每步省时按 DEP16 的 64.93 ms 折成比例。P 侧：P2.1 = 点值 2.1 %（p_gain 0.0571），P1.4 = 只有草稿行第 2 档（0.0499），P0 = 都不算（0.0354），都含 KV 0.989。B：新的 D 档（overlap 1.3 + 共享专家 0.6 / 0.9、1.65 + 0.6、overlap 2.7 改总位置 32）× 三档 P；A：r3 各档补 P1.4 / P0；C：缓存感知的现算收益打七五折 / 五折（回放的 −4.8 % 只兑现 3.6 % / 2.4 %，按 P 容量折算：p_gain 0.0439 / 0.0311）；D：overlap 的“多跑一步”改成结束的请求多占一步名额（OVL_HOLD_STEP），每步省时用不扣 0.26 的值，TPOT 不动；E：固定接受长度 4.16 / 4.12 / 4.07。",
+ "cases": [
+  [
+   "核对 ov1.65 P2.1 名额25（应同 r4）",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05544,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.6 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05929,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.6 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05929,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.3+SE0.6 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05929,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.6 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05929,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.3+SE0.6 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.05929,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.6 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.05929,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.3+SE0.9 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06391,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.9 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06391,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.3+SE0.9 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06391,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.9 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06391,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.3+SE0.9 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06391,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.3+SE0.9 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06391,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.65+SE0.6 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.65+SE0.6 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06469,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.65+SE0.6 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.65+SE0.6 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06469,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov1.65+SE0.6 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov1.65+SE0.6 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06469,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov2.7(32位) P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.07162,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov2.7(32位) P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.07162,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov2.7(32位) P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.07162,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov2.7(32位) P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.07162,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "B ov2.7(32位) P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.07162,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "B ov2.7(32位) P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.07162,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.3 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05005,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.3 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05005,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.3 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.05005,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.3 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.05005,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.65 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05544,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.65 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05544,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.65 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.05544,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.65 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.05544,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov2.0 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06083,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov2.0 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06083,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov2.0 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06083,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov2.0 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06083,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.65+SE0.9 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06931,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.65+SE0.9 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06931,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.65+SE0.9 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06931,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.65+SE0.9 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.06931,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.65+SE1.6 P1.4 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.65+SE1.6 P1.4 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08009,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "A ov1.65+SE1.6 P0 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "A ov1.65+SE1.6 P0 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0354,
+    "d_step_rel": 0.08009,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "C ov1.65 P2.1 CA75 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0439,
+    "d_step_rel": 0.05544,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65 P2.1 CA50 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0311,
+    "d_step_rel": 0.05544,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov2.0 P2.1 CA75 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0439,
+    "d_step_rel": 0.06083,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov2.0 P2.1 CA50 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0311,
+    "d_step_rel": 0.06083,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65+SE0.6 P2.1 CA75 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0439,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65+SE0.6 P2.1 CA50 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0311,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65+SE0.9 P2.1 CA75 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0439,
+    "d_step_rel": 0.06931,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65+SE0.9 P2.1 CA50 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0311,
+    "d_step_rel": 0.06931,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65+SE1.6 P2.1 CA75 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0439,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov1.65+SE1.6 P2.1 CA50 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0311,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov2.7(32位) P2.1 CA75 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0439,
+    "d_step_rel": 0.07162,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "C ov2.7(32位) P2.1 CA50 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0311,
+    "d_step_rel": 0.07162,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "D 多占一步 ov1.3 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05406,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.3 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05406,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.65 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.65 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov2.0 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov2.0 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.65+SE0.9 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.07331,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.65+SE0.9 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.07331,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.65+SE1.6 P2.1 名额25",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.08409,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   }
+  ],
+  [
+   "D 多占一步 ov1.65+SE1.6 P2.1 名额26",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.08409,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   }
+  ],
+  [
+   "E ov1.65+SE0.6 P2.1 名额25 接受4.16",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7,
+    "acc": 4.16
+   }
+  ],
+  [
+   "E ov1.65+SE0.6 P2.1 名额25 接受4.12",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7,
+    "acc": 4.12
+   }
+  ],
+  [
+   "E ov1.65+SE0.6 P2.1 名额25 接受4.07",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.06469,
+    "cap": 25,
+    "extra": 7,
+    "acc": 4.07
+   }
+  ],
+  [
+   "E ov1.65+SE1.6 P2.1 名额25 接受4.16",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7,
+    "acc": 4.16
+   }
+  ],
+  [
+   "E ov1.65+SE1.6 P2.1 名额25 接受4.12",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7,
+    "acc": 4.12
+   }
+  ],
+  [
+   "E ov1.65+SE1.6 P2.1 名额25 接受4.07",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824
+    ],
+    "p_gain": 0.0571,
+    "d_step_rel": 0.08009,
+    "cap": 25,
+    "extra": 7,
+    "acc": 4.07
+   }
+  ]
+ ]
+}

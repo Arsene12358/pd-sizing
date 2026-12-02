@@ -1,0 +1,1860 @@
+{
+ "registered_at": "2026-12-01 10:44",
+ "inputs": {
+  "出处": "总控 12-01 09:4x 要的：6 PP4 + 缓存感知路由（cache_aware 门槛 8192），P 全开 +4.69 %【单压 #1】，D 依次加：W 1.34 ms【单压 #4】、K 0.30–0.65 ms【decode 给的真实范围】、共享专家 FP8 0.9–1.6 ms【decode 单卡估，改精度】、其余 BF16 改 FP8 1.4–2.3 ms【decode 估，改精度】；省的 ms 除以每卡 24 条时 63.44 ms【#4 A 臂】，乘到 DEP16 曲线上。名额 24 / 25 / 26 各算。存储四台 x 2.95e12（l3_scale 1.054）。门槛：615.9 x 1.05 = 647。",
+  "cases": [
+   [
+    "D0 W（省 1.34 ms），名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D0 W（省 1.34 ms），名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D0 W（省 1.34 ms），名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D1 W+K 低（省 1.64 ms），名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0259,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D1 W+K 低（省 1.64 ms），名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0259,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D1 W+K 低（省 1.64 ms），名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0259,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D1 W+K 高（省 1.99 ms），名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0314,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D1 W+K 高（省 1.99 ms），名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0314,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D1 W+K 高（省 1.99 ms），名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0314,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D2 +共享专家 FP8 低（省 2.54 ms）【改精度】，名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.04,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D2 +共享专家 FP8 低（省 2.54 ms）【改精度】，名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.04,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D2 +共享专家 FP8 低（省 2.54 ms）【改精度】，名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.04,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D2 +共享专家 FP8 高（省 3.59 ms）【改精度】，名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0566,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D2 +共享专家 FP8 高（省 3.59 ms）【改精度】，名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0566,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D2 +共享专家 FP8 高（省 3.59 ms）【改精度】，名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0566,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D3 +其余 BF16 改 FP8 低（省 3.94 ms）【改精度】，名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0621,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D3 +其余 BF16 改 FP8 低（省 3.94 ms）【改精度】，名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0621,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D3 +其余 BF16 改 FP8 低（省 3.94 ms）【改精度】，名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0621,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D3 +其余 BF16 改 FP8 高（省 5.89 ms）【改精度】，名额 24",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0928,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D3 +其余 BF16 改 FP8 高（省 5.89 ms）【改精度】，名额 25",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0928,
+     "cap": 25,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ],
+   [
+    "D3 +其余 BF16 改 FP8 高（省 5.89 ms）【改精度】，名额 26",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0928,
+     "cap": 26,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016,
+      2080,
+      2144,
+      2208,
+      2272
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "D0 W（省 1.34 ms），名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 618.589,
+    "tpot_p50": 15.128,
+    "ttft_p50": 7.162,
+    "ttft_p90": 14.144,
+    "p_util": 0.867,
+    "per_card": 23.678,
+    "done_rate": 24.73,
+    "uncached": 5197.739,
+    "uncached_equivalent": 5489,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 616.392,
+     "tpot_p50": 15.119,
+     "ttft_p50": 4.787,
+     "ttft_p90": 10.863,
+     "p_util": 0.853,
+     "per_card": 23.582,
+     "done_rate": 24.677,
+     "uncached": 5128.925,
+     "uncached_equivalent": 5416,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 618.589,
+     "tpot_p50": 15.128,
+     "ttft_p50": 7.162,
+     "ttft_p90": 14.144,
+     "p_util": 0.867,
+     "per_card": 23.678,
+     "done_rate": 24.73,
+     "uncached": 5197.739,
+     "uncached_equivalent": 5489,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 619.818,
+     "tpot_p50": 15.13,
+     "ttft_p50": 9.765,
+     "ttft_p90": 17.537,
+     "p_util": 0.877,
+     "per_card": 23.718,
+     "done_rate": 24.694,
+     "uncached": 5267.537,
+     "uncached_equivalent": 5562,
+     "ok": false
+    }
+   ],
+   "seconds": 54
+  },
+  {
+   "name": "D0 W（省 1.34 ms），名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 619.563,
+     "tpot_p50": 15.516,
+     "ttft_p50": 3.688,
+     "ttft_p90": 9.606,
+     "p_util": 0.858,
+     "per_card": 24.284,
+     "done_rate": 24.841,
+     "uncached": 5123.135,
+     "uncached_equivalent": 5410,
+     "ok": false
+    }
+   ],
+   "seconds": 18
+  },
+  {
+   "name": "D0 W（省 1.34 ms），名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 622.221,
+     "tpot_p50": 15.892,
+     "ttft_p50": 2.951,
+     "ttft_p90": 8.39,
+     "p_util": 0.863,
+     "per_card": 24.989,
+     "done_rate": 24.973,
+     "uncached": 5126.158,
+     "uncached_equivalent": 5413,
+     "ok": false
+    }
+   ],
+   "seconds": 21
+  },
+  {
+   "name": "D1 W+K 低（省 1.64 ms），名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0259,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 621.859,
+    "tpot_p50": 15.053,
+    "ttft_p50": 6.93,
+    "ttft_p90": 13.823,
+    "p_util": 0.87,
+    "per_card": 23.678,
+    "done_rate": 24.823,
+    "uncached": 5199.81,
+    "uncached_equivalent": 5491,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 619.438,
+     "tpot_p50": 15.043,
+     "ttft_p50": 4.588,
+     "ttft_p90": 10.646,
+     "p_util": 0.858,
+     "per_card": 23.544,
+     "done_rate": 24.787,
+     "uncached": 5132.121,
+     "uncached_equivalent": 5419,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 621.859,
+     "tpot_p50": 15.053,
+     "ttft_p50": 6.93,
+     "ttft_p90": 13.823,
+     "p_util": 0.87,
+     "per_card": 23.678,
+     "done_rate": 24.823,
+     "uncached": 5199.81,
+     "uncached_equivalent": 5491,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 623.095,
+     "tpot_p50": 15.055,
+     "ttft_p50": 9.374,
+     "ttft_p90": 17.239,
+     "p_util": 0.883,
+     "per_card": 23.713,
+     "done_rate": 24.837,
+     "uncached": 5272.534,
+     "uncached_equivalent": 5568,
+     "ok": false
+    }
+   ],
+   "seconds": 305
+  },
+  {
+   "name": "D1 W+K 低（省 1.64 ms），名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0259,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.636,
+     "tpot_p50": 15.43,
+     "ttft_p50": 3.545,
+     "ttft_p90": 9.407,
+     "p_util": 0.863,
+     "per_card": 24.295,
+     "done_rate": 24.946,
+     "uncached": 5128.847,
+     "uncached_equivalent": 5416,
+     "ok": false
+    }
+   ],
+   "seconds": 38
+  },
+  {
+   "name": "D1 W+K 低（省 1.64 ms），名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0259,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 625.123,
+     "tpot_p50": 15.81,
+     "ttft_p50": 2.798,
+     "ttft_p90": 8.262,
+     "p_util": 0.862,
+     "per_card": 24.929,
+     "done_rate": 25.048,
+     "uncached": 5103.483,
+     "uncached_equivalent": 5389,
+     "ok": false
+    }
+   ],
+   "seconds": 103
+  },
+  {
+   "name": "D1 W+K 高（省 1.99 ms），名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0314,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 625.268,
+    "tpot_p50": 14.968,
+    "ttft_p50": 6.685,
+    "ttft_p90": 13.641,
+    "p_util": 0.874,
+    "per_card": 23.659,
+    "done_rate": 24.96,
+    "uncached": 5194.474,
+    "uncached_equivalent": 5485,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 622.28,
+     "tpot_p50": 14.954,
+     "ttft_p50": 4.362,
+     "ttft_p90": 10.389,
+     "p_util": 0.861,
+     "per_card": 23.522,
+     "done_rate": 24.878,
+     "uncached": 5132.533,
+     "uncached_equivalent": 5420,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 625.268,
+     "tpot_p50": 14.968,
+     "ttft_p50": 6.685,
+     "ttft_p90": 13.641,
+     "p_util": 0.874,
+     "per_card": 23.659,
+     "done_rate": 24.96,
+     "uncached": 5194.474,
+     "uncached_equivalent": 5485,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 626.337,
+     "tpot_p50": 14.968,
+     "ttft_p50": 9.244,
+     "ttft_p90": 16.81,
+     "p_util": 0.881,
+     "per_card": 23.689,
+     "done_rate": 24.94,
+     "uncached": 5238.303,
+     "uncached_equivalent": 5531,
+     "ok": false
+    }
+   ],
+   "seconds": 243
+  },
+  {
+   "name": "D1 W+K 高（省 1.99 ms），名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0314,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 631.385,
+    "tpot_p50": 15.375,
+    "ttft_p50": 5.451,
+    "ttft_p90": 12.281,
+    "p_util": 0.885,
+    "per_card": 24.524,
+    "done_rate": 25.225,
+    "uncached": 5205.804,
+    "uncached_equivalent": 5497,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 625.871,
+     "tpot_p50": 15.34,
+     "ttft_p50": 3.35,
+     "ttft_p90": 9.072,
+     "p_util": 0.865,
+     "per_card": 24.246,
+     "done_rate": 25.046,
+     "uncached": 5122.96,
+     "uncached_equivalent": 5410,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 631.385,
+     "tpot_p50": 15.375,
+     "ttft_p50": 5.451,
+     "ttft_p90": 12.281,
+     "p_util": 0.885,
+     "per_card": 24.524,
+     "done_rate": 25.225,
+     "uncached": 5205.804,
+     "uncached_equivalent": 5497,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 632.483,
+     "tpot_p50": 15.376,
+     "ttft_p50": 7.882,
+     "ttft_p90": 15.534,
+     "p_util": 0.891,
+     "per_card": 24.573,
+     "done_rate": 25.22,
+     "uncached": 5242.14,
+     "uncached_equivalent": 5536,
+     "ok": false
+    }
+   ],
+   "seconds": 496
+  },
+  {
+   "name": "D1 W+K 高（省 1.99 ms），名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0314,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 627.328,
+     "tpot_p50": 15.694,
+     "ttft_p50": 2.635,
+     "ttft_p90": 7.975,
+     "p_util": 0.865,
+     "per_card": 24.869,
+     "done_rate": 25.146,
+     "uncached": 5100.828,
+     "uncached_equivalent": 5386,
+     "ok": false
+    }
+   ],
+   "seconds": 270
+  },
+  {
+   "name": "D2 +共享专家 FP8 低（省 2.54 ms）【改精度】，名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.04,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 631.681,
+    "tpot_p50": 14.832,
+    "ttft_p50": 6.218,
+    "ttft_p90": 13.098,
+    "p_util": 0.883,
+    "per_card": 23.646,
+    "done_rate": 25.176,
+    "uncached": 5201.648,
+    "uncached_equivalent": 5493,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 626.282,
+     "tpot_p50": 14.816,
+     "ttft_p50": 4.023,
+     "ttft_p90": 10.004,
+     "p_util": 0.864,
+     "per_card": 23.471,
+     "done_rate": 25.026,
+     "uncached": 5122.02,
+     "uncached_equivalent": 5409,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 631.681,
+     "tpot_p50": 14.832,
+     "ttft_p50": 6.218,
+     "ttft_p90": 13.098,
+     "p_util": 0.883,
+     "per_card": 23.646,
+     "done_rate": 25.176,
+     "uncached": 5201.648,
+     "uncached_equivalent": 5493,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 632.073,
+     "tpot_p50": 14.835,
+     "ttft_p50": 8.741,
+     "ttft_p90": 16.262,
+     "p_util": 0.89,
+     "per_card": 23.708,
+     "done_rate": 25.162,
+     "uncached": 5248.458,
+     "uncached_equivalent": 5542,
+     "ok": false
+    }
+   ],
+   "seconds": 651
+  },
+  {
+   "name": "D2 +共享专家 FP8 低（省 2.54 ms）【改精度】，名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.04,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 638.846,
+    "tpot_p50": 15.246,
+    "ttft_p50": 7.392,
+    "ttft_p90": 14.951,
+    "p_util": 0.9,
+    "per_card": 24.587,
+    "done_rate": 25.423,
+    "uncached": 5250.766,
+    "uncached_equivalent": 5545,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 629.555,
+     "tpot_p50": 15.184,
+     "ttft_p50": 3.088,
+     "ttft_p90": 8.898,
+     "p_util": 0.868,
+     "per_card": 24.139,
+     "done_rate": 25.188,
+     "uncached": 5112.887,
+     "uncached_equivalent": 5399,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 636.974,
+     "tpot_p50": 15.234,
+     "ttft_p50": 5.106,
+     "ttft_p90": 11.723,
+     "p_util": 0.886,
+     "per_card": 24.487,
+     "done_rate": 25.407,
+     "uncached": 5172.324,
+     "uncached_equivalent": 5462,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 638.846,
+     "tpot_p50": 15.246,
+     "ttft_p50": 7.392,
+     "ttft_p90": 14.951,
+     "p_util": 0.9,
+     "per_card": 24.587,
+     "done_rate": 25.423,
+     "uncached": 5250.766,
+     "uncached_equivalent": 5545,
+     "ok": true
+    },
+    {
+     "lanes": 1952,
+     "per_gpu": 639.21,
+     "tpot_p50": 15.245,
+     "ttft_p50": 9.288,
+     "ttft_p90": 17.557,
+     "p_util": 0.899,
+     "per_card": 24.596,
+     "done_rate": 25.345,
+     "uncached": 5260.03,
+     "uncached_equivalent": 5554,
+     "ok": false
+    }
+   ],
+   "seconds": 221
+  },
+  {
+   "name": "D2 +共享专家 FP8 低（省 2.54 ms）【改精度】，名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.04,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 630.337,
+     "tpot_p50": 15.549,
+     "ttft_p50": 2.444,
+     "ttft_p90": 7.82,
+     "p_util": 0.868,
+     "per_card": 24.735,
+     "done_rate": 25.249,
+     "uncached": 5098.244,
+     "uncached_equivalent": 5384,
+     "ok": false
+    }
+   ],
+   "seconds": 40
+  },
+  {
+   "name": "D2 +共享专家 FP8 高（省 3.59 ms）【改精度】，名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0566,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 641.563,
+    "tpot_p50": 14.57,
+    "ttft_p50": 5.499,
+    "ttft_p90": 12.14,
+    "p_util": 0.892,
+    "per_card": 23.614,
+    "done_rate": 25.534,
+    "uncached": 5183.354,
+    "uncached_equivalent": 5473,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 634.144,
+     "tpot_p50": 14.55,
+     "ttft_p50": 3.467,
+     "ttft_p90": 9.182,
+     "p_util": 0.87,
+     "per_card": 23.313,
+     "done_rate": 25.316,
+     "uncached": 5095.842,
+     "uncached_equivalent": 5381,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 641.563,
+     "tpot_p50": 14.57,
+     "ttft_p50": 5.499,
+     "ttft_p90": 12.14,
+     "p_util": 0.892,
+     "per_card": 23.614,
+     "done_rate": 25.534,
+     "uncached": 5183.354,
+     "uncached_equivalent": 5473,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 643.53,
+     "tpot_p50": 14.575,
+     "ttft_p50": 7.854,
+     "ttft_p90": 15.488,
+     "p_util": 0.901,
+     "per_card": 23.663,
+     "done_rate": 25.554,
+     "uncached": 5233.359,
+     "uncached_equivalent": 5526,
+     "ok": false
+    }
+   ],
+   "seconds": 773
+  },
+  {
+   "name": "D2 +共享专家 FP8 高（省 3.59 ms）【改精度】，名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0566,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 646.016,
+    "tpot_p50": 14.959,
+    "ttft_p50": 4.368,
+    "ttft_p90": 10.967,
+    "p_util": 0.9,
+    "per_card": 24.407,
+    "done_rate": 25.772,
+    "uncached": 5181.175,
+    "uncached_equivalent": 5471,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 636.649,
+     "tpot_p50": 14.886,
+     "ttft_p50": 2.612,
+     "ttft_p90": 8.079,
+     "p_util": 0.874,
+     "per_card": 23.942,
+     "done_rate": 25.427,
+     "uncached": 5097.971,
+     "uncached_equivalent": 5383,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 646.016,
+     "tpot_p50": 14.959,
+     "ttft_p50": 4.368,
+     "ttft_p90": 10.967,
+     "p_util": 0.9,
+     "per_card": 24.407,
+     "done_rate": 25.772,
+     "uncached": 5181.175,
+     "uncached_equivalent": 5471,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 648.777,
+     "tpot_p50": 14.975,
+     "ttft_p50": 6.672,
+     "ttft_p90": 14.293,
+     "p_util": 0.912,
+     "per_card": 24.509,
+     "done_rate": 25.786,
+     "uncached": 5243.809,
+     "uncached_equivalent": 5537,
+     "ok": false
+    }
+   ],
+   "seconds": 473
+  },
+  {
+   "name": "D2 +共享专家 FP8 高（省 3.59 ms）【改精度】，名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0566,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 636.188,
+    "tpot_p50": 15.214,
+    "ttft_p50": 2.128,
+    "ttft_p90": 7.721,
+    "p_util": 0.875,
+    "per_card": 24.42,
+    "done_rate": 25.449,
+    "uncached": 5099.593,
+    "uncached_equivalent": 5385,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 636.188,
+     "tpot_p50": 15.214,
+     "ttft_p50": 2.128,
+     "ttft_p90": 7.721,
+     "p_util": 0.875,
+     "per_card": 24.42,
+     "done_rate": 25.449,
+     "uncached": 5099.593,
+     "uncached_equivalent": 5385,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 648.52,
+     "tpot_p50": 15.333,
+     "ttft_p50": 3.494,
+     "ttft_p90": 10.014,
+     "p_util": 0.903,
+     "per_card": 25.072,
+     "done_rate": 25.901,
+     "uncached": 5171.817,
+     "uncached_equivalent": 5461,
+     "ok": false
+    }
+   ],
+   "seconds": 278
+  },
+  {
+   "name": "D3 +其余 BF16 改 FP8 低（省 3.94 ms）【改精度】，名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0621,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 644.503,
+    "tpot_p50": 14.483,
+    "ttft_p50": 5.172,
+    "ttft_p90": 11.983,
+    "p_util": 0.893,
+    "per_card": 23.591,
+    "done_rate": 25.652,
+    "uncached": 5167.686,
+    "uncached_equivalent": 5457,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 636.875,
+     "tpot_p50": 14.457,
+     "ttft_p50": 3.267,
+     "ttft_p90": 8.98,
+     "p_util": 0.872,
+     "per_card": 23.26,
+     "done_rate": 25.383,
+     "uncached": 5098.268,
+     "uncached_equivalent": 5384,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 644.503,
+     "tpot_p50": 14.483,
+     "ttft_p50": 5.172,
+     "ttft_p90": 11.983,
+     "p_util": 0.893,
+     "per_card": 23.591,
+     "done_rate": 25.652,
+     "uncached": 5167.686,
+     "uncached_equivalent": 5457,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 646.349,
+     "tpot_p50": 14.486,
+     "ttft_p50": 7.504,
+     "ttft_p90": 15.295,
+     "p_util": 0.905,
+     "per_card": 23.603,
+     "done_rate": 25.631,
+     "uncached": 5237.809,
+     "uncached_equivalent": 5531,
+     "ok": false
+    }
+   ],
+   "seconds": 363
+  },
+  {
+   "name": "D3 +其余 BF16 改 FP8 低（省 3.94 ms）【改精度】，名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0621,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 648.711,
+    "tpot_p50": 14.851,
+    "ttft_p50": 4.086,
+    "ttft_p90": 10.741,
+    "p_util": 0.9,
+    "per_card": 24.324,
+    "done_rate": 25.871,
+    "uncached": 5160.955,
+    "uncached_equivalent": 5450,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 638.652,
+     "tpot_p50": 14.793,
+     "ttft_p50": 2.484,
+     "ttft_p90": 7.915,
+     "p_util": 0.876,
+     "per_card": 23.871,
+     "done_rate": 25.524,
+     "uncached": 5090.07,
+     "uncached_equivalent": 5375,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 648.711,
+     "tpot_p50": 14.851,
+     "ttft_p50": 4.086,
+     "ttft_p90": 10.741,
+     "p_util": 0.9,
+     "per_card": 24.324,
+     "done_rate": 25.871,
+     "uncached": 5160.955,
+     "uncached_equivalent": 5450,
+     "ok": true
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 653.19,
+     "tpot_p50": 14.89,
+     "ttft_p50": 6.397,
+     "ttft_p90": 13.784,
+     "p_util": 0.916,
+     "per_card": 24.506,
+     "done_rate": 25.956,
+     "uncached": 5235.202,
+     "uncached_equivalent": 5528,
+     "ok": false
+    }
+   ],
+   "seconds": 342
+  },
+  {
+   "name": "D3 +其余 BF16 改 FP8 低（省 3.94 ms）【改精度】，名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0621,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 638.87,
+    "tpot_p50": 15.115,
+    "ttft_p50": 2.021,
+    "ttft_p90": 7.222,
+    "p_util": 0.876,
+    "per_card": 24.349,
+    "done_rate": 25.556,
+    "uncached": 5087.462,
+    "uncached_equivalent": 5372,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 638.87,
+     "tpot_p50": 15.115,
+     "ttft_p50": 2.021,
+     "ttft_p90": 7.222,
+     "p_util": 0.876,
+     "per_card": 24.349,
+     "done_rate": 25.556,
+     "uncached": 5087.462,
+     "uncached_equivalent": 5372,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 651.869,
+     "tpot_p50": 15.234,
+     "ttft_p50": 3.326,
+     "ttft_p90": 9.584,
+     "p_util": 0.904,
+     "per_card": 25.029,
+     "done_rate": 26.037,
+     "uncached": 5153.085,
+     "uncached_equivalent": 5441,
+     "ok": false
+    }
+   ],
+   "seconds": 46
+  },
+  {
+   "name": "D3 +其余 BF16 改 FP8 高（省 5.89 ms）【改精度】，名额 24",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0928,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 651.91,
+    "tpot_p50": 13.933,
+    "ttft_p50": 2.426,
+    "ttft_p90": 7.684,
+    "p_util": 0.891,
+    "per_card": 22.874,
+    "done_rate": 25.92,
+    "uncached": 5099.358,
+    "uncached_equivalent": 5385,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 651.91,
+     "tpot_p50": 13.933,
+     "ttft_p50": 2.426,
+     "ttft_p90": 7.684,
+     "p_util": 0.891,
+     "per_card": 22.874,
+     "done_rate": 25.92,
+     "uncached": 5099.358,
+     "uncached_equivalent": 5385,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 662.962,
+     "tpot_p50": 13.985,
+     "ttft_p50": 3.905,
+     "ttft_p90": 10.507,
+     "p_util": 0.917,
+     "per_card": 23.365,
+     "done_rate": 26.312,
+     "uncached": 5172.717,
+     "uncached_equivalent": 5462,
+     "ok": false
+    }
+   ],
+   "seconds": 41
+  },
+  {
+   "name": "D3 +其余 BF16 改 FP8 高（省 5.89 ms）【改精度】，名额 25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0928,
+    "cap": 25,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 651.586,
+    "tpot_p50": 14.226,
+    "ttft_p50": 1.963,
+    "ttft_p90": 7.243,
+    "p_util": 0.889,
+    "per_card": 23.301,
+    "done_rate": 25.924,
+    "uncached": 5087.658,
+    "uncached_equivalent": 5372,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 651.586,
+     "tpot_p50": 14.226,
+     "ttft_p50": 1.963,
+     "ttft_p90": 7.243,
+     "p_util": 0.889,
+     "per_card": 23.301,
+     "done_rate": 25.924,
+     "uncached": 5087.658,
+     "uncached_equivalent": 5372,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 663.008,
+     "tpot_p50": 14.312,
+     "ttft_p50": 3.047,
+     "ttft_p90": 9.985,
+     "p_util": 0.914,
+     "per_card": 23.907,
+     "done_rate": 26.385,
+     "uncached": 5140.564,
+     "uncached_equivalent": 5428,
+     "ok": false
+    }
+   ],
+   "seconds": 41
+  },
+  {
+   "name": "D3 +其余 BF16 改 FP8 高（省 5.89 ms）【改精度】，名额 26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0928,
+    "cap": 26,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016,
+     2080,
+     2144,
+     2208,
+     2272
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 648.81,
+    "tpot_p50": 14.486,
+    "ttft_p50": 1.65,
+    "ttft_p90": 6.92,
+    "p_util": 0.888,
+    "per_card": 23.688,
+    "done_rate": 25.878,
+    "uncached": 5091.317,
+    "uncached_equivalent": 5376,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 648.81,
+     "tpot_p50": 14.486,
+     "ttft_p50": 1.65,
+     "ttft_p90": 6.92,
+     "p_util": 0.888,
+     "per_card": 23.688,
+     "done_rate": 25.878,
+     "uncached": 5091.317,
+     "uncached_equivalent": 5376,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 664.782,
+     "tpot_p50": 14.647,
+     "ttft_p50": 2.497,
+     "ttft_p90": 9.12,
+     "p_util": 0.918,
+     "per_card": 24.505,
+     "done_rate": 26.468,
+     "uncached": 5148.348,
+     "uncached_equivalent": 5436,
+     "ok": false
+    }
+   ],
+   "seconds": 38
+  }
+ ]
+}

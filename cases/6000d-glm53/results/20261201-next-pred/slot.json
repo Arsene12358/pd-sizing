@@ -1,0 +1,311 @@
+{
+ "at": "2026-12-01 15:33",
+ "inputs": {
+  "出处": "12-01 15:4x：回放加了 EARLY_SLOT（名额在 KV 留位时就占，= 现在引擎的做法）。先看 fx1 和 fx2d 在早 / 晚分配下各是多少，和实测对。",
+  "cases": [
+   [
+    "fx1 重放 晚分配（原样）",
+    {
+     "kp": 6,
+     "route": 0,
+     "cap": 24,
+     "p_gain": 0.0,
+     "d_step_rel": 0.0,
+     "l3_scale": 1.0,
+     "grid": [
+      1632
+     ],
+     "nobreak": 1
+    }
+   ],
+   [
+    "fx1 重放 早分配",
+    {
+     "kp": 6,
+     "route": 0,
+     "cap": 24,
+     "p_gain": 0.0,
+     "d_step_rel": 0.0,
+     "l3_scale": 1.0,
+     "grid": [
+      1632
+     ],
+     "nobreak": 1,
+     "early_slot": 1
+    }
+   ],
+   [
+    "fx2d 重算 D实测低 早分配",
+    {
+     "kp": 6,
+     "route": 0,
+     "cap": 24,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0254,
+     "l3_scale": 1.054,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1,
+     "early_slot": 1
+    }
+   ],
+   [
+    "fx2d 重算 D实测高 早分配",
+    {
+     "kp": 6,
+     "route": 0,
+     "cap": 24,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.032,
+     "l3_scale": 1.054,
+     "grid": [
+      1760
+     ],
+     "nobreak": 1,
+     "early_slot": 1
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "fx1 重放 晚分配（原样）",
+   "levers": {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0,
+    "d_step_rel": 0.0,
+    "l3_scale": 1.0,
+    "grid": [
+     1632
+    ],
+    "nobreak": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 588.976,
+    "tpot_p50": 15.308,
+    "ttft_p50": 2.378,
+    "ttft_p90": 8.47,
+    "p_util": 0.888,
+    "per_card": 22.664,
+    "done_rate": 23.439,
+    "uncached": 5370.225,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "other engine": 101.1,
+     "not run": 69.4,
+     "late": 157.0
+    },
+    "lost_by": {
+     "other engine": 266,
+     "not run": 270,
+     "late": 191
+    },
+    "state_write_share": 0.3325,
+    "l3_bytes_start": 2352229455040.0,
+    "l3_bytes_end": 9074875985920.0,
+    "l3_end_vs_line": 0.9003,
+    "l3_peak_vs_line": 0.9003,
+    "ok": true,
+    "slot_idle_share": 0.2612
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 588.976,
+     "tpot_p50": 15.308,
+     "ttft_p50": 2.378,
+     "ttft_p90": 8.47,
+     "p_util": 0.888,
+     "per_card": 22.664,
+     "done_rate": 23.439,
+     "uncached": 5370.225,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 101.1,
+      "not run": 69.4,
+      "late": 157.0
+     },
+     "lost_by": {
+      "other engine": 266,
+      "not run": 270,
+      "late": 191
+     },
+     "state_write_share": 0.3325,
+     "l3_bytes_start": 2352229455040.0,
+     "l3_bytes_end": 9074875985920.0,
+     "l3_end_vs_line": 0.9003,
+     "l3_peak_vs_line": 0.9003,
+     "ok": true,
+     "slot_idle_share": 0.2612
+    }
+   ],
+   "seconds": 14
+  },
+  {
+   "name": "fx1 重放 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0,
+    "d_step_rel": 0.0,
+    "l3_scale": 1.0,
+    "grid": [
+     1632
+    ],
+    "nobreak": 1,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 554.804,
+     "tpot_p50": 14.255,
+     "ttft_p50": 8.398,
+     "ttft_p90": 15.011,
+     "p_util": 0.844,
+     "per_card": 19.844,
+     "done_rate": 21.95,
+     "uncached": 5451.003,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 74.2,
+      "not run": 76.3,
+      "late": 194.4
+     },
+     "lost_by": {
+      "other engine": 226,
+      "not run": 274,
+      "late": 240
+     },
+     "state_write_share": 0.3419,
+     "l3_bytes_start": 2352229455040.0,
+     "l3_bytes_end": 8789570595200.0,
+     "l3_end_vs_line": 0.872,
+     "l3_peak_vs_line": 0.872,
+     "ok": false,
+     "slot_idle_share": 0.1669
+    }
+   ],
+   "seconds": 18
+  },
+  {
+   "name": "fx2d 重算 D实测低 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0254,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 569.703,
+     "tpot_p50": 13.917,
+     "ttft_p50": 11.991,
+     "ttft_p90": 18.748,
+     "p_util": 0.84,
+     "per_card": 19.935,
+     "done_rate": 22.699,
+     "uncached": 5491.367,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 92.6,
+      "other engine": 66.7,
+      "late": 191.0
+     },
+     "lost_by": {
+      "not run": 315,
+      "other engine": 236,
+      "late": 253
+     },
+     "state_write_share": 0.3587,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9378522250560.0,
+     "l3_end_vs_line": 0.8827,
+     "l3_peak_vs_line": 0.8827,
+     "ok": false,
+     "slot_idle_share": 0.1653
+    }
+   ],
+   "seconds": 20
+  },
+  {
+   "name": "fx2d 重算 D实测高 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 0,
+    "cap": 24,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.032,
+    "l3_scale": 1.054,
+    "grid": [
+     1760
+    ],
+    "nobreak": 1,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 572.114,
+     "tpot_p50": 13.769,
+     "ttft_p50": 11.776,
+     "ttft_p90": 18.637,
+     "p_util": 0.842,
+     "per_card": 19.806,
+     "done_rate": 22.782,
+     "uncached": 5482.955,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "other engine": 65.3,
+      "not run": 91.0,
+      "late": 194.5
+     },
+     "lost_by": {
+      "other engine": 222,
+      "not run": 313,
+      "late": 256
+     },
+     "state_write_share": 0.3592,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9382310256320.0,
+     "l3_end_vs_line": 0.8831,
+     "l3_peak_vs_line": 0.8831,
+     "ok": false,
+     "slot_idle_share": 0.1706
+    }
+   ],
+   "seconds": 20
+  }
+ ]
+}

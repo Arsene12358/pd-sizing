@@ -1,0 +1,160 @@
+{
+ "registered_at": "2026-11-30 23:28",
+ "inputs": {
+  "出处": "fx2 登记改版（11-30 23:2x，用户：不用 PD 集群以外的内存，085 让给 kimi）。存储容量相对 fx1（1.12e13）的倍数：0.75（总控说的 080 / 084 / 086 三台）和 1.07（079 fx2.conf 现在写的 MCN=\"80 86 84 83\"、MCCAP 3e12，合计 1.2e13）。其余同 23:18 登记：P 全开 +4.69 %，D 只有 W -2.11 %（或 W 关），名额 24 + 8，1,760 路，路由关。",
+  "cases": [
+   [
+    "存储 0.75，W 开",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 0.75,
+     "grid": [
+      1696,
+      1760
+     ]
+    }
+   ],
+   [
+    "存储 0.75，W 关",
+    {
+     "p_gain": 0.0469,
+     "cap": 24,
+     "l3_scale": 0.75,
+     "grid": [
+      1760
+     ]
+    }
+   ],
+   [
+    "存储 1.07，W 开",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.0714,
+     "grid": [
+      1760
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "存储 0.75，W 开",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 0.75,
+    "grid": [
+     1696,
+     1760
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 610.214,
+     "tpot_p50": 15.083,
+     "ttft_p50": 3.637,
+     "ttft_p90": 10.039,
+     "p_util": 0.931,
+     "per_card": 23.146,
+     "done_rate": 24.335,
+     "uncached": 5672.113,
+     "uncached_equivalent": 5990,
+     "ok": false
+    }
+   ],
+   "seconds": 14
+  },
+  {
+   "name": "存储 0.75，W 关",
+   "levers": {
+    "p_gain": 0.0469,
+    "cap": 24,
+    "l3_scale": 0.75,
+    "grid": [
+     1760
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 600.055,
+     "tpot_p50": 15.437,
+     "ttft_p50": 5.515,
+     "ttft_p90": 13.085,
+     "p_util": 0.94,
+     "per_card": 23.259,
+     "done_rate": 24.012,
+     "uncached": 5804.261,
+     "uncached_equivalent": 6129,
+     "ok": false
+    }
+   ],
+   "seconds": 17
+  },
+  {
+   "name": "存储 1.07，W 开",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.0714,
+    "grid": [
+     1760
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 615.921,
+    "tpot_p50": 15.112,
+    "ttft_p50": 4.68,
+    "ttft_p90": 11.208,
+    "p_util": 0.896,
+    "per_card": 23.525,
+    "done_rate": 24.641,
+    "uncached": 5394.072,
+    "uncached_equivalent": 5696,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 615.921,
+     "tpot_p50": 15.112,
+     "ttft_p50": 4.68,
+     "ttft_p90": 11.208,
+     "p_util": 0.896,
+     "per_card": 23.525,
+     "done_rate": 24.641,
+     "uncached": 5394.072,
+     "uncached_equivalent": 5696,
+     "ok": true
+    }
+   ],
+   "seconds": 16
+  }
+ ]
+}

@@ -27,8 +27,15 @@ def main():
     worst = (0.0, None, None)
     for lv in levels:
         a, b = meas[lv], mod[lv]
-        keys = [k for k in a if k != "level" and k in b
-                and isinstance(a[k], (int, float)) and isinstance(b[k], (int, float)) and a[k]]
+        keys = [
+            k
+            for k in a
+            if k != "level"
+            and k in b
+            and isinstance(a[k], (int, float))
+            and isinstance(b[k], (int, float))
+            and a[k]
+        ]
         parts = []
         for k in keys:
             d = (b[k] - a[k]) / a[k]

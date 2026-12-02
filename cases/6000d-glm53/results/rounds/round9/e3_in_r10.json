@@ -1,0 +1,168 @@
+{
+ "cfg": "configs/r8_15ms.json",
+ "kp": 6,
+ "acc": 4.2,
+ "gate": true,
+ "dataset": "/private/tmp/claude-501/-Users-yuanzhe-Desktop-codex-workspace-toklin/bd763a2a-bc7e-4039-8b2b-89a47c064e03/scratchpad/pin4/kt/weka_chains_ckpt8_hsplit_kt.json",
+ "cold_t": true,
+ "table": "/private/tmp/claude-501/-Users-yuanzhe-Desktop-codex-workspace-toklin/bd763a2a-bc7e-4039-8b2b-89a47c064e03/scratchpad/pin4/ptable_tck_prov.json",
+ "l3": {
+  "prefill_bytes": 0.0,
+  "cap_bytes": 11200000000000.0,
+  "high": 0.9,
+  "low": 0.856
+ },
+ "decode": {
+  "ranks": 16,
+  "gpus": 16,
+  "pool": 6529664,
+  "reserve": 8192,
+  "curve": [
+   [
+    1,
+    25.726
+   ],
+   [
+    2,
+    27.997
+   ],
+   [
+    3,
+    29.658
+   ],
+   [
+    4,
+    30.528
+   ],
+   [
+    5,
+    31.968
+   ],
+   [
+    6,
+    33.02
+   ],
+   [
+    8,
+    35.478
+   ],
+   [
+    10,
+    37.866
+   ],
+   [
+    12,
+    40.766
+   ],
+   [
+    14,
+    43.912
+   ],
+   [
+    15,
+    45.328
+   ],
+   [
+    16,
+    46.576
+   ],
+   [
+    20,
+    52.651
+   ],
+   [
+    22,
+    57.442
+   ],
+   [
+    24,
+    60.516
+   ],
+   [
+    26,
+    64.004
+   ],
+   [
+    28,
+    68.158
+   ]
+  ],
+  "alpha": [
+   [
+    3.0,
+    0.942
+   ],
+   [
+    6.0,
+    0.917
+   ],
+   [
+    15.0,
+    0.81
+   ],
+   [
+    22.0,
+    0.904
+   ]
+  ],
+  "cap": 24
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "alpha_range": [
+  [
+   "imbalance coefficient 0.83 (ndk16 uneven wave 1)",
+   0.83
+  ],
+  [
+   "imbalance coefficient 0.98 (ndk16 uneven wave 2)",
+   0.98
+  ]
+ ],
+ "l3_delay_tokens": 2000000,
+ "scan": [
+  1568,
+  1632,
+  32
+ ],
+ "force_lanes": 1600,
+ "extra_gaps": [
+  [
+   "store 2.4e12 bytes per node instead of 2.8e12",
+   {
+    "l3": {
+     "prefill_bytes": 0.0,
+     "cap_bytes": 9600000000000.0,
+     "high": 0.9,
+     "low": 0.856
+    }
+   }
+  ],
+  [
+   "state written 6M tokens late instead of 2M",
+   {
+    "l3_delay_tokens": 6000000
+   }
+  ],
+  [
+   "state written 1M tokens late instead of 2M",
+   {
+    "l3_delay_tokens": 1000000
+   }
+  ],
+  [
+   "uncached +17 % as in p15d1 (6,128-6,387 measured against 5,417 replayed), run as prefill table x0.86",
+   {
+    "p_scale": 0.86
+   }
+  ]
+ ],
+ "note": "E3 (asked by e2e 11-30): p15d's settings, lanes where the prefill load is <= 0.85 on both the method and the step x1.05 versions (scan 1,376-1,648 in out_scan.json). 1,600 lanes GIVEN."
+}

@@ -1,0 +1,1980 @@
+{
+ "registered_at": "2026-11-30 09:57",
+ "note": "E3 (asked by e2e 11-30): p15d's settings, lanes where the prefill load is <= 0.85 on both the method and the step x1.05 versions (scan 1,376-1,648 in out_scan.json). 1,600 lanes GIVEN.",
+ "model_code": {
+  "sizing.py": "f6d9a0c43c",
+  "replay_agentx.py": "31a4aa3622",
+  "replay_agentx.py from": "/Users/yuanzhe/toklin-work/pdsize_pin4/dly",
+  "pin4.py": "d83e50c5f5",
+  "r10.py": "3b58470320"
+ },
+ "inputs_md5": {
+  "config": "2894956fc9",
+  "prefill table": "13c33088cd"
+ },
+ "sla": {
+  "tpot_ms": 15,
+  "ttft_s": 20,
+  "tolerance": 0.05
+ },
+ "point": "6 PP4 + 1 x DEP16 (40 GPUs), 1600 lanes",
+ "pick_rule": "GIVEN lane count 1600 (not the rule's pick). Rule for reference: candidates = the last four scanned counts (step 32) before the first failure on the client's seed; pick = the largest candidate such that it and every candidate below it pass on seeds [1, 2, 3, 4, 5, 6, 7] too; first failing count on the client's seed: None",
+ "scored": "the client seed's value (decided before the run)",
+ "predicted_cards": {
+  "samples": 11504,
+  "below_cap_share": 0.7831189151599444,
+  "pool_use": 0.671401843197841,
+  "running": {
+   "mean": 21.164203755215578,
+   "p10": 18,
+   "p50": 22,
+   "p90": 24
+  },
+  "holding_kv": 25.71288247566064,
+  "tokens_per_holder": 170499.299299191,
+  "bands": {
+   "<= 16": {
+    "share": 0.04450625869262865,
+    "pool_use": 0.5549817149856408,
+    "not_decoding_yet": 7.7421875
+   },
+   "17-21": {
+    "share": 0.44993045897079276,
+    "pool_use": 0.6600416652136221,
+    "not_decoding_yet": 5.303516228748068
+   },
+   "22-23": {
+    "share": 0.28868219749652296,
+    "pool_use": 0.6861529761149312,
+    "not_decoding_yet": 3.7043059319482086
+   },
+   "at the cap": {
+    "share": 0.21688108484005564,
+    "pool_use": 0.699225039379525,
+    "not_decoding_yet": 3.561122244488978
+   }
+  }
+ },
+ "predicted_blocks": [
+  {
+   "started": 15276,
+   "uncached": 5190.8876669285155,
+   "l3_tokens": 4427.228070175439,
+   "l3_reads": 428,
+   "ttft_p50": 1.2525627635618548,
+   "ttft_p90": 5.110433595236827,
+   "no_first_token": 0,
+   "per_gpu": 550.7627916666667,
+   "rate": 24.761666666666667,
+   "p_tok_s": 21546.96888888889
+  },
+  {
+   "started": 15351,
+   "uncached": 5385.418018370139,
+   "l3_tokens": 2429.2066966321413,
+   "l3_reads": 239,
+   "ttft_p50": 1.4284656553127206,
+   "ttft_p90": 5.136057054253342,
+   "no_first_token": 0,
+   "per_gpu": 648.8334166666666,
+   "rate": 25.555,
+   "p_tok_s": 22357.564444444444
+  },
+  {
+   "started": 15062,
+   "uncached": 5599.124684636834,
+   "l3_tokens": 2334.2536183773736,
+   "l3_reads": 215,
+   "ttft_p50": 1.8874990756453371,
+   "ttft_p90": 9.899726923070375,
+   "no_first_token": 0,
+   "per_gpu": 629.64275,
+   "rate": 25.1,
+   "p_tok_s": 23621.902222222223
+  },
+  {
+   "started": 14575,
+   "uncached": 5337.35409948542,
+   "l3_tokens": 2223.344631217839,
+   "l3_reads": 235,
+   "ttft_p50": 1.320752750115389,
+   "ttft_p90": 5.447700076564615,
+   "no_first_token": 0,
+   "per_gpu": 628.1380833333334,
+   "rate": 24.413333333333334,
+   "p_tok_s": 21791.893333333333
+  },
+  {
+   "started": 14112,
+   "uncached": 5165.306122448979,
+   "l3_tokens": 2878.6938775510203,
+   "l3_reads": 254,
+   "ttft_p50": 1.2578115026162777,
+   "ttft_p90": 5.337608783782343,
+   "no_first_token": 0,
+   "per_gpu": 609.0349166666667,
+   "rate": 23.505,
+   "p_tok_s": 20732.071111111112
+  },
+  {
+   "started": 13445,
+   "uncached": 4862.619561175158,
+   "l3_tokens": 2622.681442915582,
+   "l3_reads": 227,
+   "ttft_p50": 1.2154616855286804,
+   "ttft_p90": 4.277459594613902,
+   "no_first_token": 0,
+   "per_gpu": 604.2522083333333,
+   "rate": 22.625,
+   "p_tok_s": 18512.71111111111
+  }
+ ],
+ "store_first_removal_min": {
+  "any": [
+   null
+  ],
+  "own": [
+   null
+  ]
+ },
+ "predicted": {
+  "per_gpu": 608.4,
+  "tpot_ms": 13.95,
+  "ttft_s": 5.76
+ },
+ "predicted_extra": {
+  "l3_tokens": 2834.5696,
+  "per_gpu": 608.3638,
+  "tpot_p50": 13.947,
+  "tpot_p90": 14.2478,
+  "ttft_p50": 1.3345,
+  "ttft_p90": 5.7591,
+  "ttft_mean": 2.9985,
+  "done_rate": 24.1266,
+  "per_card": 21.1458,
+  "p_util": 0.8486,
+  "uncached": 5266.0157,
+  "hit": 0.9594,
+  "kv_peak": 1.0,
+  "kv_wait_share": 0.0069,
+  "slot_wait_share": 0.1279,
+  "busiest_p99": 24,
+  "beyond_curve_share": 0.0,
+  "out_tok_s": 24334.5538,
+  "osl": 1008.6173,
+  "isl": 129584.7743,
+  "store_own_removal_min": [
+   null
+  ],
+  "block_ttft_p90": [
+   5.1,
+   5.1,
+   9.9,
+   5.4,
+   5.3,
+   4.3
+  ]
+ },
+ "limited_by": "not reached on the grid",
+ "seeds": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   20260707
+  ],
+  "per_gpu": {
+   "min": 604.9,
+   "median": 609.1,
+   "max": 616.2
+  },
+  "tpot_ms": {
+   "min": 13.8,
+   "median": 13.95,
+   "max": 14.07
+  },
+  "ttft_p90_s": {
+   "min": 5.38,
+   "median": 5.72,
+   "max": 6.12
+  },
+  "passing": 8
+ },
+ "ranges": {
+  "per_gpu": [
+   601.683,
+   616.231
+  ],
+  "tpot_ms": [
+   13.725,
+   14.106
+  ],
+  "ttft_p90_s": [
+   5.379,
+   7.922
+  ],
+  "request_rate": [
+   23.743,
+   24.483
+  ],
+  "hit_rate": [
+   0.959,
+   0.962
+  ]
+ },
+ "ranges_from": [
+  {
+   "name": "prefill table x0.94",
+   "l3_tokens": 2917.7004,
+   "per_gpu": 601.6834,
+   "tpot_p50": 13.7647,
+   "tpot_p90": 14.2108,
+   "ttft_p50": 1.4483,
+   "ttft_p90": 7.922,
+   "ttft_mean": 3.8834,
+   "done_rate": 23.8761,
+   "per_card": 20.7299,
+   "p_util": 0.8998,
+   "uncached": 5303.7978,
+   "hit": 0.959,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0083,
+   "slot_wait_share": 0.1076,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24067.3365,
+   "osl": 1008.0096,
+   "isl": 129359.4203,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    5.2,
+    6.4,
+    18.4,
+    7.6,
+    6.4,
+    4.7
+   ]
+  },
+  {
+   "name": "prefill table x1.01",
+   "l3_tokens": 2789.6477,
+   "per_gpu": 607.5076,
+   "tpot_p50": 13.9344,
+   "tpot_p90": 14.252,
+   "ttft_p50": 1.3431,
+   "ttft_p90": 5.964,
+   "ttft_mean": 3.1123,
+   "done_rate": 24.0929,
+   "per_card": 21.0792,
+   "p_util": 0.8427,
+   "uncached": 5289.4943,
+   "hit": 0.9592,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0058,
+   "slot_wait_share": 0.1286,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24300.3044,
+   "osl": 1008.6103,
+   "isl": 129560.4578,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.6,
+    5.8,
+    10.1,
+    5.7,
+    5.6,
+    4.4
+   ]
+  },
+  {
+   "name": "decode curve x0.99",
+   "l3_tokens": 2866.1281,
+   "per_gpu": 611.1586,
+   "tpot_p50": 13.7255,
+   "tpot_p90": 14.0833,
+   "ttft_p50": 1.3359,
+   "ttft_p90": 5.817,
+   "ttft_mean": 3.0277,
+   "done_rate": 24.2113,
+   "per_card": 20.9029,
+   "p_util": 0.8534,
+   "uncached": 5277.6377,
+   "hit": 0.9593,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.005,
+   "slot_wait_share": 0.1092,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24446.3451,
+   "osl": 1009.7096,
+   "isl": 129630.4146,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.7,
+    5.5,
+    9.1,
+    5.4,
+    5.9,
+    4.0
+   ]
+  },
+  {
+   "name": "decode curve x1.01",
+   "l3_tokens": 2894.2199,
+   "per_gpu": 604.2624,
+   "tpot_p50": 14.1062,
+   "tpot_p90": 14.3899,
+   "ttft_p50": 1.3706,
+   "ttft_p90": 6.1643,
+   "ttft_mean": 3.1924,
+   "done_rate": 23.9343,
+   "per_card": 21.2605,
+   "p_util": 0.8418,
+   "uncached": 5266.1183,
+   "hit": 0.9594,
+   "kv_peak": 0.9999,
+   "kv_wait_share": 0.005,
+   "slot_wait_share": 0.144,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24170.4964,
+   "osl": 1009.8668,
+   "isl": 129640.7558,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.6,
+    8.2,
+    10.1,
+    5.7,
+    5.3,
+    4.1
+   ]
+  },
+  {
+   "name": "imbalance coefficient 0.83 (ndk16 uneven wave 1)",
+   "l3_tokens": 2855.6406,
+   "per_gpu": 608.1405,
+   "tpot_p50": 13.8396,
+   "tpot_p90": 14.218,
+   "ttft_p50": 1.3513,
+   "ttft_p90": 6.2582,
+   "ttft_mean": 3.1414,
+   "done_rate": 24.1036,
+   "per_card": 21.0401,
+   "p_util": 0.8518,
+   "uncached": 5290.7903,
+   "hit": 0.9592,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0064,
+   "slot_wait_share": 0.1198,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24325.6184,
+   "osl": 1009.2122,
+   "isl": 129587.6003,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.8,
+    5.8,
+    11.1,
+    5.8,
+    5.7,
+    4.3
+   ]
+  },
+  {
+   "name": "imbalance coefficient 0.98 (ndk16 uneven wave 2)",
+   "l3_tokens": 2816.1809,
+   "per_gpu": 607.2979,
+   "tpot_p50": 14.0309,
+   "tpot_p90": 14.285,
+   "ttft_p50": 1.3559,
+   "ttft_p90": 5.7336,
+   "ttft_mean": 3.0037,
+   "done_rate": 24.0805,
+   "per_card": 21.2374,
+   "p_util": 0.8499,
+   "uncached": 5284.2231,
+   "hit": 0.9592,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0044,
+   "slot_wait_share": 0.1429,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24291.9168,
+   "osl": 1008.7798,
+   "isl": 129527.602,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.9,
+    5.8,
+    8.2,
+    5.4,
+    5.2,
+    4.6
+   ]
+  }
+ ],
+ "known_gaps_not_in_ranges": [
+  {
+   "name": "KNOWN GAP = what I expect to be measured: decode step x1.05 (p15r1: 1.048; p15a672: 1.058; round 8: 1.05-1.065)",
+   "l3_tokens": 2828.0966,
+   "per_gpu": 592.2196,
+   "tpot_p50": 14.8739,
+   "tpot_p90": 15.049,
+   "ttft_p50": 1.5326,
+   "ttft_p90": 6.5602,
+   "ttft_mean": 3.3589,
+   "done_rate": 23.5937,
+   "per_card": 22.0676,
+   "p_util": 0.8362,
+   "uncached": 5304.9836,
+   "hit": 0.9589,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.012,
+   "slot_wait_share": 0.2704,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23688.7846,
+   "osl": 1004.0309,
+   "isl": 128999.5634,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    5.0,
+    7.1,
+    11.0,
+    6.5,
+    5.8,
+    4.7
+   ]
+  },
+  {
+   "name": "decode step x1.05 and prefill ceiling x0.92 (p15a672's saturated minutes: 21-23k uncached tok/s per engine; NOT seen in p15r1 at load 0.80)",
+   "l3_tokens": 2890.9737,
+   "per_gpu": 586.7292,
+   "tpot_p50": 14.7977,
+   "tpot_p90": 15.0428,
+   "ttft_p50": 1.7342,
+   "ttft_p90": 8.2883,
+   "ttft_mean": 4.0512,
+   "done_rate": 23.3734,
+   "per_card": 21.7302,
+   "p_util": 0.9031,
+   "uncached": 5319.9913,
+   "hit": 0.9587,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0148,
+   "slot_wait_share": 0.2441,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23469.169,
+   "osl": 1004.0994,
+   "isl": 128867.0429,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    5.4,
+    6.8,
+    16.0,
+    7.3,
+    9.2,
+    4.9
+   ]
+  },
+  {
+   "name": "decode step x1.05 and uncached tokens -4 % (p15r1: 5,902 against 6,135-6,178), run as prefill table x1.04",
+   "l3_tokens": 2840.9998,
+   "per_gpu": 595.049,
+   "tpot_p50": 14.9135,
+   "tpot_p90": 15.0765,
+   "ttft_p50": 1.5322,
+   "ttft_p90": 5.9228,
+   "ttft_mean": 2.9985,
+   "done_rate": 23.6951,
+   "per_card": 22.2246,
+   "p_util": 0.8008,
+   "uncached": 5261.6233,
+   "hit": 0.9593,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0111,
+   "slot_wait_share": 0.3159,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23801.9585,
+   "osl": 1004.5116,
+   "isl": 129203.0725,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    5.0,
+    6.3,
+    7.7,
+    5.7,
+    5.1,
+    4.3
+   ]
+  },
+  {
+   "name": "decode step x1.05, WITHOUT the delayed state write (today's store rule)",
+   "l3_tokens": 2465.2462,
+   "per_gpu": 586.6469,
+   "tpot_p50": 14.8551,
+   "tpot_p90": 15.0733,
+   "ttft_p50": 1.7575,
+   "ttft_p90": 8.0469,
+   "ttft_mean": 3.9257,
+   "done_rate": 23.3547,
+   "per_card": 21.6021,
+   "p_util": 0.9021,
+   "uncached": 5780.8353,
+   "hit": 0.955,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0216,
+   "slot_wait_share": 0.2831,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23465.8745,
+   "osl": 1004.7615,
+   "isl": 128557.5189,
+   "store_own_removal_min": [
+    30.2
+   ],
+   "block_ttft_p90": [
+    5.0,
+    6.0,
+    7.7,
+    7.2,
+    12.9,
+    11.7
+   ]
+  },
+  {
+   "name": "decode step x1.05, the store gives nothing back",
+   "l3_tokens": 0.0,
+   "per_gpu": 379.9331,
+   "tpot_p50": 11.1763,
+   "tpot_p90": 12.5013,
+   "ttft_p50": 17.5382,
+   "ttft_p90": 99.0635,
+   "ttft_mean": 37.5007,
+   "done_rate": 14.872,
+   "per_card": 10.6577,
+   "p_util": 1.0061,
+   "uncached": 10021.9663,
+   "hit": 0.9213,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.6811,
+   "slot_wait_share": 0.0044,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 15197.3234,
+   "osl": 1021.8764,
+   "isl": 127391.5145,
+   "store_own_removal_min": [],
+   "block_ttft_p90": [
+    66.9,
+    79.2,
+    83.7,
+    109.3,
+    146.2,
+    189.6
+   ]
+  },
+  {
+   "name": "decode step x1.05, store 2.4e12 bytes per node instead of 2.8e12",
+   "l3_tokens": 2820.1935,
+   "per_gpu": 592.4519,
+   "tpot_p50": 14.8725,
+   "tpot_p90": 15.049,
+   "ttft_p50": 1.5366,
+   "ttft_p90": 6.5793,
+   "ttft_mean": 3.3612,
+   "done_rate": 23.5967,
+   "per_card": 22.0694,
+   "p_util": 0.8378,
+   "uncached": 5314.6146,
+   "hit": 0.9588,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0119,
+   "slot_wait_share": 0.2701,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23698.0772,
+   "osl": 1004.2961,
+   "isl": 128979.5225,
+   "store_own_removal_min": [
+    56.7
+   ],
+   "block_ttft_p90": [
+    5.0,
+    7.1,
+    11.0,
+    6.5,
+    5.8,
+    4.8
+   ]
+  },
+  {
+   "name": "decode step x1.05, state written 6M tokens late instead of 2M",
+   "l3_tokens": 2720.4085,
+   "per_gpu": 592.4715,
+   "tpot_p50": 14.8809,
+   "tpot_p90": 15.0527,
+   "ttft_p50": 1.5959,
+   "ttft_p90": 6.657,
+   "ttft_mean": 3.3829,
+   "done_rate": 23.578,
+   "per_card": 22.0613,
+   "p_util": 0.8587,
+   "uncached": 5451.8856,
+   "hit": 0.9577,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.014,
+   "slot_wait_share": 0.2846,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23698.8604,
+   "osl": 1005.125,
+   "isl": 128974.3119,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    5.3,
+    7.1,
+    9.3,
+    6.5,
+    6.0,
+    4.8
+   ]
+  },
+  {
+   "name": "decode step x1.05, state written 1M tokens late instead of 2M",
+   "l3_tokens": 3030.8986,
+   "per_gpu": 594.9669,
+   "tpot_p50": 14.9191,
+   "tpot_p90": 15.0697,
+   "ttft_p50": 1.5614,
+   "ttft_p90": 6.0329,
+   "ttft_mean": 3.0796,
+   "done_rate": 23.6849,
+   "per_card": 22.2064,
+   "p_util": 0.8237,
+   "uncached": 5205.8644,
+   "hit": 0.9597,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0096,
+   "slot_wait_share": 0.3109,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23798.6742,
+   "osl": 1004.8041,
+   "isl": 129090.3338,
+   "store_own_removal_min": [
+    56.0
+   ],
+   "block_ttft_p90": [
+    5.2,
+    6.3,
+    7.6,
+    6.0,
+    5.4,
+    4.5
+   ]
+  },
+  {
+   "name": "decode step x1.05, uncached +17 % as in p15d1 (6,128-6,387 measured against 5,417 replayed), run as prefill table x0.86",
+   "l3_tokens": 2995.1082,
+   "per_gpu": 571.7707,
+   "tpot_p50": 14.3938,
+   "tpot_p90": 14.9316,
+   "ttft_p50": 1.9714,
+   "ttft_p90": 14.8812,
+   "ttft_mean": 6.1994,
+   "done_rate": 22.7857,
+   "per_card": 20.6674,
+   "p_util": 0.9446,
+   "uncached": 5336.4045,
+   "hit": 0.9584,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.034,
+   "slot_wait_share": 0.1491,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 22870.8288,
+   "osl": 1003.7354,
+   "isl": 128208.826,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    6.2,
+    11.7,
+    31.0,
+    25.1,
+    12.2,
+    6.4
+   ]
+  }
+ ],
+ "scan": [
+  {
+   "lanes": 1568,
+   "passes": true,
+   "l3_tokens": 2766.8681,
+   "per_gpu": 598.8156,
+   "tpot_p50": 13.5584,
+   "tpot_p90": 14.1769,
+   "ttft_p50": 1.2715,
+   "ttft_p90": 5.2407,
+   "ttft_mean": 2.7801,
+   "done_rate": 23.6684,
+   "per_card": 20.306,
+   "p_util": 0.8391,
+   "uncached": 5307.8871,
+   "hit": 0.9592,
+   "kv_peak": 0.9999,
+   "kv_wait_share": 0.0017,
+   "slot_wait_share": 0.0652,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 23952.6239,
+   "osl": 1012.0083,
+   "isl": 129961.8121,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.5,
+    5.5,
+    6.3,
+    5.8,
+    5.0,
+    4.3
+   ]
+  },
+  {
+   "lanes": 1600,
+   "passes": true,
+   "l3_tokens": 2834.5696,
+   "per_gpu": 608.3638,
+   "tpot_p50": 13.947,
+   "tpot_p90": 14.2478,
+   "ttft_p50": 1.3345,
+   "ttft_p90": 5.7591,
+   "ttft_mean": 2.9985,
+   "done_rate": 24.1266,
+   "per_card": 21.1458,
+   "p_util": 0.8486,
+   "uncached": 5266.0157,
+   "hit": 0.9594,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0069,
+   "slot_wait_share": 0.1279,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24334.5538,
+   "osl": 1008.6173,
+   "isl": 129584.7743,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    5.1,
+    5.1,
+    9.9,
+    5.4,
+    5.3,
+    4.3
+   ]
+  },
+  {
+   "lanes": 1632,
+   "passes": true,
+   "l3_tokens": 3043.9383,
+   "per_gpu": 613.6873,
+   "tpot_p50": 14.0529,
+   "tpot_p90": 14.3126,
+   "ttft_p50": 1.4901,
+   "ttft_p90": 6.7469,
+   "ttft_mean": 3.4333,
+   "done_rate": 24.2321,
+   "per_card": 21.5561,
+   "p_util": 0.8669,
+   "uncached": 5356.894,
+   "hit": 0.9589,
+   "kv_peak": 1.0,
+   "kv_wait_share": 0.0125,
+   "slot_wait_share": 0.2105,
+   "busiest_p99": 24,
+   "beyond_curve_share": 0.0,
+   "out_tok_s": 24547.4915,
+   "osl": 1013.0137,
+   "isl": 130387.1444,
+   "store_own_removal_min": [
+    null
+   ],
+   "block_ttft_p90": [
+    4.9,
+    6.1,
+    10.7,
+    7.3,
+    6.7,
+    4.9
+   ]
+  }
+ ],
+ "seeds_at_candidates": {
+  "1568": {
+   "1": {
+    "passes": true,
+    "l3_tokens": 2562.5498,
+    "per_gpu": 596.6698,
+    "tpot_p50": 13.295,
+    "tpot_p90": 14.2174,
+    "ttft_p50": 1.2619,
+    "ttft_p90": 5.0156,
+    "ttft_mean": 2.6489,
+    "done_rate": 23.2245,
+    "per_card": 20.0182,
+    "p_util": 0.8172,
+    "uncached": 5268.0667,
+    "hit": 0.9601,
+    "kv_peak": 0.9998,
+    "kv_wait_share": 0.0013,
+    "slot_wait_share": 0.0737,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 23866.7926,
+    "osl": 1027.658,
+    "isl": 131984.7274,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.6,
+     5.4,
+     5.3,
+     5.6,
+     4.8,
+     4.4
+    ]
+   },
+   "2": {
+    "passes": true,
+    "l3_tokens": 2593.364,
+    "per_gpu": 603.2308,
+    "tpot_p50": 13.7881,
+    "tpot_p90": 14.2531,
+    "ttft_p50": 1.2935,
+    "ttft_p90": 5.0716,
+    "ttft_mean": 2.7084,
+    "done_rate": 24.0824,
+    "per_card": 20.5605,
+    "p_util": 0.8334,
+    "uncached": 5181.5724,
+    "hit": 0.9601,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0014,
+    "slot_wait_share": 0.113,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24129.233,
+    "osl": 1001.944,
+    "isl": 129973.6427,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.9,
+     5.0,
+     5.7,
+     5.5,
+     4.8,
+     4.3
+    ]
+   },
+   "3": {
+    "passes": true,
+    "l3_tokens": 2735.2848,
+    "per_gpu": 598.9139,
+    "tpot_p50": 13.5492,
+    "tpot_p90": 14.1796,
+    "ttft_p50": 1.2624,
+    "ttft_p90": 5.3193,
+    "ttft_mean": 2.7869,
+    "done_rate": 23.6008,
+    "per_card": 20.3502,
+    "p_util": 0.8349,
+    "uncached": 5295.8428,
+    "hit": 0.9606,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0069,
+    "slot_wait_share": 0.0646,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 23956.5547,
+    "osl": 1015.0728,
+    "isl": 134338.724,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.5,
+     5.8,
+     5.8,
+     5.5,
+     6.4,
+     4.4
+    ]
+   },
+   "4": {
+    "passes": true,
+    "l3_tokens": 2459.5615,
+    "per_gpu": 599.0627,
+    "tpot_p50": 13.5459,
+    "tpot_p90": 14.1693,
+    "ttft_p50": 1.281,
+    "ttft_p90": 5.7208,
+    "ttft_mean": 2.9437,
+    "done_rate": 23.3734,
+    "per_card": 20.3898,
+    "p_util": 0.8364,
+    "uncached": 5356.3246,
+    "hit": 0.9598,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0033,
+    "slot_wait_share": 0.059,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 23962.5093,
+    "osl": 1025.2064,
+    "isl": 133269.2394,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.8,
+     6.9,
+     8.6,
+     5.0,
+     5.5,
+     4.5
+    ]
+   },
+   "5": {
+    "passes": true,
+    "l3_tokens": 2842.3259,
+    "per_gpu": 594.0238,
+    "tpot_p50": 13.1881,
+    "tpot_p90": 14.2174,
+    "ttft_p50": 1.265,
+    "ttft_p90": 5.1715,
+    "ttft_mean": 2.7202,
+    "done_rate": 23.6484,
+    "per_card": 19.8678,
+    "p_util": 0.8316,
+    "uncached": 5264.4051,
+    "hit": 0.9599,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0022,
+    "slot_wait_share": 0.0754,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 23760.9536,
+    "osl": 1004.7615,
+    "isl": 131156.3274,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.7,
+     6.0,
+     5.4,
+     4.9,
+     5.3,
+     4.5
+    ]
+   },
+   "6": {
+    "passes": true,
+    "l3_tokens": 2776.3794,
+    "per_gpu": 606.4756,
+    "tpot_p50": 13.7131,
+    "tpot_p90": 14.3088,
+    "ttft_p50": 1.3253,
+    "ttft_p90": 5.3575,
+    "ttft_mean": 2.7972,
+    "done_rate": 23.6838,
+    "per_card": 20.7804,
+    "p_util": 0.8229,
+    "uncached": 5203.1228,
+    "hit": 0.9616,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0043,
+    "slot_wait_share": 0.1367,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24259.0242,
+    "osl": 1024.288,
+    "isl": 135459.9822,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.5,
+     5.8,
+     6.0,
+     5.4,
+     5.1,
+     4.0
+    ]
+   },
+   "7": {
+    "passes": true,
+    "l3_tokens": 2499.04,
+    "per_gpu": 601.8422,
+    "tpot_p50": 13.5329,
+    "tpot_p90": 14.2644,
+    "ttft_p50": 1.2678,
+    "ttft_p90": 4.9094,
+    "ttft_mean": 2.5959,
+    "done_rate": 23.5654,
+    "per_card": 20.4346,
+    "p_util": 0.8071,
+    "uncached": 5128.3127,
+    "hit": 0.9611,
+    "kv_peak": 0.9999,
+    "kv_wait_share": 0.0029,
+    "slot_wait_share": 0.0959,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24073.6874,
+    "osl": 1021.5699,
+    "isl": 131909.2936,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.9,
+     5.2,
+     5.2,
+     5.3,
+     4.5,
+     4.1
+    ]
+   },
+   "20260707": {
+    "passes": true,
+    "l3_tokens": 2766.8681,
+    "per_gpu": 598.8156,
+    "tpot_p50": 13.5584,
+    "tpot_p90": 14.1769,
+    "ttft_p50": 1.2715,
+    "ttft_p90": 5.2407,
+    "ttft_mean": 2.7801,
+    "done_rate": 23.6684,
+    "per_card": 20.306,
+    "p_util": 0.8391,
+    "uncached": 5307.8871,
+    "hit": 0.9592,
+    "kv_peak": 0.9999,
+    "kv_wait_share": 0.0017,
+    "slot_wait_share": 0.0652,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 23952.6239,
+    "osl": 1012.0083,
+    "isl": 129961.8121,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.5,
+     5.5,
+     6.3,
+     5.8,
+     5.0,
+     4.3
+    ]
+   }
+  },
+  "1600": {
+   "1": {
+    "passes": true,
+    "l3_tokens": 2695.0066,
+    "per_gpu": 608.6058,
+    "tpot_p50": 13.8142,
+    "tpot_p90": 14.3103,
+    "ttft_p50": 1.3389,
+    "ttft_p90": 5.3788,
+    "ttft_mean": 2.8086,
+    "done_rate": 23.7431,
+    "per_card": 20.9253,
+    "p_util": 0.8339,
+    "uncached": 5259.166,
+    "hit": 0.9601,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0047,
+    "slot_wait_share": 0.1544,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24344.2335,
+    "osl": 1025.3169,
+    "isl": 131763.6904,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.7,
+     6.8,
+     5.5,
+     5.5,
+     5.0,
+     4.4
+    ]
+   },
+   "2": {
+    "passes": true,
+    "l3_tokens": 2769.5769,
+    "per_gpu": 612.4922,
+    "tpot_p50": 14.0133,
+    "tpot_p90": 14.3262,
+    "ttft_p50": 1.3956,
+    "ttft_p90": 5.5871,
+    "ttft_mean": 2.971,
+    "done_rate": 24.4827,
+    "per_card": 21.3223,
+    "p_util": 0.8472,
+    "uncached": 5181.5665,
+    "hit": 0.96,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0045,
+    "slot_wait_share": 0.1918,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24499.6887,
+    "osl": 1000.6942,
+    "isl": 129637.1942,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.5,
+     6.0,
+     6.4,
+     5.5,
+     5.5,
+     4.3
+    ]
+   },
+   "3": {
+    "passes": true,
+    "l3_tokens": 2806.632,
+    "per_gpu": 607.5114,
+    "tpot_p50": 13.9437,
+    "tpot_p90": 14.2791,
+    "ttft_p50": 1.354,
+    "ttft_p90": 5.76,
+    "ttft_mean": 2.987,
+    "done_rate": 24.0055,
+    "per_card": 21.1112,
+    "p_util": 0.8463,
+    "uncached": 5277.485,
+    "hit": 0.9607,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0127,
+    "slot_wait_share": 0.1453,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24300.4563,
+    "osl": 1012.2873,
+    "isl": 134226.0171,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.9,
+     6.0,
+     5.6,
+     5.8,
+     7.4,
+     5.0
+    ]
+   },
+   "4": {
+    "passes": true,
+    "l3_tokens": 2684.2468,
+    "per_gpu": 609.6221,
+    "tpot_p50": 13.9508,
+    "tpot_p90": 14.2492,
+    "ttft_p50": 1.3548,
+    "ttft_p90": 5.9452,
+    "ttft_mean": 3.0857,
+    "done_rate": 23.7945,
+    "per_card": 21.2072,
+    "p_util": 0.8451,
+    "uncached": 5316.5509,
+    "hit": 0.9601,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0069,
+    "slot_wait_share": 0.1356,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24384.8843,
+    "osl": 1024.8116,
+    "isl": 133265.5735,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.8,
+     6.9,
+     9.4,
+     5.6,
+     5.6,
+     4.5
+    ]
+   },
+   "5": {
+    "passes": true,
+    "l3_tokens": 2911.2111,
+    "per_gpu": 604.9438,
+    "tpot_p50": 13.8006,
+    "tpot_p90": 14.2974,
+    "ttft_p50": 1.355,
+    "ttft_p90": 5.6726,
+    "ttft_mean": 2.9949,
+    "done_rate": 24.0995,
+    "per_card": 20.8325,
+    "p_util": 0.8477,
+    "uncached": 5267.0808,
+    "hit": 0.9597,
+    "kv_peak": 0.9999,
+    "kv_wait_share": 0.0039,
+    "slot_wait_share": 0.1469,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24197.7511,
+    "osl": 1004.079,
+    "isl": 130783.5412,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.5,
+     6.9,
+     5.8,
+     5.0,
+     5.6,
+     4.8
+    ]
+   },
+   "6": {
+    "passes": true,
+    "l3_tokens": 2858.6284,
+    "per_gpu": 616.2315,
+    "tpot_p50": 14.0744,
+    "tpot_p90": 14.3538,
+    "ttft_p50": 1.47,
+    "ttft_p90": 6.1232,
+    "ttft_mean": 3.1338,
+    "done_rate": 24.1437,
+    "per_card": 21.5931,
+    "p_util": 0.8408,
+    "uncached": 5213.137,
+    "hit": 0.9615,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0136,
+    "slot_wait_share": 0.2339,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24649.2588,
+    "osl": 1020.9404,
+    "isl": 135508.7643,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     6.9,
+     7.4,
+     5.7,
+     5.7,
+     5.8,
+     4.2
+    ]
+   },
+   "7": {
+    "passes": true,
+    "l3_tokens": 2583.0149,
+    "per_gpu": 612.1284,
+    "tpot_p50": 14.0251,
+    "tpot_p90": 14.3267,
+    "ttft_p50": 1.3733,
+    "ttft_p90": 5.4442,
+    "ttft_mean": 2.8506,
+    "done_rate": 24.0198,
+    "per_card": 21.3811,
+    "p_util": 0.8238,
+    "uncached": 5133.7809,
+    "hit": 0.961,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0078,
+    "slot_wait_share": 0.184,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24485.136,
+    "osl": 1019.3739,
+    "isl": 131766.7214,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.6,
+     6.4,
+     6.4,
+     5.6,
+     4.8,
+     4.3
+    ]
+   },
+   "20260707": {
+    "passes": true,
+    "l3_tokens": 2834.5696,
+    "per_gpu": 608.3638,
+    "tpot_p50": 13.947,
+    "tpot_p90": 14.2478,
+    "ttft_p50": 1.3345,
+    "ttft_p90": 5.7591,
+    "ttft_mean": 2.9985,
+    "done_rate": 24.1266,
+    "per_card": 21.1458,
+    "p_util": 0.8486,
+    "uncached": 5266.0157,
+    "hit": 0.9594,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0069,
+    "slot_wait_share": 0.1279,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24334.5538,
+    "osl": 1008.6173,
+    "isl": 129584.7743,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.1,
+     5.1,
+     9.9,
+     5.4,
+     5.3,
+     4.3
+    ]
+   }
+  },
+  "1632": {
+   "1": {
+    "passes": true,
+    "l3_tokens": 2753.991,
+    "per_gpu": 613.9341,
+    "tpot_p50": 14.075,
+    "tpot_p90": 14.3249,
+    "ttft_p50": 1.4628,
+    "ttft_p90": 6.2068,
+    "ttft_mean": 3.2452,
+    "done_rate": 23.9396,
+    "per_card": 21.4372,
+    "p_util": 0.8466,
+    "uncached": 5295.0386,
+    "hit": 0.9598,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0093,
+    "slot_wait_share": 0.2187,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24557.3624,
+    "osl": 1025.8067,
+    "isl": 131635.4637,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.0,
+     9.9,
+     6.2,
+     6.4,
+     5.2,
+     4.3
+    ]
+   },
+   "2": {
+    "passes": true,
+    "l3_tokens": 2782.0352,
+    "per_gpu": 620.2701,
+    "tpot_p50": 14.158,
+    "tpot_p90": 14.3557,
+    "ttft_p50": 1.5739,
+    "ttft_p90": 6.0847,
+    "ttft_mean": 3.2273,
+    "done_rate": 24.7341,
+    "per_card": 21.8244,
+    "p_util": 0.862,
+    "uncached": 5218.5584,
+    "hit": 0.9596,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0116,
+    "slot_wait_share": 0.287,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24810.8036,
+    "osl": 1003.1025,
+    "isl": 129292.178,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     6.1,
+     6.5,
+     7.0,
+     5.8,
+     6.0,
+     4.6
+    ]
+   },
+   "3": {
+    "passes": true,
+    "l3_tokens": 2987.0949,
+    "per_gpu": 616.7919,
+    "tpot_p50": 14.1443,
+    "tpot_p90": 14.3353,
+    "ttft_p50": 1.4925,
+    "ttft_p90": 6.1488,
+    "ttft_mean": 3.1733,
+    "done_rate": 24.2777,
+    "per_card": 21.7041,
+    "p_util": 0.8596,
+    "uncached": 5301.1076,
+    "hit": 0.9604,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0196,
+    "slot_wait_share": 0.2374,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24671.6764,
+    "osl": 1016.2259,
+    "isl": 133836.2349,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.1,
+     7.1,
+     6.3,
+     5.9,
+     7.3,
+     5.2
+    ]
+   },
+   "4": {
+    "passes": true,
+    "l3_tokens": 2722.7665,
+    "per_gpu": 616.5293,
+    "tpot_p50": 14.1118,
+    "tpot_p90": 14.2992,
+    "ttft_p50": 1.4507,
+    "ttft_p90": 6.1655,
+    "ttft_mean": 3.2634,
+    "done_rate": 23.9687,
+    "per_card": 21.6776,
+    "p_util": 0.8596,
+    "uncached": 5370.2991,
+    "hit": 0.9596,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0099,
+    "slot_wait_share": 0.2048,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24661.1739,
+    "osl": 1028.8916,
+    "isl": 132938.2051,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.7,
+     10.2,
+     7.4,
+     6.0,
+     5.5,
+     4.7
+    ]
+   },
+   "5": {
+    "passes": true,
+    "l3_tokens": 3055.3425,
+    "per_gpu": 611.7901,
+    "tpot_p50": 14.0187,
+    "tpot_p90": 14.3378,
+    "ttft_p50": 1.4227,
+    "ttft_p90": 6.0271,
+    "ttft_mean": 3.1188,
+    "done_rate": 24.2863,
+    "per_card": 21.2998,
+    "p_util": 0.8485,
+    "uncached": 5231.02,
+    "hit": 0.9601,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0078,
+    "slot_wait_share": 0.2008,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24471.6025,
+    "osl": 1007.6314,
+    "isl": 131160.514,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.8,
+     8.6,
+     6.7,
+     5.2,
+     5.7,
+     4.6
+    ]
+   },
+   "6": {
+    "passes": true,
+    "l3_tokens": 2967.6232,
+    "per_gpu": 621.6514,
+    "tpot_p50": 14.1824,
+    "tpot_p90": 14.3608,
+    "ttft_p50": 1.6445,
+    "ttft_p90": 6.5532,
+    "ttft_mean": 3.3815,
+    "done_rate": 24.35,
+    "per_card": 22.0438,
+    "p_util": 0.8527,
+    "uncached": 5242.9406,
+    "hit": 0.9612,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0186,
+    "slot_wait_share": 0.2973,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24866.0563,
+    "osl": 1021.1933,
+    "isl": 135042.4154,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     6.9,
+     8.6,
+     6.7,
+     5.5,
+     5.8,
+     4.8
+    ]
+   },
+   "7": {
+    "passes": true,
+    "l3_tokens": 2672.1874,
+    "per_gpu": 619.4325,
+    "tpot_p50": 14.1666,
+    "tpot_p90": 14.3613,
+    "ttft_p50": 1.5166,
+    "ttft_p90": 5.7682,
+    "ttft_mean": 3.0598,
+    "done_rate": 24.2445,
+    "per_card": 21.824,
+    "p_util": 0.8349,
+    "uncached": 5156.0002,
+    "hit": 0.9608,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0102,
+    "slot_wait_share": 0.2731,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24777.3008,
+    "osl": 1021.9759,
+    "isl": 131493.0708,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     5.1,
+     6.6,
+     6.5,
+     6.8,
+     4.7,
+     4.2
+    ]
+   },
+   "20260707": {
+    "passes": true,
+    "l3_tokens": 3043.9383,
+    "per_gpu": 613.6873,
+    "tpot_p50": 14.0529,
+    "tpot_p90": 14.3126,
+    "ttft_p50": 1.4901,
+    "ttft_p90": 6.7469,
+    "ttft_mean": 3.4333,
+    "done_rate": 24.2321,
+    "per_card": 21.5561,
+    "p_util": 0.8669,
+    "uncached": 5356.894,
+    "hit": 0.9589,
+    "kv_peak": 1.0,
+    "kv_wait_share": 0.0125,
+    "slot_wait_share": 0.2105,
+    "busiest_p99": 24,
+    "beyond_curve_share": 0.0,
+    "out_tok_s": 24547.4915,
+    "osl": 1013.0137,
+    "isl": 130387.1444,
+    "store_own_removal_min": [
+     null
+    ],
+    "block_ttft_p90": [
+     4.9,
+     6.1,
+     10.7,
+     7.3,
+     6.7,
+     4.9
+    ]
+   }
+  }
+ },
+ "calibrated_seeds": {
+  "version": "decode step x1.05 on top of the method (engine order included)",
+  "gates": {
+   "tpot_ms": 15.75,
+   "ttft_s": 20
+  },
+  "passing": 8,
+  "of": 8,
+  "per_gpu": [
+   590.3,
+   592.2,
+   592.4,
+   593.5,
+   593.7,
+   597.6,
+   597.7,
+   600.7
+  ],
+  "tpot_ms": [
+   14.84,
+   14.85,
+   14.87,
+   14.89,
+   14.9,
+   14.94,
+   14.95,
+   14.97
+  ],
+  "ttft_p90_s": [
+   6.1,
+   6.2,
+   6.3,
+   6.3,
+   6.4,
+   6.6,
+   6.6,
+   6.8
+  ],
+  "by_seed": {
+   "1": {
+    "per_gpu": 592.4,
+    "tpot_ms": 14.84,
+    "ttft_p90_s": 6.15,
+    "p_util": 0.822,
+    "uncached": 5294,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "2": {
+    "per_gpu": 597.6,
+    "tpot_ms": 14.95,
+    "ttft_p90_s": 6.33,
+    "p_util": 0.835,
+    "uncached": 5211,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "3": {
+    "per_gpu": 593.5,
+    "tpot_ms": 14.9,
+    "ttft_p90_s": 6.38,
+    "p_util": 0.832,
+    "uncached": 5297,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "4": {
+    "per_gpu": 593.7,
+    "tpot_ms": 14.89,
+    "ttft_p90_s": 6.55,
+    "p_util": 0.829,
+    "uncached": 5341,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "5": {
+    "per_gpu": 590.3,
+    "tpot_ms": 14.85,
+    "ttft_p90_s": 6.25,
+    "p_util": 0.832,
+    "uncached": 5283,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "6": {
+    "per_gpu": 600.7,
+    "tpot_ms": 14.97,
+    "ttft_p90_s": 6.8,
+    "p_util": 0.824,
+    "uncached": 5220,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "7": {
+    "per_gpu": 597.7,
+    "tpot_ms": 14.94,
+    "ttft_p90_s": 6.16,
+    "p_util": 0.806,
+    "uncached": 5136,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   },
+   "20260707": {
+    "per_gpu": 592.2,
+    "tpot_ms": 14.87,
+    "ttft_p90_s": 6.56,
+    "p_util": 0.836,
+    "uncached": 5305,
+    "passes": true,
+    "store_first_own_removal_min": [
+     null
+    ]
+   }
+  }
+ },
+ "inputs": {
+  "cfg": "configs/r8_15ms.json",
+  "kp": 6,
+  "acc": 4.2,
+  "gate": true,
+  "dataset": "/private/tmp/claude-501/-Users-yuanzhe-Desktop-codex-workspace-toklin/bd763a2a-bc7e-4039-8b2b-89a47c064e03/scratchpad/pin4/kt/weka_chains_ckpt8_hsplit_kt.json",
+  "cold_t": true,
+  "table": "/private/tmp/claude-501/-Users-yuanzhe-Desktop-codex-workspace-toklin/bd763a2a-bc7e-4039-8b2b-89a47c064e03/scratchpad/pin4/ptable_tck_prov.json",
+  "l3": {
+   "prefill_bytes": 0.0,
+   "cap_bytes": 11200000000000.0,
+   "high": 0.9,
+   "low": 0.856
+  },
+  "decode": {
+   "ranks": 16,
+   "gpus": 16,
+   "pool": 6529664,
+   "reserve": 8192,
+   "curve": [
+    [
+     1,
+     25.726
+    ],
+    [
+     2,
+     27.997
+    ],
+    [
+     3,
+     29.658
+    ],
+    [
+     4,
+     30.528
+    ],
+    [
+     5,
+     31.968
+    ],
+    [
+     6,
+     33.02
+    ],
+    [
+     8,
+     35.478
+    ],
+    [
+     10,
+     37.866
+    ],
+    [
+     12,
+     40.766
+    ],
+    [
+     14,
+     43.912
+    ],
+    [
+     15,
+     45.328
+    ],
+    [
+     16,
+     46.576
+    ],
+    [
+     20,
+     52.651
+    ],
+    [
+     22,
+     57.442
+    ],
+    [
+     24,
+     60.516
+    ],
+    [
+     26,
+     64.004
+    ],
+    [
+     28,
+     68.158
+    ]
+   ],
+   "alpha": [
+    [
+     3.0,
+     0.942
+    ],
+    [
+     6.0,
+     0.917
+    ],
+    [
+     15.0,
+     0.81
+    ],
+    [
+     22.0,
+     0.904
+    ]
+   ],
+   "cap": 24
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "alpha_range": [
+   [
+    "imbalance coefficient 0.83 (ndk16 uneven wave 1)",
+    0.83
+   ],
+   [
+    "imbalance coefficient 0.98 (ndk16 uneven wave 2)",
+    0.98
+   ]
+  ],
+  "l3_delay_tokens": 2000000,
+  "scan": [
+   1568,
+   1632,
+   32
+  ],
+  "force_lanes": 1600,
+  "extra_gaps": [
+   [
+    "store 2.4e12 bytes per node instead of 2.8e12",
+    {
+     "l3": {
+      "prefill_bytes": 0.0,
+      "cap_bytes": 9600000000000.0,
+      "high": 0.9,
+      "low": 0.856
+     }
+    }
+   ],
+   [
+    "state written 6M tokens late instead of 2M",
+    {
+     "l3_delay_tokens": 6000000
+    }
+   ],
+   [
+    "state written 1M tokens late instead of 2M",
+    {
+     "l3_delay_tokens": 1000000
+    }
+   ],
+   [
+    "uncached +17 % as in p15d1 (6,128-6,387 measured against 5,417 replayed), run as prefill table x0.86",
+    {
+     "p_scale": 0.86
+    }
+   ]
+  ],
+  "note": "E3 (asked by e2e 11-30): p15d's settings, lanes where the prefill load is <= 0.85 on both the method and the step x1.05 versions (scan 1,376-1,648 in out_scan.json). 1,600 lanes GIVEN.",
+  "client": {
+   "wall": 3600,
+   "seed": 20260707,
+   "start_min": 0.25,
+   "start_max": 0.75,
+   "warmup_req": 0,
+   "idle_cap": 1000000000.0,
+   "grace": 30,
+   "tail": 40
+  }
+ },
+ "seconds": 203
+}

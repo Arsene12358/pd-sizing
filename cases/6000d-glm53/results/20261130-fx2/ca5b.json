@@ -1,0 +1,108 @@
+{
+ "registered_at": "2026-12-01 09:12",
+ "inputs": {
+  "出处": "kvcache 12-01 09:3x 要的：下一轮 5 PP4（86:a 86:b 80:a 80:b 84:a）+ 缓存感知路由（cache_aware，门槛 8192）的路数。其余同 fx2b：P 全开 +4.69 %【单压 #1】，D 只有 W -2.11 %【单压 #4】，名额 24 + 8，fastids 开。存储四台 x 2.95e12 = 1.18e13 = fx1 回放基数 1.12e13 的 1.054 倍。另算同配置路由关作对照。 细网格：1,440 与 1,504 之间。",
+  "cases": [
+   [
+    "5 PP4，缓存感知路由，W，名额 24",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1456,
+      1472,
+      1488
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "5 PP4，缓存感知路由，W，名额 24",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1456,
+     1472,
+     1488
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 615.451,
+    "tpot_p50": 13.664,
+    "ttft_p50": 1.379,
+    "ttft_p90": 7.509,
+    "p_util": 0.898,
+    "per_card": 19.01,
+    "done_rate": 21.948,
+    "uncached": 5060.347,
+    "uncached_equivalent": 5344,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1456,
+     "per_gpu": 609.983,
+     "tpot_p50": 13.429,
+     "ttft_p50": 1.364,
+     "ttft_p90": 7.324,
+     "p_util": 0.894,
+     "per_card": 18.569,
+     "done_rate": 21.766,
+     "uncached": 5083.66,
+     "uncached_equivalent": 5368,
+     "ok": true
+    },
+    {
+     "lanes": 1472,
+     "per_gpu": 615.451,
+     "tpot_p50": 13.664,
+     "ttft_p50": 1.379,
+     "ttft_p90": 7.509,
+     "p_util": 0.898,
+     "per_card": 19.01,
+     "done_rate": 21.948,
+     "uncached": 5060.347,
+     "uncached_equivalent": 5344,
+     "ok": true
+    },
+    {
+     "lanes": 1488,
+     "per_gpu": 621.037,
+     "tpot_p50": 13.828,
+     "ttft_p50": 1.414,
+     "ttft_p90": 8.177,
+     "p_util": 0.915,
+     "per_card": 19.416,
+     "done_rate": 22.234,
+     "uncached": 5089.76,
+     "uncached_equivalent": 5375,
+     "ok": false
+    }
+   ],
+   "seconds": 39
+  }
+ ]
+}

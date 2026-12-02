@@ -1,0 +1,9 @@
+  WK + 改写 -2.8 ms，名额 26                   1696 路： 621.1 /GPU  TPOT 15.29  首 token p50  1.92 p90  8.12  P 0.904  每卡 23.87 / 26  不过
+  WK + 改写 -2.8 ms，名额 25                   1696 路： 623.7 /GPU  TPOT 15.01  首 token p50  2.23 p90  8.02  P 0.901  每卡 23.56 / 25  不过
+  WK + 改写 -2.8 ms，名额 24                   1696 路： 622.6 /GPU  TPOT 14.69  首 token p50  2.87 p90  9.27  P 0.900  每卡 22.99 / 24  过
+  WK + 改写 -2.8 ms，名额 24                   1760 路： 623.7 /GPU  TPOT 14.72  首 token p50  3.75 p90 11.54  P 0.905  每卡 23.17 / 24  不过
+
+                                            卡     路数    每GPU    TPOT   首p90      P       每卡
+WK + 改写 -2.8 ms，名额 26                    1,632 路就不过：{'lanes': 1696, 'per_gpu': 621.094, 'tpot_p50': 15.287, 'ttft_p50': 1.917, 'ttft_p90': 8.116, 'p_util': 0.904, 'per_card': 23.866, 'done_rate': 24.784, 'uncached': 5411.763, 'uncached_equivalent': 5715, 'ok': False}
+WK + 改写 -2.8 ms，名额 25                    1,632 路就不过：{'lanes': 1696, 'per_gpu': 623.703, 'tpot_p50': 15.009, 'ttft_p50': 2.235, 'ttft_p90': 8.016, 'p_util': 0.901, 'per_card': 23.564, 'done_rate': 24.875, 'uncached': 5376.079, 'uncached_equivalent': 5677, 'ok': False}
+WK + 改写 -2.8 ms，名额 24                      40   1696   622.6   14.69   9.27  0.900    22.99

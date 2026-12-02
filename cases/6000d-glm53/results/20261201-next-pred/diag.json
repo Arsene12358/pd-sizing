@@ -1,0 +1,201 @@
+{
+ "at": "2026-12-01 11:16",
+ "inputs": {
+  "出处": "诊断：WOF 开 / 关（存储 x3，不碰线）时，每请求离最深检查点差多少 token，按原因分。",
+  "cases": [
+   [
+    "诊断 WOF关 存储x3",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 3.162,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1
+    }
+   ],
+   [
+    "诊断 WOF开 存储x3",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 3.162,
+     "grid": [
+      1472
+     ],
+     "nobreak": 1,
+     "wof": 1
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "诊断 WOF关 存储x3",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 3.162,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 615.451,
+    "tpot_p50": 13.664,
+    "ttft_p50": 1.379,
+    "ttft_p90": 7.509,
+    "p_util": 0.898,
+    "per_card": 19.01,
+    "done_rate": 21.948,
+    "uncached": 5060.347,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 75.3,
+     "late": 71.6,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 240,
+     "late": 162,
+     "other engine": 18
+    },
+    "state_write_share": 0.3297,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8215786108480.0,
+    "l3_end_vs_line": 0.2578,
+    "l3_peak_vs_line": 0.2578,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 615.451,
+     "tpot_p50": 13.664,
+     "ttft_p50": 1.379,
+     "ttft_p90": 7.509,
+     "p_util": 0.898,
+     "per_card": 19.01,
+     "done_rate": 21.948,
+     "uncached": 5060.347,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 75.3,
+      "late": 71.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 240,
+      "late": 162,
+      "other engine": 18
+     },
+     "state_write_share": 0.3297,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8215786108480.0,
+     "l3_end_vs_line": 0.2578,
+     "l3_peak_vs_line": 0.2578,
+     "ok": true
+    }
+   ],
+   "seconds": 11
+  },
+  {
+   "name": "诊断 WOF开 存储x3",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 3.162,
+    "grid": [
+     1472
+    ],
+    "nobreak": 1,
+    "wof": 1
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 614.755,
+    "tpot_p50": 13.657,
+    "ttft_p50": 1.384,
+    "ttft_p90": 7.61,
+    "p_util": 0.897,
+    "per_card": 19.007,
+    "done_rate": 21.94,
+    "uncached": 5059.226,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 74.8,
+     "late": 68.5,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 241,
+     "late": 167,
+     "other engine": 17
+    },
+    "state_write_share": 0.9927,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 15683137360640.0,
+    "l3_end_vs_line": 0.4921,
+    "l3_peak_vs_line": 0.4921,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 614.755,
+     "tpot_p50": 13.657,
+     "ttft_p50": 1.384,
+     "ttft_p90": 7.61,
+     "p_util": 0.897,
+     "per_card": 19.007,
+     "done_rate": 21.94,
+     "uncached": 5059.226,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 74.8,
+      "late": 68.5,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 241,
+      "late": 167,
+      "other engine": 17
+     },
+     "state_write_share": 0.9927,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 15683137360640.0,
+     "l3_end_vs_line": 0.4921,
+     "l3_peak_vs_line": 0.4921,
+     "ok": true
+    }
+   ],
+   "seconds": 15
+  }
+ ]
+}

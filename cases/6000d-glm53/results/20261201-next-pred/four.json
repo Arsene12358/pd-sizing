@@ -1,0 +1,5071 @@
+{
+ "at": "2026-12-01 16:08",
+ "inputs": {
+  "出处": "总控 12-01 15:4x 要的四档（20:30 前）。D 底数 = fx2d 实测比 fx1 同档快 1.65–2.08 ms【decode 读日志】，除以 64.93 ms。回放加了 EARLY_SLOT（D 的位置在 KV 留位时就占，一张卡最多 24 + 8，在解的不超过名额；= 现在引擎的做法，fx1 重放 589.7，和原样 589.0 一样），除标“晚分配”的以外都按早分配算。P：全开 +4.69 %，四项 +2.65 %（adr 1.1 量，nx 0.45、nc 0.4、mh 0.7 估），分块 8192 +2.5 %（prefill 中值，估），三投影 FP8 +0.85 % 或折算 +0.3 %。存储 4 x 2.95e12，淘汰后腾到 0.70。",
+  "cases": [
+   [
+    "1 6PP4 CA D2' 实测+共享专家FP8 低（2.55 ms）名额24 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0393,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D2' 实测+共享专家FP8 低（2.55 ms）名额25 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0393,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D2' 实测+共享专家FP8 低（2.55 ms）名额26 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0393,
+     "cap": 26,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D2' 实测+共享专家FP8 高（3.68 ms）名额24 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0567,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D2' 实测+共享专家FP8 高（3.68 ms）名额25 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0567,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D2' 实测+共享专家FP8 高（3.68 ms）名额26 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0567,
+     "cap": 26,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 低（3.95 ms）名额24 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0608,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 低（3.95 ms）名额25 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0608,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 低（3.95 ms）名额26 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0608,
+     "cap": 26,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 高（5.98 ms）名额24 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0921,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 高（5.98 ms）名额25 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0921,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 高（5.98 ms）名额26 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0921,
+     "cap": 26,
+     "early_slot": 1
+    }
+   ],
+   [
+    "2 6PP4 CA P四项 D实测低 名额24 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3a 6PP4 CA D实测低 名额24 早分配（现状）",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3b 6PP4 CA D实测低 名额24 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 24,
+     "early_slot": 0
+    }
+   ],
+   [
+    "3c 6PP4 CA P四项 D实测低 名额24 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 24,
+     "early_slot": 0
+    }
+   ],
+   [
+    "2 6PP4 CA P四项 D实测低 名额25 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3a 6PP4 CA D实测低 名额25 早分配（现状）",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3b 6PP4 CA D实测低 名额25 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 25,
+     "early_slot": 0
+    }
+   ],
+   [
+    "3c 6PP4 CA P四项 D实测低 名额25 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.0254,
+     "cap": 25,
+     "early_slot": 0
+    }
+   ],
+   [
+    "2 6PP4 CA P四项 D实测高 名额24 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3a 6PP4 CA D实测高 名额24 早分配（现状）",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 24,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3b 6PP4 CA D实测高 名额24 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 24,
+     "early_slot": 0
+    }
+   ],
+   [
+    "3c 6PP4 CA P四项 D实测高 名额24 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 24,
+     "early_slot": 0
+    }
+   ],
+   [
+    "2 6PP4 CA P四项 D实测高 名额25 早分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3a 6PP4 CA D实测高 名额25 早分配（现状）",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 25,
+     "early_slot": 1
+    }
+   ],
+   [
+    "3b 6PP4 CA D实测高 名额25 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0469,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 25,
+     "early_slot": 0
+    }
+   ],
+   [
+    "3c 6PP4 CA P四项 D实测高 名额25 晚分配",
+    {
+     "kp": 6,
+     "route": 1,
+     "p_gain": 0.0746,
+     "l3_scale": 1.054,
+     "grid": [
+      1760,
+      1824,
+      1888,
+      1952,
+      2016
+     ],
+     "d_step_rel": 0.032,
+     "cap": 25,
+     "early_slot": 0
+    }
+   ],
+   [
+    "4 5PP4 CA 四项+分块 D实测低 早分配",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1536,
+      1568,
+      1600,
+      1632,
+      1664
+     ],
+     "early_slot": 1,
+     "p_gain": 0.1015,
+     "d_step_rel": 0.0254
+    }
+   ],
+   [
+    "4 5PP4 CA 四项+分块+三投影FP8 一比一+0.85% D实测低 早分配",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1536,
+      1568,
+      1600,
+      1632,
+      1664
+     ],
+     "early_slot": 1,
+     "p_gain": 0.1109,
+     "d_step_rel": 0.0254
+    }
+   ],
+   [
+    "4 5PP4 CA 四项+分块+三投影FP8 折算+0.3% D实测低 早分配",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1536,
+      1568,
+      1600,
+      1632,
+      1664
+     ],
+     "early_slot": 1,
+     "p_gain": 0.1048,
+     "d_step_rel": 0.0254
+    }
+   ],
+   [
+    "4 5PP4 CA 四项+分块 D实测高 早分配",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1536,
+      1568,
+      1600,
+      1632,
+      1664
+     ],
+     "early_slot": 1,
+     "p_gain": 0.1015,
+     "d_step_rel": 0.032
+    }
+   ],
+   [
+    "4 5PP4 CA 四项+分块+三投影FP8 一比一+0.85% D实测高 早分配",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1536,
+      1568,
+      1600,
+      1632,
+      1664
+     ],
+     "early_slot": 1,
+     "p_gain": 0.1109,
+     "d_step_rel": 0.032
+    }
+   ],
+   [
+    "4 5PP4 CA 四项+分块+三投影FP8 折算+0.3% D实测高 早分配",
+    {
+     "kp": 5,
+     "route": 1,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1536,
+      1568,
+      1600,
+      1632,
+      1664
+     ],
+     "early_slot": 1,
+     "p_gain": 0.1048,
+     "d_step_rel": 0.032
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "1 6PP4 CA D2' 实测+共享专家FP8 低（2.55 ms）名额24 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0393,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 627.48,
+    "tpot_p50": 14.827,
+    "ttft_p50": 6.67,
+    "ttft_p90": 13.724,
+    "p_util": 0.877,
+    "per_card": 23.488,
+    "done_rate": 25.003,
+    "uncached": 5204.72,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.4,
+     "late": 103.4,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 316,
+     "late": 240,
+     "other engine": 25
+    },
+    "state_write_share": 0.3522,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9941316782080.0,
+    "l3_end_vs_line": 0.9357,
+    "l3_peak_vs_line": 0.9357,
+    "ok": true,
+    "slot_idle_share": 0.3268
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 624.496,
+     "tpot_p50": 14.82,
+     "ttft_p50": 4.207,
+     "ttft_p90": 10.226,
+     "p_util": 0.862,
+     "per_card": 23.385,
+     "done_rate": 24.959,
+     "uncached": 5121.971,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.3,
+      "late": 89.5,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 211,
+      "other engine": 19
+     },
+     "state_write_share": 0.3383,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9611736090880.0,
+     "l3_end_vs_line": 0.9047,
+     "l3_peak_vs_line": 0.9047,
+     "ok": true,
+     "slot_idle_share": 0.304
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 627.48,
+     "tpot_p50": 14.827,
+     "ttft_p50": 6.67,
+     "ttft_p90": 13.724,
+     "p_util": 0.877,
+     "per_card": 23.488,
+     "done_rate": 25.003,
+     "uncached": 5204.72,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.4,
+      "late": 103.4,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 316,
+      "late": 240,
+      "other engine": 25
+     },
+     "state_write_share": 0.3522,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9941316782080.0,
+     "l3_end_vs_line": 0.9357,
+     "l3_peak_vs_line": 0.9357,
+     "ok": true,
+     "slot_idle_share": 0.3268
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 626.856,
+     "tpot_p50": 14.827,
+     "ttft_p50": 9.285,
+     "ttft_p90": 16.888,
+     "p_util": 0.887,
+     "per_card": 23.465,
+     "done_rate": 24.976,
+     "uncached": 5265.582,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.1,
+      "late": 121.2,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 267,
+      "other engine": 23
+     },
+     "state_write_share": 0.3708,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10279840463680.0,
+     "l3_end_vs_line": 0.9676,
+     "l3_peak_vs_line": 0.9676,
+     "ok": false,
+     "slot_idle_share": 0.3321
+    }
+   ],
+   "seconds": 62
+  },
+  {
+   "name": "1 6PP4 CA D2' 实测+共享专家FP8 低（2.55 ms）名额25 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0393,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 633.115,
+    "tpot_p50": 15.232,
+    "ttft_p50": 5.421,
+    "ttft_p90": 12.158,
+    "p_util": 0.882,
+    "per_card": 24.359,
+    "done_rate": 25.285,
+    "uncached": 5174.135,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.8,
+     "late": 101.8,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 225,
+     "other engine": 25
+    },
+    "state_write_share": 0.3506,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9982333326720.0,
+    "l3_end_vs_line": 0.9396,
+    "l3_peak_vs_line": 0.9396,
+    "ok": true,
+    "slot_idle_share": 0.3055
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 628.278,
+     "tpot_p50": 15.195,
+     "ttft_p50": 3.274,
+     "ttft_p90": 8.946,
+     "p_util": 0.868,
+     "per_card": 24.099,
+     "done_rate": 25.133,
+     "uncached": 5121.702,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 90.5,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 206,
+      "other engine": 26
+     },
+     "state_write_share": 0.3377,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9667181783680.0,
+     "l3_end_vs_line": 0.9099,
+     "l3_peak_vs_line": 0.9099,
+     "ok": true,
+     "slot_idle_share": 0.2676
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 633.115,
+     "tpot_p50": 15.232,
+     "ttft_p50": 5.421,
+     "ttft_p90": 12.158,
+     "p_util": 0.882,
+     "per_card": 24.359,
+     "done_rate": 25.285,
+     "uncached": 5174.135,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.8,
+      "late": 101.8,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 225,
+      "other engine": 25
+     },
+     "state_write_share": 0.3506,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9982333326720.0,
+     "l3_end_vs_line": 0.9396,
+     "l3_peak_vs_line": 0.9396,
+     "ok": true,
+     "slot_idle_share": 0.3055
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 634.612,
+     "tpot_p50": 15.23,
+     "ttft_p50": 7.996,
+     "ttft_p90": 15.2,
+     "p_util": 0.895,
+     "per_card": 24.4,
+     "done_rate": 25.284,
+     "uncached": 5251.345,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.4,
+      "late": 111.1,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 254,
+      "other engine": 28
+     },
+     "state_write_share": 0.367,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10313741254400.0,
+     "l3_end_vs_line": 0.9708,
+     "l3_peak_vs_line": 0.9708,
+     "ok": false,
+     "slot_idle_share": 0.3137
+    }
+   ],
+   "seconds": 72
+  },
+  {
+   "name": "1 6PP4 CA D2' 实测+共享专家FP8 低（2.55 ms）名额26 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0393,
+    "cap": 26,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 630.228,
+     "tpot_p50": 15.543,
+     "ttft_p50": 2.484,
+     "ttft_p90": 7.989,
+     "p_util": 0.867,
+     "per_card": 24.713,
+     "done_rate": 25.222,
+     "uncached": 5100.625,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.7,
+      "late": 85.0,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 213,
+      "other engine": 24
+     },
+     "state_write_share": 0.3366,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9660671581440.0,
+     "l3_end_vs_line": 0.9093,
+     "l3_peak_vs_line": 0.9093,
+     "ok": false,
+     "slot_idle_share": 0.2356
+    }
+   ],
+   "seconds": 23
+  },
+  {
+   "name": "1 6PP4 CA D2' 实测+共享专家FP8 高（3.68 ms）名额24 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0567,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 636.938,
+    "tpot_p50": 14.553,
+    "ttft_p50": 5.845,
+    "ttft_p90": 12.808,
+    "p_util": 0.889,
+    "per_card": 23.378,
+    "done_rate": 25.389,
+    "uncached": 5191.921,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.7,
+     "late": 101.0,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 316,
+     "late": 228,
+     "other engine": 23
+    },
+    "state_write_share": 0.3502,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10004680348800.0,
+    "l3_end_vs_line": 0.9417,
+    "l3_peak_vs_line": 0.9417,
+    "ok": true,
+    "slot_idle_share": 0.3269
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 633.583,
+     "tpot_p50": 14.541,
+     "ttft_p50": 3.614,
+     "ttft_p90": 9.274,
+     "p_util": 0.87,
+     "per_card": 23.272,
+     "done_rate": 25.289,
+     "uncached": 5105.1,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.1,
+      "late": 90.2,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 211,
+      "other engine": 26
+     },
+     "state_write_share": 0.3354,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9670229980480.0,
+     "l3_end_vs_line": 0.9102,
+     "l3_peak_vs_line": 0.9102,
+     "ok": true,
+     "slot_idle_share": 0.2902
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 636.938,
+     "tpot_p50": 14.553,
+     "ttft_p50": 5.845,
+     "ttft_p90": 12.808,
+     "p_util": 0.889,
+     "per_card": 23.378,
+     "done_rate": 25.389,
+     "uncached": 5191.921,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.7,
+      "late": 101.0,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 316,
+      "late": 228,
+      "other engine": 23
+     },
+     "state_write_share": 0.3502,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10004680348800.0,
+     "l3_end_vs_line": 0.9417,
+     "l3_peak_vs_line": 0.9417,
+     "ok": true,
+     "slot_idle_share": 0.3269
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 639.384,
+     "tpot_p50": 14.557,
+     "ttft_p50": 8.433,
+     "ttft_p90": 15.565,
+     "p_util": 0.898,
+     "per_card": 23.474,
+     "done_rate": 25.405,
+     "uncached": 5242.845,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.1,
+      "late": 111.1,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 253,
+      "other engine": 27
+     },
+     "state_write_share": 0.3648,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10328431668480.0,
+     "l3_end_vs_line": 0.9721,
+     "l3_peak_vs_line": 0.9721,
+     "ok": false,
+     "slot_idle_share": 0.3306
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "1 6PP4 CA D2' 实测+共享专家FP8 高（3.68 ms）名额25 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0567,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 644.181,
+    "tpot_p50": 14.937,
+    "ttft_p50": 4.697,
+    "ttft_p90": 11.247,
+    "p_util": 0.896,
+    "per_card": 24.272,
+    "done_rate": 25.664,
+    "uncached": 5181.202,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.6,
+     "late": 92.6,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 229,
+     "other engine": 23
+    },
+    "state_write_share": 0.3483,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10069087188480.0,
+    "l3_end_vs_line": 0.9477,
+    "l3_peak_vs_line": 0.9477,
+    "ok": true,
+    "slot_idle_share": 0.3003
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 636.147,
+     "tpot_p50": 14.889,
+     "ttft_p50": 2.751,
+     "ttft_p90": 8.259,
+     "p_util": 0.872,
+     "per_card": 23.907,
+     "done_rate": 25.411,
+     "uncached": 5093.617,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.6,
+      "late": 90.4,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 206,
+      "other engine": 24
+     },
+     "state_write_share": 0.3339,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9683619195520.0,
+     "l3_end_vs_line": 0.9115,
+     "l3_peak_vs_line": 0.9115,
+     "ok": true,
+     "slot_idle_share": 0.2585
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 644.181,
+     "tpot_p50": 14.937,
+     "ttft_p50": 4.697,
+     "ttft_p90": 11.247,
+     "p_util": 0.896,
+     "per_card": 24.272,
+     "done_rate": 25.664,
+     "uncached": 5181.202,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.6,
+      "late": 92.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 229,
+      "other engine": 23
+     },
+     "state_write_share": 0.3483,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10069087188480.0,
+     "l3_end_vs_line": 0.9477,
+     "l3_peak_vs_line": 0.9477,
+     "ok": true,
+     "slot_idle_share": 0.3003
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 645.33,
+     "tpot_p50": 14.945,
+     "ttft_p50": 7.161,
+     "ttft_p90": 14.438,
+     "p_util": 0.909,
+     "per_card": 24.302,
+     "done_rate": 25.68,
+     "uncached": 5249.354,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.2,
+      "late": 109.7,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 240,
+      "other engine": 27
+     },
+     "state_write_share": 0.3635,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10394266370560.0,
+     "l3_end_vs_line": 0.9783,
+     "l3_peak_vs_line": 0.9783,
+     "ok": false,
+     "slot_idle_share": 0.3144
+    }
+   ],
+   "seconds": 72
+  },
+  {
+   "name": "1 6PP4 CA D2' 实测+共享专家FP8 高（3.68 ms）名额26 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0567,
+    "cap": 26,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 636.262,
+    "tpot_p50": 15.202,
+    "ttft_p50": 2.145,
+    "ttft_p90": 7.535,
+    "p_util": 0.875,
+    "per_card": 24.436,
+    "done_rate": 25.448,
+    "uncached": 5099.638,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.8,
+     "late": 93.4,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 300,
+     "late": 199,
+     "other engine": 24
+    },
+    "state_write_share": 0.3353,
+    "l3_bytes_start": 2523452504640.0,
+    "l3_bytes_end": 9704175342400.0,
+    "l3_end_vs_line": 0.9134,
+    "l3_peak_vs_line": 0.9134,
+    "ok": true,
+    "slot_idle_share": 0.2276
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 636.262,
+     "tpot_p50": 15.202,
+     "ttft_p50": 2.145,
+     "ttft_p90": 7.535,
+     "p_util": 0.875,
+     "per_card": 24.436,
+     "done_rate": 25.448,
+     "uncached": 5099.638,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 93.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 199,
+      "other engine": 24
+     },
+     "state_write_share": 0.3353,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9704175342400.0,
+     "l3_end_vs_line": 0.9134,
+     "l3_peak_vs_line": 0.9134,
+     "ok": true,
+     "slot_idle_share": 0.2276
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 647.442,
+     "tpot_p50": 15.322,
+     "ttft_p50": 3.688,
+     "ttft_p90": 10.235,
+     "p_util": 0.901,
+     "per_card": 24.999,
+     "done_rate": 25.866,
+     "uncached": 5168.9,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.3,
+      "late": 98.3,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 221,
+      "other engine": 21
+     },
+     "state_write_share": 0.3478,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10081883653440.0,
+     "l3_end_vs_line": 0.9489,
+     "l3_peak_vs_line": 0.9489,
+     "ok": false,
+     "slot_idle_share": 0.2756
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 低（3.95 ms）名额24 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0608,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 639.302,
+    "tpot_p50": 14.486,
+    "ttft_p50": 5.747,
+    "ttft_p90": 12.675,
+    "p_util": 0.889,
+    "per_card": 23.343,
+    "done_rate": 25.43,
+    "uncached": 5183.805,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.6,
+     "late": 103.7,
+     "other engine": 1.3
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 230,
+     "other engine": 28
+    },
+    "state_write_share": 0.3484,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10006588791360.0,
+    "l3_end_vs_line": 0.9419,
+    "l3_peak_vs_line": 0.9419,
+    "ok": true,
+    "slot_idle_share": 0.3268
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 634.939,
+     "tpot_p50": 14.465,
+     "ttft_p50": 3.42,
+     "ttft_p90": 9.41,
+     "p_util": 0.872,
+     "per_card": 23.201,
+     "done_rate": 25.336,
+     "uncached": 5103.304,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.4,
+      "late": 87.0,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 213,
+      "other engine": 25
+     },
+     "state_write_share": 0.3366,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9687985632960.0,
+     "l3_end_vs_line": 0.9119,
+     "l3_peak_vs_line": 0.9119,
+     "ok": true,
+     "slot_idle_share": 0.2903
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 639.302,
+     "tpot_p50": 14.486,
+     "ttft_p50": 5.747,
+     "ttft_p90": 12.675,
+     "p_util": 0.889,
+     "per_card": 23.343,
+     "done_rate": 25.43,
+     "uncached": 5183.805,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 103.7,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 230,
+      "other engine": 28
+     },
+     "state_write_share": 0.3484,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10006588791360.0,
+     "l3_end_vs_line": 0.9419,
+     "l3_peak_vs_line": 0.9419,
+     "ok": true,
+     "slot_idle_share": 0.3268
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 640.256,
+     "tpot_p50": 14.492,
+     "ttft_p50": 8.302,
+     "ttft_p90": 15.775,
+     "p_util": 0.901,
+     "per_card": 23.363,
+     "done_rate": 25.414,
+     "uncached": 5260.809,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.8,
+      "late": 114.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 259,
+      "other engine": 22
+     },
+     "state_write_share": 0.3669,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10344256364800.0,
+     "l3_end_vs_line": 0.9736,
+     "l3_peak_vs_line": 0.9736,
+     "ok": false,
+     "slot_idle_share": 0.3357
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 低（3.95 ms）名额25 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0608,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 645.442,
+    "tpot_p50": 14.861,
+    "ttft_p50": 4.553,
+    "ttft_p90": 11.281,
+    "p_util": 0.897,
+    "per_card": 24.176,
+    "done_rate": 25.74,
+    "uncached": 5171.489,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.6,
+     "late": 97.5,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 225,
+     "other engine": 22
+    },
+    "state_write_share": 0.3468,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10055444013440.0,
+    "l3_end_vs_line": 0.9465,
+    "l3_peak_vs_line": 0.9465,
+    "ok": true,
+    "slot_idle_share": 0.303
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 637.42,
+     "tpot_p50": 14.809,
+     "ttft_p50": 2.63,
+     "ttft_p90": 8.259,
+     "p_util": 0.874,
+     "per_card": 23.852,
+     "done_rate": 25.482,
+     "uncached": 5091.132,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.9,
+      "late": 88.8,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 202,
+      "other engine": 23
+     },
+     "state_write_share": 0.3341,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9703479362240.0,
+     "l3_end_vs_line": 0.9133,
+     "l3_peak_vs_line": 0.9133,
+     "ok": true,
+     "slot_idle_share": 0.2544
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 645.442,
+     "tpot_p50": 14.861,
+     "ttft_p50": 4.553,
+     "ttft_p90": 11.281,
+     "p_util": 0.897,
+     "per_card": 24.176,
+     "done_rate": 25.74,
+     "uncached": 5171.489,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.6,
+      "late": 97.5,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 225,
+      "other engine": 22
+     },
+     "state_write_share": 0.3468,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10055444013440.0,
+     "l3_end_vs_line": 0.9465,
+     "l3_peak_vs_line": 0.9465,
+     "ok": true,
+     "slot_idle_share": 0.303
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 647.094,
+     "tpot_p50": 14.87,
+     "ttft_p50": 6.996,
+     "ttft_p90": 14.445,
+     "p_util": 0.908,
+     "per_card": 24.238,
+     "done_rate": 25.713,
+     "uncached": 5239.717,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.9,
+      "late": 102.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 240,
+      "other engine": 26
+     },
+     "state_write_share": 0.365,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10427454690560.0,
+     "l3_end_vs_line": 0.9815,
+     "l3_peak_vs_line": 0.9815,
+     "ok": false,
+     "slot_idle_share": 0.3181
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 低（3.95 ms）名额26 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0608,
+    "cap": 26,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 649.133,
+    "tpot_p50": 15.246,
+    "ttft_p50": 3.689,
+    "ttft_p90": 10.115,
+    "p_util": 0.899,
+    "per_card": 24.927,
+    "done_rate": 25.898,
+    "uncached": 5151.786,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.2,
+     "late": 98.3,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 233,
+     "other engine": 24
+    },
+    "state_write_share": 0.3462,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10098012713920.0,
+    "l3_end_vs_line": 0.9505,
+    "l3_peak_vs_line": 0.9505,
+    "ok": true,
+    "slot_idle_share": 0.2773
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 639.055,
+     "tpot_p50": 15.137,
+     "ttft_p50": 2.042,
+     "ttft_p90": 7.245,
+     "p_util": 0.876,
+     "per_card": 24.392,
+     "done_rate": 25.532,
+     "uncached": 5090.82,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.8,
+      "late": 95.3,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 299,
+      "late": 200,
+      "other engine": 26
+     },
+     "state_write_share": 0.3336,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9696033385280.0,
+     "l3_end_vs_line": 0.9126,
+     "l3_peak_vs_line": 0.9126,
+     "ok": true,
+     "slot_idle_share": 0.2214
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 649.133,
+     "tpot_p50": 15.246,
+     "ttft_p50": 3.689,
+     "ttft_p90": 10.115,
+     "p_util": 0.899,
+     "per_card": 24.927,
+     "done_rate": 25.898,
+     "uncached": 5151.786,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.2,
+      "late": 98.3,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 233,
+      "other engine": 24
+     },
+     "state_write_share": 0.3462,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10098012713920.0,
+     "l3_end_vs_line": 0.9505,
+     "l3_peak_vs_line": 0.9505,
+     "ok": true,
+     "slot_idle_share": 0.2773
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 652.232,
+     "tpot_p50": 15.267,
+     "ttft_p50": 5.943,
+     "ttft_p90": 13.154,
+     "p_util": 0.912,
+     "per_card": 25.103,
+     "done_rate": 25.962,
+     "uncached": 5209.576,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.5,
+      "late": 106.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 245,
+      "other engine": 24
+     },
+     "state_write_share": 0.3617,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10446182887680.0,
+     "l3_end_vs_line": 0.9832,
+     "l3_peak_vs_line": 0.9832,
+     "ok": false,
+     "slot_idle_share": 0.2994
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 高（5.98 ms）名额24 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0921,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 649.673,
+    "tpot_p50": 13.932,
+    "ttft_p50": 2.567,
+    "ttft_p90": 8.208,
+    "p_util": 0.886,
+    "per_card": 22.814,
+    "done_rate": 25.848,
+    "uncached": 5086.634,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 80.4,
+     "late": 90.2,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 299,
+     "late": 209,
+     "other engine": 23
+    },
+    "state_write_share": 0.3304,
+    "l3_bytes_start": 2523452504640.0,
+    "l3_bytes_end": 9736806304960.0,
+    "l3_end_vs_line": 0.9165,
+    "l3_peak_vs_line": 0.9165,
+    "ok": true,
+    "slot_idle_share": 0.2691
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 649.673,
+     "tpot_p50": 13.932,
+     "ttft_p50": 2.567,
+     "ttft_p90": 8.208,
+     "p_util": 0.886,
+     "per_card": 22.814,
+     "done_rate": 25.848,
+     "uncached": 5086.634,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.4,
+      "late": 90.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 299,
+      "late": 209,
+      "other engine": 23
+     },
+     "state_write_share": 0.3304,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9736806304960.0,
+     "l3_end_vs_line": 0.9165,
+     "l3_peak_vs_line": 0.9165,
+     "ok": true,
+     "slot_idle_share": 0.2691
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 658.664,
+     "tpot_p50": 13.986,
+     "ttft_p50": 4.433,
+     "ttft_p90": 11.248,
+     "p_util": 0.91,
+     "per_card": 23.153,
+     "done_rate": 26.137,
+     "uncached": 5167.367,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.9,
+      "late": 101.4,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 209,
+      "other engine": 19
+     },
+     "state_write_share": 0.345,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10129925418240.0,
+     "l3_end_vs_line": 0.9535,
+     "l3_peak_vs_line": 0.9535,
+     "ok": false,
+     "slot_idle_share": 0.322
+    }
+   ],
+   "seconds": 46
+  },
+  {
+   "name": "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 高（5.98 ms）名额25 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0921,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 650.064,
+    "tpot_p50": 14.224,
+    "ttft_p50": 1.981,
+    "ttft_p90": 7.303,
+    "p_util": 0.889,
+    "per_card": 23.316,
+    "done_rate": 25.892,
+    "uncached": 5092.713,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 80.6,
+     "late": 87.4,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 300,
+     "late": 208,
+     "other engine": 22
+    },
+    "state_write_share": 0.3319,
+    "l3_bytes_start": 2523452504640.0,
+    "l3_bytes_end": 9766697185280.0,
+    "l3_end_vs_line": 0.9193,
+    "l3_peak_vs_line": 0.9193,
+    "ok": true,
+    "slot_idle_share": 0.2419
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 650.064,
+     "tpot_p50": 14.224,
+     "ttft_p50": 1.981,
+     "ttft_p90": 7.303,
+     "p_util": 0.889,
+     "per_card": 23.316,
+     "done_rate": 25.892,
+     "uncached": 5092.713,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.6,
+      "late": 87.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 208,
+      "other engine": 22
+     },
+     "state_write_share": 0.3319,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9766697185280.0,
+     "l3_end_vs_line": 0.9193,
+     "l3_peak_vs_line": 0.9193,
+     "ok": true,
+     "slot_idle_share": 0.2419
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 661.984,
+     "tpot_p50": 14.31,
+     "ttft_p50": 3.483,
+     "ttft_p90": 10.21,
+     "p_util": 0.915,
+     "per_card": 23.831,
+     "done_rate": 26.317,
+     "uncached": 5159.057,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.4,
+      "late": 102.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 208,
+      "other engine": 22
+     },
+     "state_write_share": 0.3421,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10145116101760.0,
+     "l3_end_vs_line": 0.9549,
+     "l3_peak_vs_line": 0.9549,
+     "ok": false,
+     "slot_idle_share": 0.2943
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "1 6PP4 CA D3' 实测+共享专家FP8+其余BF16改FP8 高（5.98 ms）名额26 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0921,
+    "cap": 26,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 648.766,
+    "tpot_p50": 14.515,
+    "ttft_p50": 1.676,
+    "ttft_p90": 6.907,
+    "p_util": 0.888,
+    "per_card": 23.706,
+    "done_rate": 25.884,
+    "uncached": 5089.197,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 80.5,
+     "late": 83.4,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 300,
+     "late": 199,
+     "other engine": 21
+    },
+    "state_write_share": 0.331,
+    "l3_bytes_start": 2523452504640.0,
+    "l3_bytes_end": 9757360912960.0,
+    "l3_end_vs_line": 0.9184,
+    "l3_peak_vs_line": 0.9184,
+    "ok": true,
+    "slot_idle_share": 0.2209
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 648.766,
+     "tpot_p50": 14.515,
+     "ttft_p50": 1.676,
+     "ttft_p90": 6.907,
+     "p_util": 0.888,
+     "per_card": 23.706,
+     "done_rate": 25.884,
+     "uncached": 5089.197,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.5,
+      "late": 83.4,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 199,
+      "other engine": 21
+     },
+     "state_write_share": 0.331,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9757360912960.0,
+     "l3_end_vs_line": 0.9184,
+     "l3_peak_vs_line": 0.9184,
+     "ok": true,
+     "slot_idle_share": 0.2209
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 664.096,
+     "tpot_p50": 14.653,
+     "ttft_p50": 2.759,
+     "ttft_p90": 9.276,
+     "p_util": 0.915,
+     "per_card": 24.465,
+     "done_rate": 26.426,
+     "uncached": 5139.876,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.4,
+      "late": 99.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 220,
+      "other engine": 23
+     },
+     "state_write_share": 0.3422,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10184623170560.0,
+     "l3_end_vs_line": 0.9586,
+     "l3_peak_vs_line": 0.9586,
+     "ok": false,
+     "slot_idle_share": 0.2668
+    }
+   ],
+   "seconds": 46
+  },
+  {
+   "name": "2 6PP4 CA P四项 D实测低 名额24 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 618.955,
+    "tpot_p50": 15.05,
+    "ttft_p50": 7.437,
+    "ttft_p90": 14.152,
+    "p_util": 0.845,
+    "per_card": 23.56,
+    "done_rate": 24.728,
+    "uncached": 5201.663,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 87.3,
+     "late": 108.3,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 316,
+     "late": 242,
+     "other engine": 25
+    },
+    "state_write_share": 0.3545,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9876846493440.0,
+    "l3_end_vs_line": 0.9296,
+    "l3_peak_vs_line": 0.9296,
+    "ok": true,
+    "slot_idle_share": 0.3248
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 618.113,
+     "tpot_p50": 15.044,
+     "ttft_p50": 4.791,
+     "ttft_p90": 10.965,
+     "p_util": 0.834,
+     "per_card": 23.495,
+     "done_rate": 24.716,
+     "uncached": 5137.742,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.6,
+      "late": 95.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 227,
+      "other engine": 25
+     },
+     "state_write_share": 0.3418,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9586575192960.0,
+     "l3_end_vs_line": 0.9023,
+     "l3_peak_vs_line": 0.9023,
+     "ok": true,
+     "slot_idle_share": 0.3059
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 618.955,
+     "tpot_p50": 15.05,
+     "ttft_p50": 7.437,
+     "ttft_p90": 14.152,
+     "p_util": 0.845,
+     "per_card": 23.56,
+     "done_rate": 24.728,
+     "uncached": 5201.663,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.3,
+      "late": 108.3,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 316,
+      "late": 242,
+      "other engine": 25
+     },
+     "state_write_share": 0.3545,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9876846493440.0,
+     "l3_end_vs_line": 0.9296,
+     "l3_peak_vs_line": 0.9296,
+     "ok": true,
+     "slot_idle_share": 0.3248
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 620.717,
+     "tpot_p50": 15.05,
+     "ttft_p50": 9.991,
+     "ttft_p90": 17.454,
+     "p_util": 0.854,
+     "per_card": 23.577,
+     "done_rate": 24.709,
+     "uncached": 5259.67,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.9,
+      "late": 112.2,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 256,
+      "other engine": 21
+     },
+     "state_write_share": 0.3733,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10220619353280.0,
+     "l3_end_vs_line": 0.962,
+     "l3_peak_vs_line": 0.962,
+     "ok": false,
+     "slot_idle_share": 0.3271
+    }
+   ],
+   "seconds": 70
+  },
+  {
+   "name": "3a 6PP4 CA D实测低 名额24 早分配（现状）",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 618.142,
+    "tpot_p50": 15.044,
+    "ttft_p50": 7.303,
+    "ttft_p90": 14.456,
+    "p_util": 0.87,
+    "per_card": 23.505,
+    "done_rate": 24.684,
+    "uncached": 5225.027,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.8,
+     "late": 111.5,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 243,
+     "other engine": 23
+    },
+    "state_write_share": 0.3557,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9887615564160.0,
+    "l3_end_vs_line": 0.9307,
+    "l3_peak_vs_line": 0.9307,
+    "ok": true,
+    "slot_idle_share": 0.3268
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 616.925,
+     "tpot_p50": 15.043,
+     "ttft_p50": 4.818,
+     "ttft_p90": 11.089,
+     "p_util": 0.857,
+     "per_card": 23.445,
+     "done_rate": 24.681,
+     "uncached": 5147.961,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.1,
+      "late": 99.4,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 225,
+      "other engine": 25
+     },
+     "state_write_share": 0.3427,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9584540390720.0,
+     "l3_end_vs_line": 0.9021,
+     "l3_peak_vs_line": 0.9021,
+     "ok": true,
+     "slot_idle_share": 0.3113
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 618.142,
+     "tpot_p50": 15.044,
+     "ttft_p50": 7.303,
+     "ttft_p90": 14.456,
+     "p_util": 0.87,
+     "per_card": 23.505,
+     "done_rate": 24.684,
+     "uncached": 5225.027,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.8,
+      "late": 111.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 243,
+      "other engine": 23
+     },
+     "state_write_share": 0.3557,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9887615564160.0,
+     "l3_end_vs_line": 0.9307,
+     "l3_peak_vs_line": 0.9307,
+     "ok": true,
+     "slot_idle_share": 0.3268
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 618.859,
+     "tpot_p50": 15.048,
+     "ttft_p50": 10.031,
+     "ttft_p90": 17.675,
+     "p_util": 0.879,
+     "per_card": 23.503,
+     "done_rate": 24.662,
+     "uncached": 5284.488,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 88.2,
+      "late": 117.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 276,
+      "other engine": 24
+     },
+     "state_write_share": 0.3735,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10211235144000.0,
+     "l3_end_vs_line": 0.9611,
+     "l3_peak_vs_line": 0.9611,
+     "ok": false,
+     "slot_idle_share": 0.3308
+    }
+   ],
+   "seconds": 70
+  },
+  {
+   "name": "3b 6PP4 CA D实测低 名额24 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 24,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 621.366,
+    "tpot_p50": 15.062,
+    "ttft_p50": 6.888,
+    "ttft_p90": 13.956,
+    "p_util": 0.87,
+    "per_card": 23.684,
+    "done_rate": 24.831,
+    "uncached": 5196.077,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.5,
+     "late": 102.9,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 239,
+     "other engine": 20
+    },
+    "state_write_share": 0.3538,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9918192076160.0,
+    "l3_end_vs_line": 0.9335,
+    "l3_peak_vs_line": 0.9335,
+    "ok": true,
+    "slot_idle_share": 0.4803
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 619.128,
+     "tpot_p50": 15.053,
+     "ttft_p50": 4.618,
+     "ttft_p90": 10.558,
+     "p_util": 0.857,
+     "per_card": 23.569,
+     "done_rate": 24.764,
+     "uncached": 5135.88,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 95.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 212,
+      "other engine": 22
+     },
+     "state_write_share": 0.3423,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9608353581760.0,
+     "l3_end_vs_line": 0.9044,
+     "l3_peak_vs_line": 0.9044,
+     "ok": true,
+     "slot_idle_share": 0.3654
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 621.366,
+     "tpot_p50": 15.062,
+     "ttft_p50": 6.888,
+     "ttft_p90": 13.956,
+     "p_util": 0.87,
+     "per_card": 23.684,
+     "done_rate": 24.831,
+     "uncached": 5196.077,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.5,
+      "late": 102.9,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 239,
+      "other engine": 20
+     },
+     "state_write_share": 0.3538,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9918192076160.0,
+     "l3_end_vs_line": 0.9335,
+     "l3_peak_vs_line": 0.9335,
+     "ok": true,
+     "slot_idle_share": 0.4803
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 622.825,
+     "tpot_p50": 15.061,
+     "ttft_p50": 9.464,
+     "ttft_p90": 17.013,
+     "p_util": 0.88,
+     "per_card": 23.709,
+     "done_rate": 24.818,
+     "uncached": 5255.625,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.7,
+      "late": 117.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 265,
+      "other engine": 23
+     },
+     "state_write_share": 0.3723,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10253165331200.0,
+     "l3_end_vs_line": 0.9651,
+     "l3_peak_vs_line": 0.9651,
+     "ok": false,
+     "slot_idle_share": 0.5699
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "3c 6PP4 CA P四项 D实测低 名额24 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 24,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 621.423,
+    "tpot_p50": 15.063,
+    "ttft_p50": 7.015,
+    "ttft_p90": 13.866,
+    "p_util": 0.848,
+    "per_card": 23.69,
+    "done_rate": 24.827,
+    "uncached": 5199.925,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 87.1,
+     "late": 107.4,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 238,
+     "other engine": 24
+    },
+    "state_write_share": 0.3539,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9899723514240.0,
+    "l3_end_vs_line": 0.9318,
+    "l3_peak_vs_line": 0.9318,
+    "ok": true,
+    "slot_idle_share": 0.4813
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 619.116,
+     "tpot_p50": 15.05,
+     "ttft_p50": 4.732,
+     "ttft_p90": 10.644,
+     "p_util": 0.835,
+     "per_card": 23.556,
+     "done_rate": 24.768,
+     "uncached": 5134.22,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.8,
+      "late": 93.1,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 221,
+      "other engine": 27
+     },
+     "state_write_share": 0.3415,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9601537278720.0,
+     "l3_end_vs_line": 0.9037,
+     "l3_peak_vs_line": 0.9037,
+     "ok": true,
+     "slot_idle_share": 0.3656
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 621.423,
+     "tpot_p50": 15.063,
+     "ttft_p50": 7.015,
+     "ttft_p90": 13.866,
+     "p_util": 0.848,
+     "per_card": 23.69,
+     "done_rate": 24.827,
+     "uncached": 5199.925,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.1,
+      "late": 107.4,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 238,
+      "other engine": 24
+     },
+     "state_write_share": 0.3539,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9899723514240.0,
+     "l3_end_vs_line": 0.9318,
+     "l3_peak_vs_line": 0.9318,
+     "ok": true,
+     "slot_idle_share": 0.4813
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 623.278,
+     "tpot_p50": 15.064,
+     "ttft_p50": 9.579,
+     "ttft_p90": 16.896,
+     "p_util": 0.854,
+     "per_card": 23.729,
+     "done_rate": 24.824,
+     "uncached": 5238.56,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.6,
+      "late": 111.3,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 328,
+      "late": 267,
+      "other engine": 21
+     },
+     "state_write_share": 0.3715,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10252936056960.0,
+     "l3_end_vs_line": 0.965,
+     "l3_peak_vs_line": 0.965,
+     "ok": false,
+     "slot_idle_share": 0.5709
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "2 6PP4 CA P四项 D实测低 名额25 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.437,
+     "tpot_p50": 15.445,
+     "ttft_p50": 3.673,
+     "ttft_p90": 9.368,
+     "p_util": 0.839,
+     "per_card": 24.343,
+     "done_rate": 24.97,
+     "uncached": 5118.823,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 90.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 214,
+      "other engine": 21
+     },
+     "state_write_share": 0.3393,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9634201465920.0,
+     "l3_end_vs_line": 0.9068,
+     "l3_peak_vs_line": 0.9068,
+     "ok": false,
+     "slot_idle_share": 0.2704
+    }
+   ],
+   "seconds": 24
+  },
+  {
+   "name": "3a 6PP4 CA D实测低 名额25 早分配（现状）",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 622.344,
+     "tpot_p50": 15.444,
+     "ttft_p50": 3.654,
+     "ttft_p90": 9.288,
+     "p_util": 0.859,
+     "per_card": 24.275,
+     "done_rate": 24.909,
+     "uncached": 5116.24,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.8,
+      "late": 90.6,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 214,
+      "other engine": 29
+     },
+     "state_write_share": 0.3398,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9616862823040.0,
+     "l3_end_vs_line": 0.9052,
+     "l3_peak_vs_line": 0.9052,
+     "ok": false,
+     "slot_idle_share": 0.2723
+    }
+   ],
+   "seconds": 23
+  },
+  {
+   "name": "3b 6PP4 CA D实测低 名额25 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 25,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.143,
+     "tpot_p50": 15.449,
+     "ttft_p50": 3.574,
+     "ttft_p90": 9.401,
+     "p_util": 0.862,
+     "per_card": 24.294,
+     "done_rate": 24.939,
+     "uncached": 5127.381,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.2,
+      "late": 97.2,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 222,
+      "other engine": 26
+     },
+     "state_write_share": 0.34,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9637356464960.0,
+     "l3_end_vs_line": 0.9071,
+     "l3_peak_vs_line": 0.9071,
+     "ok": false,
+     "slot_idle_share": 0.3014
+    }
+   ],
+   "seconds": 23
+  },
+  {
+   "name": "3c 6PP4 CA P四项 D实测低 名额25 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.0254,
+    "cap": 25,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.266,
+     "tpot_p50": 15.457,
+     "ttft_p50": 3.678,
+     "ttft_p90": 9.165,
+     "p_util": 0.84,
+     "per_card": 24.351,
+     "done_rate": 24.982,
+     "uncached": 5121.135,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.5,
+      "late": 91.3,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 208,
+      "other engine": 24
+     },
+     "state_write_share": 0.3394,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9644919514880.0,
+     "l3_end_vs_line": 0.9078,
+     "l3_peak_vs_line": 0.9078,
+     "ok": false,
+     "slot_idle_share": 0.2959
+    }
+   ],
+   "seconds": 23
+  },
+  {
+   "name": "2 6PP4 CA P四项 D实测高 名额24 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 624.802,
+    "tpot_p50": 14.948,
+    "ttft_p50": 6.983,
+    "ttft_p90": 13.734,
+    "p_util": 0.848,
+    "per_card": 23.583,
+    "done_rate": 24.893,
+    "uncached": 5191.3,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.6,
+     "late": 109.7,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 315,
+     "late": 246,
+     "other engine": 23
+    },
+    "state_write_share": 0.3524,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9899797582400.0,
+    "l3_end_vs_line": 0.9318,
+    "l3_peak_vs_line": 0.9318,
+    "ok": true,
+    "slot_idle_share": 0.324
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 622.758,
+     "tpot_p50": 14.943,
+     "ttft_p50": 4.476,
+     "ttft_p90": 10.372,
+     "p_util": 0.836,
+     "per_card": 23.515,
+     "done_rate": 24.875,
+     "uncached": 5118.202,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.9,
+      "late": 89.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 216,
+      "other engine": 22
+     },
+     "state_write_share": 0.3388,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9577781141760.0,
+     "l3_end_vs_line": 0.9015,
+     "l3_peak_vs_line": 0.9015,
+     "ok": true,
+     "slot_idle_share": 0.2993
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 624.802,
+     "tpot_p50": 14.948,
+     "ttft_p50": 6.983,
+     "ttft_p90": 13.734,
+     "p_util": 0.848,
+     "per_card": 23.583,
+     "done_rate": 24.893,
+     "uncached": 5191.3,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.6,
+      "late": 109.7,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 315,
+      "late": 246,
+      "other engine": 23
+     },
+     "state_write_share": 0.3524,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9899797582400.0,
+     "l3_end_vs_line": 0.9318,
+     "l3_peak_vs_line": 0.9318,
+     "ok": true,
+     "slot_idle_share": 0.324
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 624.437,
+     "tpot_p50": 14.945,
+     "ttft_p50": 9.588,
+     "ttft_p90": 16.977,
+     "p_util": 0.858,
+     "per_card": 23.577,
+     "done_rate": 24.857,
+     "uncached": 5254.161,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.2,
+      "late": 110.8,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 255,
+      "other engine": 25
+     },
+     "state_write_share": 0.3715,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10254060977920.0,
+     "l3_end_vs_line": 0.9651,
+     "l3_peak_vs_line": 0.9651,
+     "ok": false,
+     "slot_idle_share": 0.3262
+    }
+   ],
+   "seconds": 70
+  },
+  {
+   "name": "3a 6PP4 CA D实测高 名额24 早分配（现状）",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 24,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 622.174,
+    "tpot_p50": 14.94,
+    "ttft_p50": 7.024,
+    "ttft_p90": 13.78,
+    "p_util": 0.872,
+    "per_card": 23.514,
+    "done_rate": 24.853,
+    "uncached": 5205.753,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.9,
+     "late": 113.6,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 238,
+     "other engine": 23
+    },
+    "state_write_share": 0.3537,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9897074999040.0,
+    "l3_end_vs_line": 0.9315,
+    "l3_peak_vs_line": 0.9315,
+    "ok": true,
+    "slot_idle_share": 0.3258
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 621.054,
+     "tpot_p50": 14.936,
+     "ttft_p50": 4.539,
+     "ttft_p90": 10.706,
+     "p_util": 0.862,
+     "per_card": 23.427,
+     "done_rate": 24.83,
+     "uncached": 5148.876,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.7,
+      "late": 97.2,
+      "other engine": 1.5
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 220,
+      "other engine": 33
+     },
+     "state_write_share": 0.3403,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9614279880320.0,
+     "l3_end_vs_line": 0.9049,
+     "l3_peak_vs_line": 0.9049,
+     "ok": true,
+     "slot_idle_share": 0.3057
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 622.174,
+     "tpot_p50": 14.94,
+     "ttft_p50": 7.024,
+     "ttft_p90": 13.78,
+     "p_util": 0.872,
+     "per_card": 23.514,
+     "done_rate": 24.853,
+     "uncached": 5205.753,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.9,
+      "late": 113.6,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 238,
+      "other engine": 23
+     },
+     "state_write_share": 0.3537,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9897074999040.0,
+     "l3_end_vs_line": 0.9315,
+     "l3_peak_vs_line": 0.9315,
+     "ok": true,
+     "slot_idle_share": 0.3258
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 623.76,
+     "tpot_p50": 14.942,
+     "ttft_p50": 9.607,
+     "ttft_p90": 17.109,
+     "p_util": 0.879,
+     "per_card": 23.526,
+     "done_rate": 24.848,
+     "uncached": 5246.686,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.3,
+      "late": 117.6,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 276,
+      "other engine": 16
+     },
+     "state_write_share": 0.3691,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10211444515520.0,
+     "l3_end_vs_line": 0.9611,
+     "l3_peak_vs_line": 0.9611,
+     "ok": false,
+     "slot_idle_share": 0.3293
+    }
+   ],
+   "seconds": 73
+  },
+  {
+   "name": "3b 6PP4 CA D实测高 名额24 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 24,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 625.37,
+    "tpot_p50": 14.955,
+    "ttft_p50": 6.601,
+    "ttft_p90": 13.689,
+    "p_util": 0.876,
+    "per_card": 23.656,
+    "done_rate": 24.968,
+    "uncached": 5204.36,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.7,
+     "late": 103.5,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 317,
+     "late": 243,
+     "other engine": 24
+    },
+    "state_write_share": 0.3531,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9935205728640.0,
+    "l3_end_vs_line": 0.9351,
+    "l3_peak_vs_line": 0.9351,
+    "ok": true,
+    "slot_idle_share": 0.4668
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 621.997,
+     "tpot_p50": 14.946,
+     "ttft_p50": 4.437,
+     "ttft_p90": 10.335,
+     "p_util": 0.859,
+     "per_card": 23.499,
+     "done_rate": 24.868,
+     "uncached": 5124.643,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.5,
+      "late": 91.9,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 217,
+      "other engine": 24
+     },
+     "state_write_share": 0.3402,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9608428890560.0,
+     "l3_end_vs_line": 0.9044,
+     "l3_peak_vs_line": 0.9044,
+     "ok": true,
+     "slot_idle_share": 0.3583
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 625.37,
+     "tpot_p50": 14.955,
+     "ttft_p50": 6.601,
+     "ttft_p90": 13.689,
+     "p_util": 0.876,
+     "per_card": 23.656,
+     "done_rate": 24.968,
+     "uncached": 5204.36,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.7,
+      "late": 103.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 317,
+      "late": 243,
+      "other engine": 24
+     },
+     "state_write_share": 0.3531,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9935205728640.0,
+     "l3_end_vs_line": 0.9351,
+     "l3_peak_vs_line": 0.9351,
+     "ok": true,
+     "slot_idle_share": 0.4668
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 626.869,
+     "tpot_p50": 14.956,
+     "ttft_p50": 9.173,
+     "ttft_p90": 16.82,
+     "p_util": 0.887,
+     "per_card": 23.684,
+     "done_rate": 24.954,
+     "uncached": 5272.009,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.9,
+      "late": 113.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 328,
+      "late": 271,
+      "other engine": 22
+     },
+     "state_write_share": 0.3705,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10273683407680.0,
+     "l3_end_vs_line": 0.967,
+     "l3_peak_vs_line": 0.967,
+     "ok": false,
+     "slot_idle_share": 0.5636
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "3c 6PP4 CA P四项 D实测高 名额24 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 24,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 625.647,
+    "tpot_p50": 14.959,
+    "ttft_p50": 6.747,
+    "ttft_p90": 13.323,
+    "p_util": 0.853,
+    "per_card": 23.665,
+    "done_rate": 24.963,
+    "uncached": 5203.651,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.4,
+     "late": 102.1,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 232,
+     "other engine": 24
+    },
+    "state_write_share": 0.3541,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9949633757760.0,
+    "l3_end_vs_line": 0.9365,
+    "l3_peak_vs_line": 0.9365,
+    "ok": true,
+    "slot_idle_share": 0.4683
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 623.4,
+     "tpot_p50": 14.952,
+     "ttft_p50": 4.42,
+     "ttft_p90": 10.007,
+     "p_util": 0.839,
+     "per_card": 23.567,
+     "done_rate": 24.906,
+     "uncached": 5129.235,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.1,
+      "late": 96.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 222,
+      "other engine": 26
+     },
+     "state_write_share": 0.34,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9622855075520.0,
+     "l3_end_vs_line": 0.9057,
+     "l3_peak_vs_line": 0.9057,
+     "ok": true,
+     "slot_idle_share": 0.3513
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 625.647,
+     "tpot_p50": 14.959,
+     "ttft_p50": 6.747,
+     "ttft_p90": 13.323,
+     "p_util": 0.853,
+     "per_card": 23.665,
+     "done_rate": 24.963,
+     "uncached": 5203.651,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.4,
+      "late": 102.1,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 232,
+      "other engine": 24
+     },
+     "state_write_share": 0.3541,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9949633757760.0,
+     "l3_end_vs_line": 0.9365,
+     "l3_peak_vs_line": 0.9365,
+     "ok": true,
+     "slot_idle_share": 0.4683
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 627.211,
+     "tpot_p50": 14.96,
+     "ttft_p50": 9.221,
+     "ttft_p90": 16.653,
+     "p_util": 0.863,
+     "per_card": 23.716,
+     "done_rate": 24.991,
+     "uncached": 5256.715,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 87.5,
+      "late": 114.8,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 256,
+      "other engine": 28
+     },
+     "state_write_share": 0.3702,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10279565132800.0,
+     "l3_end_vs_line": 0.9676,
+     "l3_peak_vs_line": 0.9676,
+     "ok": false,
+     "slot_idle_share": 0.5635
+    }
+   ],
+   "seconds": 72
+  },
+  {
+   "name": "2 6PP4 CA P四项 D实测高 名额25 早分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 629.241,
+    "tpot_p50": 15.361,
+    "ttft_p50": 5.835,
+    "ttft_p90": 12.383,
+    "p_util": 0.856,
+    "per_card": 24.399,
+    "done_rate": 25.129,
+    "uncached": 5189.639,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.8,
+     "late": 99.8,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 232,
+     "other engine": 23
+    },
+    "state_write_share": 0.3526,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9964960388160.0,
+    "l3_end_vs_line": 0.9379,
+    "l3_peak_vs_line": 0.9379,
+    "ok": true,
+    "slot_idle_share": 0.3056
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 626.781,
+     "tpot_p50": 15.335,
+     "ttft_p50": 3.492,
+     "ttft_p90": 8.994,
+     "p_util": 0.84,
+     "per_card": 24.29,
+     "done_rate": 25.076,
+     "uncached": 5100.974,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.8,
+      "late": 85.5,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 301,
+      "late": 203,
+      "other engine": 25
+     },
+     "state_write_share": 0.3376,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9627901103680.0,
+     "l3_end_vs_line": 0.9062,
+     "l3_peak_vs_line": 0.9062,
+     "ok": true,
+     "slot_idle_share": 0.2657
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 629.241,
+     "tpot_p50": 15.361,
+     "ttft_p50": 5.835,
+     "ttft_p90": 12.383,
+     "p_util": 0.856,
+     "per_card": 24.399,
+     "done_rate": 25.129,
+     "uncached": 5189.639,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.8,
+      "late": 99.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 232,
+      "other engine": 23
+     },
+     "state_write_share": 0.3526,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9964960388160.0,
+     "l3_end_vs_line": 0.9379,
+     "l3_peak_vs_line": 0.9379,
+     "ok": true,
+     "slot_idle_share": 0.3056
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 631.352,
+     "tpot_p50": 15.363,
+     "ttft_p50": 8.341,
+     "ttft_p90": 15.351,
+     "p_util": 0.866,
+     "per_card": 24.483,
+     "done_rate": 25.149,
+     "uncached": 5242.741,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.7,
+      "late": 107.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 246,
+      "other engine": 27
+     },
+     "state_write_share": 0.3688,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10309324523520.0,
+     "l3_end_vs_line": 0.9704,
+     "l3_peak_vs_line": 0.9704,
+     "ok": false,
+     "slot_idle_share": 0.3098
+    }
+   ],
+   "seconds": 72
+  },
+  {
+   "name": "3a 6PP4 CA D实测高 名额25 早分配（现状）",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 25,
+    "early_slot": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 628.98,
+    "tpot_p50": 15.344,
+    "ttft_p50": 5.743,
+    "ttft_p90": 12.568,
+    "p_util": 0.879,
+    "per_card": 24.364,
+    "done_rate": 25.109,
+    "uncached": 5192.519,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 86.0,
+     "late": 97.0,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 237,
+     "other engine": 26
+    },
+    "state_write_share": 0.3517,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9956069388800.0,
+    "l3_end_vs_line": 0.9371,
+    "l3_peak_vs_line": 0.9371,
+    "ok": true,
+    "slot_idle_share": 0.3048
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 624.924,
+     "tpot_p50": 15.321,
+     "ttft_p50": 3.436,
+     "ttft_p90": 9.232,
+     "p_util": 0.863,
+     "per_card": 24.185,
+     "done_rate": 25.006,
+     "uncached": 5118.006,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 89.5,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 302,
+      "late": 210,
+      "other engine": 27
+     },
+     "state_write_share": 0.338,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9623210178880.0,
+     "l3_end_vs_line": 0.9058,
+     "l3_peak_vs_line": 0.9058,
+     "ok": true,
+     "slot_idle_share": 0.2719
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 628.98,
+     "tpot_p50": 15.344,
+     "ttft_p50": 5.743,
+     "ttft_p90": 12.568,
+     "p_util": 0.879,
+     "per_card": 24.364,
+     "done_rate": 25.109,
+     "uncached": 5192.519,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.0,
+      "late": 97.0,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 237,
+      "other engine": 26
+     },
+     "state_write_share": 0.3517,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9956069388800.0,
+     "l3_end_vs_line": 0.9371,
+     "l3_peak_vs_line": 0.9371,
+     "ok": true,
+     "slot_idle_share": 0.3048
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 630.261,
+     "tpot_p50": 15.351,
+     "ttft_p50": 8.32,
+     "ttft_p90": 15.623,
+     "p_util": 0.891,
+     "per_card": 24.411,
+     "done_rate": 25.103,
+     "uncached": 5267.099,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.7,
+      "late": 113.8,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 265,
+      "other engine": 29
+     },
+     "state_write_share": 0.3696,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10302256772480.0,
+     "l3_end_vs_line": 0.9697,
+     "l3_peak_vs_line": 0.9697,
+     "ok": false,
+     "slot_idle_share": 0.3131
+    }
+   ],
+   "seconds": 72
+  },
+  {
+   "name": "3b 6PP4 CA D实测高 名额25 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0469,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 25,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 631.713,
+    "tpot_p50": 15.373,
+    "ttft_p50": 5.41,
+    "ttft_p90": 12.085,
+    "p_util": 0.883,
+    "per_card": 24.547,
+    "done_rate": 25.231,
+    "uncached": 5191.18,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.4,
+     "late": 95.0,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 226,
+     "other engine": 26
+    },
+    "state_write_share": 0.3534,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9985112802560.0,
+    "l3_end_vs_line": 0.9398,
+    "l3_peak_vs_line": 0.9398,
+    "ok": true,
+    "slot_idle_share": 0.3928
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 624.6,
+     "tpot_p50": 15.33,
+     "ttft_p50": 3.441,
+     "ttft_p90": 9.148,
+     "p_util": 0.863,
+     "per_card": 24.206,
+     "done_rate": 25.023,
+     "uncached": 5112.992,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.0,
+      "late": 90.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 212,
+      "other engine": 21
+     },
+     "state_write_share": 0.34,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9655769182080.0,
+     "l3_end_vs_line": 0.9088,
+     "l3_peak_vs_line": 0.9088,
+     "ok": true,
+     "slot_idle_share": 0.2977
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 631.713,
+     "tpot_p50": 15.373,
+     "ttft_p50": 5.41,
+     "ttft_p90": 12.085,
+     "p_util": 0.883,
+     "per_card": 24.547,
+     "done_rate": 25.231,
+     "uncached": 5191.18,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.4,
+      "late": 95.0,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 226,
+      "other engine": 26
+     },
+     "state_write_share": 0.3534,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9985112802560.0,
+     "l3_end_vs_line": 0.9398,
+     "l3_peak_vs_line": 0.9398,
+     "ok": true,
+     "slot_idle_share": 0.3928
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 632.808,
+     "tpot_p50": 15.371,
+     "ttft_p50": 7.816,
+     "ttft_p90": 15.461,
+     "p_util": 0.897,
+     "per_card": 24.551,
+     "done_rate": 25.238,
+     "uncached": 5273.593,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.7,
+      "late": 119.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 267,
+      "other engine": 22
+     },
+     "state_write_share": 0.3699,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10359785820480.0,
+     "l3_end_vs_line": 0.9751,
+     "l3_peak_vs_line": 0.9751,
+     "ok": false,
+     "slot_idle_share": 0.486
+    }
+   ],
+   "seconds": 71
+  },
+  {
+   "name": "3c 6PP4 CA P四项 D实测高 名额25 晚分配",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "p_gain": 0.0746,
+    "l3_scale": 1.054,
+    "grid": [
+     1760,
+     1824,
+     1888,
+     1952,
+     2016
+    ],
+    "d_step_rel": 0.032,
+    "cap": 25,
+    "early_slot": 0
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 631.229,
+    "tpot_p50": 15.372,
+    "ttft_p50": 5.625,
+    "ttft_p90": 11.94,
+    "p_util": 0.861,
+    "per_card": 24.529,
+    "done_rate": 25.234,
+    "uncached": 5193.107,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.5,
+     "late": 94.4,
+     "other engine": 1.3
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 232,
+     "other engine": 28
+    },
+    "state_write_share": 0.353,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 9987079981760.0,
+    "l3_end_vs_line": 0.94,
+    "l3_peak_vs_line": 0.94,
+    "ok": true,
+    "slot_idle_share": 0.3924
+   },
+   "scan": [
+    {
+     "lanes": 1760,
+     "per_gpu": 626.507,
+     "tpot_p50": 15.347,
+     "ttft_p50": 3.446,
+     "ttft_p90": 8.763,
+     "p_util": 0.841,
+     "per_card": 24.28,
+     "done_rate": 25.068,
+     "uncached": 5108.665,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.7,
+      "late": 89.3,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 300,
+      "late": 206,
+      "other engine": 26
+     },
+     "state_write_share": 0.3387,
+     "l3_bytes_start": 2523452504640.0,
+     "l3_bytes_end": 9655071843520.0,
+     "l3_end_vs_line": 0.9088,
+     "l3_peak_vs_line": 0.9088,
+     "ok": true,
+     "slot_idle_share": 0.2875
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 631.229,
+     "tpot_p50": 15.372,
+     "ttft_p50": 5.625,
+     "ttft_p90": 11.94,
+     "p_util": 0.861,
+     "per_card": 24.529,
+     "done_rate": 25.234,
+     "uncached": 5193.107,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.5,
+      "late": 94.4,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 232,
+      "other engine": 28
+     },
+     "state_write_share": 0.353,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9987079981760.0,
+     "l3_end_vs_line": 0.94,
+     "l3_peak_vs_line": 0.94,
+     "ok": true,
+     "slot_idle_share": 0.3924
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 633.674,
+     "tpot_p50": 15.383,
+     "ttft_p50": 7.956,
+     "ttft_p90": 15.05,
+     "p_util": 0.871,
+     "per_card": 24.635,
+     "done_rate": 25.254,
+     "uncached": 5251.772,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 86.5,
+      "late": 111.9,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 255,
+      "other engine": 27
+     },
+     "state_write_share": 0.37,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10354670795200.0,
+     "l3_end_vs_line": 0.9746,
+     "l3_peak_vs_line": 0.9746,
+     "ok": false,
+     "slot_idle_share": 0.4808
+    }
+   ],
+   "seconds": 72
+  },
+  {
+   "name": "4 5PP4 CA 四项+分块 D实测低 早分配",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1536,
+     1568,
+     1600,
+     1632,
+     1664
+    ],
+    "early_slot": 1,
+    "p_gain": 0.1015,
+    "d_step_rel": 0.0254
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1568,
+    "per_gpu": 644.828,
+    "tpot_p50": 14.525,
+    "ttft_p50": 1.449,
+    "ttft_p90": 7.325,
+    "p_util": 0.892,
+    "per_card": 20.954,
+    "done_rate": 23.009,
+    "uncached": 5046.929,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 63.2,
+     "late": 66.7,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 254,
+     "late": 175,
+     "other engine": 21
+    },
+    "state_write_share": 0.343,
+    "l3_bytes_start": 2256506567680.0,
+    "l3_bytes_end": 8820464731200.0,
+    "l3_end_vs_line": 0.8302,
+    "l3_peak_vs_line": 0.8302,
+    "ok": true,
+    "slot_idle_share": 0.2153
+   },
+   "scan": [
+    {
+     "lanes": 1536,
+     "per_gpu": 638.609,
+     "tpot_p50": 14.151,
+     "ttft_p50": 1.375,
+     "ttft_p90": 6.858,
+     "p_util": 0.878,
+     "per_card": 20.429,
+     "done_rate": 22.742,
+     "uncached": 5027.735,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 63.2,
+      "late": 69.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 250,
+      "late": 163,
+      "other engine": 22
+     },
+     "state_write_share": 0.3388,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8642334601280.0,
+     "l3_end_vs_line": 0.8134,
+     "l3_peak_vs_line": 0.8134,
+     "ok": true,
+     "slot_idle_share": 0.2024
+    },
+    {
+     "lanes": 1568,
+     "per_gpu": 644.828,
+     "tpot_p50": 14.525,
+     "ttft_p50": 1.449,
+     "ttft_p90": 7.325,
+     "p_util": 0.892,
+     "per_card": 20.954,
+     "done_rate": 23.009,
+     "uncached": 5046.929,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 63.2,
+      "late": 66.7,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 254,
+      "late": 175,
+      "other engine": 21
+     },
+     "state_write_share": 0.343,
+     "l3_bytes_start": 2256506567680.0,
+     "l3_bytes_end": 8820464731200.0,
+     "l3_end_vs_line": 0.8302,
+     "l3_peak_vs_line": 0.8302,
+     "ok": true,
+     "slot_idle_share": 0.2153
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 652.005,
+     "tpot_p50": 14.708,
+     "ttft_p50": 1.785,
+     "ttft_p90": 8.74,
+     "p_util": 0.908,
+     "per_card": 21.599,
+     "done_rate": 23.384,
+     "uncached": 5051.711,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 60.9,
+      "late": 72.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 258,
+      "late": 197,
+      "other engine": 18
+     },
+     "state_write_share": 0.3494,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9042274394880.0,
+     "l3_end_vs_line": 0.8511,
+     "l3_peak_vs_line": 0.8511,
+     "ok": false,
+     "slot_idle_share": 0.243
+    }
+   ],
+   "seconds": 59
+  },
+  {
+   "name": "4 5PP4 CA 四项+分块+三投影FP8 一比一+0.85% D实测低 早分配",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1536,
+     1568,
+     1600,
+     1632,
+     1664
+    ],
+    "early_slot": 1,
+    "p_gain": 0.1109,
+    "d_step_rel": 0.0254
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1568,
+    "per_gpu": 646.219,
+    "tpot_p50": 14.537,
+    "ttft_p50": 1.434,
+    "ttft_p90": 6.776,
+    "p_util": 0.89,
+    "per_card": 21.051,
+    "done_rate": 23.047,
+    "uncached": 5067.463,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 63.1,
+     "late": 64.5,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 254,
+     "late": 181,
+     "other engine": 20
+    },
+    "state_write_share": 0.3434,
+    "l3_bytes_start": 2256506567680.0,
+    "l3_bytes_end": 8833045848000.0,
+    "l3_end_vs_line": 0.8314,
+    "l3_peak_vs_line": 0.8314,
+    "ok": true,
+    "slot_idle_share": 0.2052
+   },
+   "scan": [
+    {
+     "lanes": 1536,
+     "per_gpu": 638.547,
+     "tpot_p50": 14.239,
+     "ttft_p50": 1.354,
+     "ttft_p90": 6.583,
+     "p_util": 0.878,
+     "per_card": 20.463,
+     "done_rate": 22.762,
+     "uncached": 5064.674,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 63.1,
+      "late": 71.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 250,
+      "late": 175,
+      "other engine": 19
+     },
+     "state_write_share": 0.3398,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8660166359040.0,
+     "l3_end_vs_line": 0.8151,
+     "l3_peak_vs_line": 0.8151,
+     "ok": true,
+     "slot_idle_share": 0.2026
+    },
+    {
+     "lanes": 1568,
+     "per_gpu": 646.219,
+     "tpot_p50": 14.537,
+     "ttft_p50": 1.434,
+     "ttft_p90": 6.776,
+     "p_util": 0.89,
+     "per_card": 21.051,
+     "done_rate": 23.047,
+     "uncached": 5067.463,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 63.1,
+      "late": 64.5,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 254,
+      "late": 181,
+      "other engine": 20
+     },
+     "state_write_share": 0.3434,
+     "l3_bytes_start": 2256506567680.0,
+     "l3_bytes_end": 8833045848000.0,
+     "l3_end_vs_line": 0.8314,
+     "l3_peak_vs_line": 0.8314,
+     "ok": true,
+     "slot_idle_share": 0.2052
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 653.683,
+     "tpot_p50": 14.741,
+     "ttft_p50": 1.743,
+     "ttft_p90": 8.304,
+     "p_util": 0.904,
+     "per_card": 21.665,
+     "done_rate": 23.448,
+     "uncached": 5057.545,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 61.5,
+      "late": 70.1,
+      "other engine": 0.7
+     },
+     "lost_by": {
+      "not run": 257,
+      "late": 190,
+      "other engine": 16
+     },
+     "state_write_share": 0.3483,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9054562028800.0,
+     "l3_end_vs_line": 0.8522,
+     "l3_peak_vs_line": 0.8522,
+     "ok": false,
+     "slot_idle_share": 0.2354
+    }
+   ],
+   "seconds": 59
+  },
+  {
+   "name": "4 5PP4 CA 四项+分块+三投影FP8 折算+0.3% D实测低 早分配",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1536,
+     1568,
+     1600,
+     1632,
+     1664
+    ],
+    "early_slot": 1,
+    "p_gain": 0.1048,
+    "d_step_rel": 0.0254
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1568,
+    "per_gpu": 644.155,
+    "tpot_p50": 14.523,
+    "ttft_p50": 1.466,
+    "ttft_p90": 7.368,
+    "p_util": 0.896,
+    "per_card": 20.978,
+    "done_rate": 22.982,
+    "uncached": 5089.46,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 62.6,
+     "late": 69.8,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 254,
+     "late": 189,
+     "other engine": 19
+    },
+    "state_write_share": 0.3465,
+    "l3_bytes_start": 2256506567680.0,
+    "l3_bytes_end": 8868559875200.0,
+    "l3_end_vs_line": 0.8347,
+    "l3_peak_vs_line": 0.8347,
+    "ok": true,
+    "slot_idle_share": 0.2171
+   },
+   "scan": [
+    {
+     "lanes": 1536,
+     "per_gpu": 638.984,
+     "tpot_p50": 14.231,
+     "ttft_p50": 1.363,
+     "ttft_p90": 6.689,
+     "p_util": 0.88,
+     "per_card": 20.473,
+     "done_rate": 22.77,
+     "uncached": 5047.493,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.0,
+      "late": 72.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 249,
+      "late": 171,
+      "other engine": 20
+     },
+     "state_write_share": 0.3379,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8641062255680.0,
+     "l3_end_vs_line": 0.8133,
+     "l3_peak_vs_line": 0.8133,
+     "ok": true,
+     "slot_idle_share": 0.198
+    },
+    {
+     "lanes": 1568,
+     "per_gpu": 644.155,
+     "tpot_p50": 14.523,
+     "ttft_p50": 1.466,
+     "ttft_p90": 7.368,
+     "p_util": 0.896,
+     "per_card": 20.978,
+     "done_rate": 22.982,
+     "uncached": 5089.46,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.6,
+      "late": 69.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 254,
+      "late": 189,
+      "other engine": 19
+     },
+     "state_write_share": 0.3465,
+     "l3_bytes_start": 2256506567680.0,
+     "l3_bytes_end": 8868559875200.0,
+     "l3_end_vs_line": 0.8347,
+     "l3_peak_vs_line": 0.8347,
+     "ok": true,
+     "slot_idle_share": 0.2171
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 652.813,
+     "tpot_p50": 14.728,
+     "ttft_p50": 1.733,
+     "ttft_p90": 8.174,
+     "p_util": 0.907,
+     "per_card": 21.621,
+     "done_rate": 23.425,
+     "uncached": 5053.379,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 60.8,
+      "late": 72.4,
+      "other engine": 0.7
+     },
+     "lost_by": {
+      "not run": 259,
+      "late": 185,
+      "other engine": 14
+     },
+     "state_write_share": 0.351,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9049584417920.0,
+     "l3_end_vs_line": 0.8518,
+     "l3_peak_vs_line": 0.8518,
+     "ok": false,
+     "slot_idle_share": 0.2365
+    }
+   ],
+   "seconds": 61
+  },
+  {
+   "name": "4 5PP4 CA 四项+分块 D实测高 早分配",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1536,
+     1568,
+     1600,
+     1632,
+     1664
+    ],
+    "early_slot": 1,
+    "p_gain": 0.1015,
+    "d_step_rel": 0.032
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1568,
+    "per_gpu": 645.879,
+    "tpot_p50": 14.295,
+    "ttft_p50": 1.464,
+    "ttft_p90": 7.391,
+    "p_util": 0.899,
+    "per_card": 20.748,
+    "done_rate": 23.037,
+    "uncached": 5079.57,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 62.5,
+     "late": 72.1,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 254,
+     "late": 190,
+     "other engine": 21
+    },
+    "state_write_share": 0.3446,
+    "l3_bytes_start": 2256506567680.0,
+    "l3_bytes_end": 8828496352320.0,
+    "l3_end_vs_line": 0.831,
+    "l3_peak_vs_line": 0.831,
+    "ok": true,
+    "slot_idle_share": 0.2201
+   },
+   "scan": [
+    {
+     "lanes": 1536,
+     "per_gpu": 640.454,
+     "tpot_p50": 14.064,
+     "ttft_p50": 1.367,
+     "ttft_p90": 6.775,
+     "p_util": 0.886,
+     "per_card": 20.282,
+     "done_rate": 22.809,
+     "uncached": 5053.317,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.6,
+      "late": 68.1,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 249,
+      "late": 179,
+      "other engine": 17
+     },
+     "state_write_share": 0.3391,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8663341614720.0,
+     "l3_end_vs_line": 0.8154,
+     "l3_peak_vs_line": 0.8154,
+     "ok": true,
+     "slot_idle_share": 0.2027
+    },
+    {
+     "lanes": 1568,
+     "per_gpu": 645.879,
+     "tpot_p50": 14.295,
+     "ttft_p50": 1.464,
+     "ttft_p90": 7.391,
+     "p_util": 0.899,
+     "per_card": 20.748,
+     "done_rate": 23.037,
+     "uncached": 5079.57,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.5,
+      "late": 72.1,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 254,
+      "late": 190,
+      "other engine": 21
+     },
+     "state_write_share": 0.3446,
+     "l3_bytes_start": 2256506567680.0,
+     "l3_bytes_end": 8828496352320.0,
+     "l3_end_vs_line": 0.831,
+     "l3_peak_vs_line": 0.831,
+     "ok": true,
+     "slot_idle_share": 0.2201
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 654.884,
+     "tpot_p50": 14.609,
+     "ttft_p50": 1.691,
+     "ttft_p90": 8.349,
+     "p_util": 0.912,
+     "per_card": 21.472,
+     "done_rate": 23.481,
+     "uncached": 5055.003,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 61.0,
+      "late": 71.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 257,
+      "late": 193,
+      "other engine": 21
+     },
+     "state_write_share": 0.3487,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9070304879360.0,
+     "l3_end_vs_line": 0.8537,
+     "l3_peak_vs_line": 0.8537,
+     "ok": false,
+     "slot_idle_share": 0.2412
+    }
+   ],
+   "seconds": 58
+  },
+  {
+   "name": "4 5PP4 CA 四项+分块+三投影FP8 一比一+0.85% D实测高 早分配",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1536,
+     1568,
+     1600,
+     1632,
+     1664
+    ],
+    "early_slot": 1,
+    "p_gain": 0.1109,
+    "d_step_rel": 0.032
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1568,
+    "per_gpu": 647.674,
+    "tpot_p50": 14.318,
+    "ttft_p50": 1.421,
+    "ttft_p90": 7.132,
+    "p_util": 0.892,
+    "per_card": 20.892,
+    "done_rate": 23.138,
+    "uncached": 5062.342,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 62.1,
+     "late": 68.9,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 254,
+     "late": 184,
+     "other engine": 21
+    },
+    "state_write_share": 0.3428,
+    "l3_bytes_start": 2256506567680.0,
+    "l3_bytes_end": 8859404816960.0,
+    "l3_end_vs_line": 0.8339,
+    "l3_peak_vs_line": 0.8339,
+    "ok": true,
+    "slot_idle_share": 0.2102
+   },
+   "scan": [
+    {
+     "lanes": 1536,
+     "per_gpu": 641.989,
+     "tpot_p50": 13.991,
+     "ttft_p50": 1.364,
+     "ttft_p90": 6.643,
+     "p_util": 0.878,
+     "per_card": 20.316,
+     "done_rate": 22.865,
+     "uncached": 5039.086,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.2,
+      "late": 72.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 250,
+      "late": 177,
+      "other engine": 21
+     },
+     "state_write_share": 0.3368,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8643134514560.0,
+     "l3_end_vs_line": 0.8135,
+     "l3_peak_vs_line": 0.8135,
+     "ok": true,
+     "slot_idle_share": 0.1965
+    },
+    {
+     "lanes": 1568,
+     "per_gpu": 647.674,
+     "tpot_p50": 14.318,
+     "ttft_p50": 1.421,
+     "ttft_p90": 7.132,
+     "p_util": 0.892,
+     "per_card": 20.892,
+     "done_rate": 23.138,
+     "uncached": 5062.342,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.1,
+      "late": 68.9,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 254,
+      "late": 184,
+      "other engine": 21
+     },
+     "state_write_share": 0.3428,
+     "l3_bytes_start": 2256506567680.0,
+     "l3_bytes_end": 8859404816960.0,
+     "l3_end_vs_line": 0.8339,
+     "l3_peak_vs_line": 0.8339,
+     "ok": true,
+     "slot_idle_share": 0.2102
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 656.317,
+     "tpot_p50": 14.623,
+     "ttft_p50": 1.662,
+     "ttft_p90": 8.118,
+     "p_util": 0.905,
+     "per_card": 21.558,
+     "done_rate": 23.523,
+     "uncached": 5050.889,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.1,
+      "late": 67.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 258,
+      "late": 195,
+      "other engine": 20
+     },
+     "state_write_share": 0.3492,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9041573229120.0,
+     "l3_end_vs_line": 0.851,
+     "l3_peak_vs_line": 0.851,
+     "ok": false,
+     "slot_idle_share": 0.231
+    }
+   ],
+   "seconds": 60
+  },
+  {
+   "name": "4 5PP4 CA 四项+分块+三投影FP8 折算+0.3% D实测高 早分配",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1536,
+     1568,
+     1600,
+     1632,
+     1664
+    ],
+    "early_slot": 1,
+    "p_gain": 0.1048,
+    "d_step_rel": 0.032
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1568,
+    "per_gpu": 646.988,
+    "tpot_p50": 14.349,
+    "ttft_p50": 1.436,
+    "ttft_p90": 7.343,
+    "p_util": 0.897,
+    "per_card": 20.817,
+    "done_rate": 23.062,
+    "uncached": 5075.764,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 62.4,
+     "late": 70.1,
+     "other engine": 0.7
+    },
+    "lost_by": {
+     "not run": 254,
+     "late": 189,
+     "other engine": 17
+    },
+    "state_write_share": 0.3444,
+    "l3_bytes_start": 2256506567680.0,
+    "l3_bytes_end": 8842533053440.0,
+    "l3_end_vs_line": 0.8323,
+    "l3_peak_vs_line": 0.8323,
+    "ok": true,
+    "slot_idle_share": 0.2154
+   },
+   "scan": [
+    {
+     "lanes": 1536,
+     "per_gpu": 640.664,
+     "tpot_p50": 14.09,
+     "ttft_p50": 1.373,
+     "ttft_p90": 6.613,
+     "p_util": 0.884,
+     "per_card": 20.3,
+     "done_rate": 22.826,
+     "uncached": 5054.396,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.3,
+      "late": 70.9,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 249,
+      "late": 175,
+      "other engine": 19
+     },
+     "state_write_share": 0.3382,
+     "l3_bytes_start": 2213286513280.0,
+     "l3_bytes_end": 8657698193920.0,
+     "l3_end_vs_line": 0.8149,
+     "l3_peak_vs_line": 0.8149,
+     "ok": true,
+     "slot_idle_share": 0.1996
+    },
+    {
+     "lanes": 1568,
+     "per_gpu": 646.988,
+     "tpot_p50": 14.349,
+     "ttft_p50": 1.436,
+     "ttft_p90": 7.343,
+     "p_util": 0.897,
+     "per_card": 20.817,
+     "done_rate": 23.062,
+     "uncached": 5075.764,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.4,
+      "late": 70.1,
+      "other engine": 0.7
+     },
+     "lost_by": {
+      "not run": 254,
+      "late": 189,
+      "other engine": 17
+     },
+     "state_write_share": 0.3444,
+     "l3_bytes_start": 2256506567680.0,
+     "l3_bytes_end": 8842533053440.0,
+     "l3_end_vs_line": 0.8323,
+     "l3_peak_vs_line": 0.8323,
+     "ok": true,
+     "slot_idle_share": 0.2154
+    },
+    {
+     "lanes": 1600,
+     "per_gpu": 655.065,
+     "tpot_p50": 14.63,
+     "ttft_p50": 1.689,
+     "ttft_p90": 8.051,
+     "p_util": 0.911,
+     "per_card": 21.489,
+     "done_rate": 23.477,
+     "uncached": 5061.172,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 62.2,
+      "late": 72.5,
+      "other engine": 0.7
+     },
+     "lost_by": {
+      "not run": 258,
+      "late": 184,
+      "other engine": 17
+     },
+     "state_write_share": 0.3491,
+     "l3_bytes_start": 2298625256000.0,
+     "l3_bytes_end": 9061796559360.0,
+     "l3_end_vs_line": 0.8529,
+     "l3_peak_vs_line": 0.8529,
+     "ok": false,
+     "slot_idle_share": 0.2407
+    }
+   ],
+   "seconds": 58
+  }
+ ]
+}

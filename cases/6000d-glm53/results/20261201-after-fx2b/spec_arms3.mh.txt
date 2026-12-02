@@ -1,0 +1,10 @@
+# 第 2 项（specdec 11-30 22:3x / 23:4x，prefill 23:5x）：dr2 接受长度复核 sb0a -> sb2a sb2b -> sb0b，然后影子诊断：P 停着打影子补丁 -> ss0 -> ss2 -> 还原。
+# 名字|XENV|PXADD|标签。P 的基础环境照 #1，不带计时和探针。ss0 / ss2 的吞吐和接受长度都不用，只留两台 P 日志里 'DFLASH ring shadow' 的行给 prefill。
+off|||sb0a
+ring2|SGLANG_X_DFLASH_RING_KEPT_ROWS=2||sb2a sb2b
+mhc|SGLANG_X_MHC_ROWS=2:8||sm1a sm1b
+off2|||sb0b
+@patch|||
+ss0|SGLANG_X_DFLASH_RING_SHADOW=1||ss0
+ss2|SGLANG_X_DFLASH_RING_KEPT_ROWS=2 SGLANG_X_DFLASH_RING_SHADOW=1||ss2
+@revert|||

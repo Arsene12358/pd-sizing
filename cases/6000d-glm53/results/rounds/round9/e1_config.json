@@ -1,0 +1,92 @@
+{
+ "dataset": "/Users/yuanzhe/Desktop/codex_workspace/toklin/pdsize-tester-r1/cases/6000d-glm53-newstack/code/dryrun/weka_chains_ckpt8_hsplit.json",
+ "out": "/private/tmp/claude-501/-Users-yuanzhe-Desktop-codex-workspace-toklin-glm53f-6kd/d284bcb1-5d30-49db-b009-c69bb90d93cb/scratchpad/e1/out",
+ "client": {
+  "wall": 3600,
+  "seed": 20260707,
+  "start_min": 0.25,
+  "start_max": 0.75,
+  "warmup_req": 0,
+  "idle_cap": 1000000000.0,
+  "grace": 30,
+  "tail": 40
+ },
+ "router": {
+  "decode_rank_policy": "least_in_flight"
+ },
+ "decode": {
+  "ranks": 16,
+  "gpus": 16,
+  "pool": 6734848,
+  "reserve": 16384,
+  "max_running_per_card": 20,
+  "acceptance_length": null,
+  "acceptance": "/Users/yuanzhe/Desktop/codex_workspace/toklin/pdsize-tester-r1/cases/6000d-glm53-newstack/results/acceptance/acc_fin.json",
+  "curve": "/Users/yuanzhe/Desktop/codex_workspace/toklin/pdsize-tester-r1/cases/6000d-glm53-newstack/results/stress/dcurve_ns4.json"
+ },
+ "prefill": {
+  "name": "PP4",
+  "gpus": 4,
+  "schedule_policy": "shortest-prefill-first",
+  "aging_factor": 0.05,
+  "requests_per_forward": 8,
+  "cache_hit_rate": null,
+  "cache": {
+   "rule": "B",
+   "run_time_checkpoints": true,
+   "same_engine": true,
+   "no_child_cold": true,
+   "host_kv_tokens": 42915840,
+   "l3": {
+    "shared": true,
+    "retention_s": null,
+    "cap_bytes": 4800000000000.0,
+    "high": 0.9,
+    "low": 0.8,
+    "stores_checkpoints": true,
+    "refresh_on_read": false,
+    "visible_after_s": 0,
+    "kv_bytes_per_token": 5530,
+    "ckpt_bytes": 137000000.0,
+    "probe": [
+     [
+      49000,
+      1.3
+     ],
+     [
+      89000,
+      1.5
+     ],
+     [
+      172000,
+      2.2
+     ],
+     [
+      664000,
+      9.0
+     ]
+    ],
+    "source": "final end-to-end conditions (relayed 23:4x): one Mooncake store shared by the 4 prefill engines, 4.8 TB, holds 3.84-4.32 TB, eviction from 0.90 by first write time in buckets, no refresh, an existing object not written again; cleared once before the boot; bytes measured in ns5: 5.53 kB per computed token + 137 MB per request (logical, what the capacity counts); readable at once (X = 0; X = 10 / 60 s checked)"
+   }
+  },
+  "table": "/Users/yuanzhe/Desktop/codex_workspace/toklin/pdsize-tester-r1/cases/6000d-glm53-newstack/results/stress/ptable_ns5_store.json",
+  "max_running": 32,
+  "chunk": 4096,
+  "state_slots": 2152
+ },
+ "sla": {
+  "tpot_ms": 10,
+  "tpot_stat": "p50",
+  "ttft_s": 20,
+  "ttft_stat": "p90",
+  "tolerance": 0.05
+ },
+ "budget": {
+  "gpus": 32,
+  "decode_engines": 1
+ },
+ "settings": {
+  "repeats": 2,
+  "eps": 0.001
+ }
+}

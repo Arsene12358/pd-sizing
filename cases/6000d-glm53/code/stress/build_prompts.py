@@ -11,6 +11,7 @@ Prompts do not overlap while the corpus lasts; if it is too short the excerpt st
 
 usage: build_prompts.py MODEL_PATH OUT.npy --n 2048 --input-len 8192
 """
+
 import argparse
 import json
 import os
@@ -34,7 +35,9 @@ def main():
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(a.model, trust_remote_code=False)
-    templ = tok.apply_chat_template([{"role": "user", "content": MARK}], tokenize=False, add_generation_prompt=True)
+    templ = tok.apply_chat_template(
+        [{"role": "user", "content": MARK}], tokenize=False, add_generation_prompt=True
+    )
     pre_text, suf_text = templ.split(MARK)
     enc = lambda s: tok(s, add_special_tokens=False)["input_ids"]  # noqa: E731
     pre, q, suf = enc(pre_text), enc(QUESTION), enc(suf_text)
@@ -90,14 +93,43 @@ def main():
     out = np.empty((a.n, a.input_len), dtype=np.int32)
     head, tail = np.asarray(pre, dtype=np.int32), np.asarray(q + suf, dtype=np.int32)
     for i in range(a.n):
-        out[i] = np.concatenate([head, stream[i * stride:i * stride + body_len], tail])
+        out[i] = np.concatenate(
+            [head, stream[i * stride : i * stride + body_len], tail]
+        )
     np.save(a.out, out)
-    meta = dict(n=a.n, input_len=a.input_len, body_len=body_len, stride=stride, overlap=stride < body_len, files_used=used,
-                files_found=len(files), corpus_tokens=int(len(stream)), roots=roots, template_prefix=pre_text, template_suffix=suf_text,
-                question=QUESTION, vocab_max=int(out.max()))
+    meta = dict(
+        n=a.n,
+        input_len=a.input_len,
+        body_len=body_len,
+        stride=stride,
+        overlap=stride < body_len,
+        files_used=used,
+        files_found=len(files),
+        corpus_tokens=int(len(stream)),
+        roots=roots,
+        template_prefix=pre_text,
+        template_suffix=suf_text,
+        question=QUESTION,
+        vocab_max=int(out.max()),
+    )
     with open(a.out + ".meta.json", "w") as f:
         json.dump(meta, f, indent=1)
-    print(json.dumps({k: meta[k] for k in ("n", "input_len", "body_len", "stride", "overlap", "files_used", "corpus_tokens")}))
+    print(
+        json.dumps(
+            {
+                k: meta[k]
+                for k in (
+                    "n",
+                    "input_len",
+                    "body_len",
+                    "stride",
+                    "overlap",
+                    "files_used",
+                    "corpus_tokens",
+                )
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

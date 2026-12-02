@@ -1,0 +1,124 @@
+[
+ {
+  "name": "登记（规则同 dly/）",
+  "switches": {},
+  "uncached": 5417.2,
+  "per_gpu": 616.0,
+  "ttft_p90": 10.04,
+  "p_util": 0.886,
+  "tpot": 15.1,
+  "store_bytes_whole_run_TB": 9.724,
+  "store_first_eviction_s": [
+   null
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "fa_child_first": "314 个，命中 66.6 %",
+  "sa_child_first": "1979 个，命中 25.5 %"
+ },
+ {
+  "name": "存储只有最新一轮（STORE_LATEST_ONLY）",
+  "switches": {
+   "STORE_LATEST_ONLY": 1
+  },
+  "uncached": 5951.4,
+  "per_gpu": 605.3,
+  "ttft_p90": 13.25,
+  "p_util": 0.961,
+  "tpot": 15.04,
+  "store_bytes_whole_run_TB": 10.119,
+  "store_first_eviction_s": [
+   3611.6632887858746
+  ],
+  "store_first_own_eviction_s": [
+   3611.6632887858746
+  ],
+  "fa_child_first": "312 个，命中 23.4 %",
+  "sa_child_first": "1957 个，命中 22.8 %"
+ },
+ {
+  "name": "同上，客户端晚 40 s（像 p15d1）",
+  "switches": {
+   "STORE_LATEST_ONLY": 1,
+   "LAG": 40
+  },
+  "uncached": 6391.0,
+  "per_gpu": 417.1,
+  "ttft_p90": 6.6,
+  "p_util": 0.691,
+  "tpot": 10.41,
+  "store_bytes_whole_run_TB": 9.555,
+  "store_first_eviction_s": [
+   null
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "fa_child_first": "212 个，命中 21.2 %",
+  "sa_child_first": "1285 个，命中 24.0 %"
+ },
+ {
+  "name": "做法 1：主对话分叉跟主对话走",
+  "switches": {
+   "STORE_LATEST_ONLY": 1,
+   "FORK_ROUTE": 1
+  },
+  "uncached": 5416.5,
+  "per_gpu": 615.2,
+  "ttft_p90": 10.24,
+  "p_util": 0.885,
+  "tpot": 15.1,
+  "store_bytes_whole_run_TB": 9.691,
+  "store_first_eviction_s": [
+   null
+  ],
+  "store_first_own_eviction_s": [
+   null
+  ],
+  "fa_child_first": "314 个，命中 79.0 %",
+  "sa_child_first": "1954 个，命中 25.3 %"
+ },
+ {
+  "name": "做法 2：main 流状态不延迟",
+  "switches": {
+   "STORE_LATEST_ONLY": 1,
+   "NO_DELAY_MAIN": 1
+  },
+  "uncached": 6002.7,
+  "per_gpu": 608.0,
+  "ttft_p90": 12.17,
+  "p_util": 0.97,
+  "tpot": 15.05,
+  "store_bytes_whole_run_TB": 13.373,
+  "store_first_eviction_s": [
+   2484.8669430549967
+  ],
+  "store_first_own_eviction_s": [
+   2484.8669430549967
+  ],
+  "fa_child_first": "311 个，命中 68.8 %",
+  "sa_child_first": "1952 个，命中 25.8 %"
+ },
+ {
+  "name": "做法 3：释放前补写",
+  "switches": {
+   "STORE_LATEST_ONLY": 1,
+   "WRITE_ON_FREE": 1
+  },
+  "uncached": 6500.7,
+  "per_gpu": 569.1,
+  "ttft_p90": 19.32,
+  "p_util": 0.981,
+  "tpot": 15.07,
+  "store_bytes_whole_run_TB": 17.132,
+  "store_first_eviction_s": [
+   1747.4139667426903
+  ],
+  "store_first_own_eviction_s": [
+   1747.4139667426903
+  ],
+  "fa_child_first": "298 个，命中 58.1 %",
+  "sa_child_first": "1849 个，命中 34.2 %"
+ }
+]

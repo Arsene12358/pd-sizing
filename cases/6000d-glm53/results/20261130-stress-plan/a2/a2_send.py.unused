@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""A2 的发送端（在 086 的 toklin-cli 里跑，只用标准库）。读一个请求集 JSONL：每行一个请求，字段
+  tree（树号）、order（树内顺序，整数）、session（这条流自己的 x-session-id）、kind（main / fork / sub）、shared（和更早请求的共享前缀 token 数，判读用）、body（OpenAI chat 请求体，max_completion_tokens 16）。
+树内按 order 依次发（等上一个结束），树之间错开 GAP 秒同时跑。每个请求记下：发出时刻、首块时刻、结束时刻、usage 里的 prompt_tokens 和 cached_tokens、错误。
+用法：python3 a2_send.py SET.jsonl OUT.jsonl [GAP=2.5] [URL=http://127.0.0.1:29000/v1/chat/completions]"""
+import collections, json, sys, threading, time, urllib.request
+SET, OUT = sys.argv[1], sys.argv[2]; GAP = float(sys.argv[3]) if len(sys.argv) > 3 else 2.5
+URL = sys.argv[4] if len(sys.argv) > 4 else "http://127.0.0.1:29000/v1/chat/completions"
+trees = collections.defaultdict(list)
+for line in open(SET): r = json.loads(line); trees[r["tree"]].append(r)
+lock = threading.Lock(); out = open(OUT, "w")
+def send(r):
+    body = dict(r["body"], stream=True, stream_options={"include_usage": True})
+    req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-session-id": r["session"]})
+    t0 = time.time(); tf = None; usage = None; err = None
+    try:
+        with urllib.request.urlopen(req, timeout=3600) as f:
+            for raw in f:
+                s = raw.decode().strip()
+                if not s.startswith("data:") or s == "data: [DONE]": continue
+                d = json.loads(s[5:]); tf = tf or time.time(); usage = d.get("usage") or usage
+    except Exception as e: err = repr(e)[:300]
+    rec = dict(tree=r["tree"], order=r["order"], kind=r.get("kind"), shared=r.get("shared"), session=r["session"], t_send=t0, t_first=tf, t_end=time.time(), error=err,
+               prompt_tokens=(usage or {}).get("prompt_tokens"), cached_tokens=((usage or {}).get("prompt_tokens_details") or {}).get("cached_tokens"))
+    with lock: out.write(json.dumps(rec) + "\n"); out.flush()
+def run_tree(rs):
+    for r in sorted(rs, key=lambda x: x["order"]): send(r)
+th = []
+for i, (k, rs) in enumerate(sorted(trees.items())):
+    t = threading.Thread(target=run_tree, args=(rs,)); t.start(); th.append(t); time.sleep(GAP)
+for t in th: t.join()
+print("A2SEND done %d trees" % len(trees))

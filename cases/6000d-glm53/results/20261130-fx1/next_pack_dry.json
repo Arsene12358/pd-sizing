@@ -1,0 +1,89 @@
+{
+ "registered_at": "2026-11-30 13:04",
+ "calib": {
+  "uncached": 5720,
+  "p_coef": 1.0,
+  "curve_scale": 1.05,
+  "latest": false,
+  "出处": "占位：fx1 登记时的假设，不是实测。fx1 出数后换成实测值"
+ },
+ "grid": [
+  1632
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms（每步 x curve_scale）",
+ "dry": true,
+ "levers": [
+  {
+   "key": "base",
+   "name": "基线（fx1 校准）",
+   "p_scale": 0.9471,
+   "uncached_equivalent": 5720,
+   "curve_scale": 1.05,
+   "latest": false,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 593.453,
+    "tpot_p50": 14.896,
+    "ttft_p50": 1.991,
+    "ttft_p90": 8.882,
+    "p_util": 0.89,
+    "per_card": 22.183,
+    "done_rate": 23.561,
+    "uncached": 5355.458,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 593.453,
+     "tpot_p50": 14.896,
+     "ttft_p50": 1.991,
+     "ttft_p90": 8.882,
+     "p_util": 0.89,
+     "per_card": 22.183,
+     "done_rate": 23.561,
+     "uncached": 5355.458,
+     "ok": true
+    }
+   ],
+   "d_bound": false,
+   "seconds": 12
+  },
+  {
+   "key": "route_hi",
+   "name": "缓存感知路由，现算 −534",
+   "p_scale": 1.0446,
+   "uncached_equivalent": 5186,
+   "curve_scale": 1.05,
+   "latest": false,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 601.403,
+    "tpot_p50": 14.986,
+    "ttft_p50": 1.949,
+    "ttft_p90": 6.847,
+    "p_util": 0.816,
+    "per_card": 22.64,
+    "done_rate": 23.834,
+    "uncached": 5349.781,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 601.403,
+     "tpot_p50": 14.986,
+     "ttft_p50": 1.949,
+     "ttft_p90": 6.847,
+     "p_util": 0.816,
+     "per_card": 22.64,
+     "done_rate": 23.834,
+     "uncached": 5349.781,
+     "ok": true
+    }
+   ],
+   "d_bound": false,
+   "seconds": 15
+  }
+ ]
+}

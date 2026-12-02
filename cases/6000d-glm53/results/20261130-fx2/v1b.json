@@ -1,0 +1,187 @@
+{
+ "registered_at": "2026-11-30 21:53",
+ "inputs": {
+  "出处": "fx2 第一版的“KDA 改写”假设行（总控 11-30 21:5x 要的）：WK + KDA 改写合计每卡 24 条时每步省 2.8 ms【假设，改写还没过单压】= 2.8 / 63.44 = -4.41 %，乘到 DEP16 曲线上；P +4.69 %【单压】；路由关。名额 26 + 6 是 decode 的规则（省 >= 2.8 ms），另算 25 和 24 两档对照。",
+  "cases": [
+   [
+    "WK + 改写 -2.8 ms，名额 26",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0441,
+     "cap": 26,
+     "grid": [
+      1696,
+      1760,
+      1824,
+      1888,
+      1952
+     ]
+    }
+   ],
+   [
+    "WK + 改写 -2.8 ms，名额 25",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0441,
+     "cap": 25,
+     "grid": [
+      1696,
+      1760,
+      1824,
+      1888
+     ]
+    }
+   ],
+   [
+    "WK + 改写 -2.8 ms，名额 24",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0441,
+     "cap": 24,
+     "grid": [
+      1696,
+      1760,
+      1824,
+      1888
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "WK + 改写 -2.8 ms，名额 26",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0441,
+    "cap": 26,
+    "grid": [
+     1696,
+     1760,
+     1824,
+     1888,
+     1952
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 621.094,
+     "tpot_p50": 15.287,
+     "ttft_p50": 1.917,
+     "ttft_p90": 8.116,
+     "p_util": 0.904,
+     "per_card": 23.866,
+     "done_rate": 24.784,
+     "uncached": 5411.763,
+     "uncached_equivalent": 5715,
+     "ok": false
+    }
+   ],
+   "seconds": 14
+  },
+  {
+   "name": "WK + 改写 -2.8 ms，名额 25",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0441,
+    "cap": 25,
+    "grid": [
+     1696,
+     1760,
+     1824,
+     1888
+    ]
+   },
+   "gpus": 40,
+   "pick": null,
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 623.703,
+     "tpot_p50": 15.009,
+     "ttft_p50": 2.235,
+     "ttft_p90": 8.016,
+     "p_util": 0.901,
+     "per_card": 23.564,
+     "done_rate": 24.875,
+     "uncached": 5376.079,
+     "uncached_equivalent": 5677,
+     "ok": false
+    }
+   ],
+   "seconds": 18
+  },
+  {
+   "name": "WK + 改写 -2.8 ms，名额 24",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0441,
+    "cap": 24,
+    "grid": [
+     1696,
+     1760,
+     1824,
+     1888
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1696,
+    "per_gpu": 622.627,
+    "tpot_p50": 14.691,
+    "ttft_p50": 2.869,
+    "ttft_p90": 9.273,
+    "p_util": 0.9,
+    "per_card": 22.992,
+    "done_rate": 24.782,
+    "uncached": 5388.557,
+    "uncached_equivalent": 5690,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1696,
+     "per_gpu": 622.627,
+     "tpot_p50": 14.691,
+     "ttft_p50": 2.869,
+     "ttft_p90": 9.273,
+     "p_util": 0.9,
+     "per_card": 22.992,
+     "done_rate": 24.782,
+     "uncached": 5388.557,
+     "uncached_equivalent": 5690,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 623.702,
+     "tpot_p50": 14.719,
+     "ttft_p50": 3.746,
+     "ttft_p90": 11.542,
+     "p_util": 0.905,
+     "per_card": 23.171,
+     "done_rate": 24.938,
+     "uncached": 5382.604,
+     "uncached_equivalent": 5684,
+     "ok": false
+    }
+   ],
+   "seconds": 37
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+[
+ {
+  "kp": 3,
+  "lanes": 856,
+  "same_engine": true,
+  "store": true,
+  "uncached": 5284,
+  "per_gpu": 480.4,
+  "child_first_n": 1251,
+  "hit_share": 0.356,
+  "miss_tokens_per_request": 664,
+  "why": {
+   "None": 734,
+   "late": 39,
+   "other engine": 29,
+   "not run": 4
+  },
+  "hit_via_store": 207
+ },
+ {
+  "kp": 4,
+  "lanes": 1144,
+  "same_engine": true,
+  "store": true,
+  "uncached": 5296,
+  "per_gpu": 553.0,
+  "child_first_n": 1727,
+  "hit_share": 0.316,
+  "miss_tokens_per_request": 716,
+  "why": {
+   "None": 1076,
+   "other engine": 45,
+   "not run": 14,
+   "late": 46
+  },
+  "hit_via_store": 299
+ },
+ {
+  "kp": 6,
+  "lanes": 1712,
+  "same_engine": true,
+  "store": true,
+  "uncached": 5417,
+  "per_gpu": 616.0,
+  "child_first_n": 2293,
+  "hit_share": 0.311,
+  "miss_tokens_per_request": 685,
+  "why": {
+   "None": 1392,
+   "late": 95,
+   "not run": 27,
+   "other engine": 66
+  },
+  "hit_via_store": 415
+ },
+ {
+  "kp": 3,
+  "lanes": 856,
+  "same_engine": false,
+  "store": true,
+  "uncached": 5284,
+  "per_gpu": 480.4,
+  "child_first_n": 1251,
+  "hit_share": 0.356,
+  "miss_tokens_per_request": 664,
+  "why": {
+   "None": 734,
+   "late": 39,
+   "evicted": 29,
+   "not run": 4
+  },
+  "hit_via_store": 207
+ },
+ {
+  "kp": 6,
+  "lanes": 1712,
+  "same_engine": false,
+  "store": true,
+  "uncached": 5417,
+  "per_gpu": 616.0,
+  "child_first_n": 2293,
+  "hit_share": 0.311,
+  "miss_tokens_per_request": 685,
+  "why": {
+   "None": 1392,
+   "late": 95,
+   "not run": 27,
+   "evicted": 66
+  },
+  "hit_via_store": 415
+ },
+ {
+  "kp": 3,
+  "lanes": 856,
+  "same_engine": true,
+  "store": false,
+  "uncached": 11181,
+  "per_gpu": 263.2,
+  "child_first_n": 688,
+  "hit_share": 0.124,
+  "miss_tokens_per_request": 1099,
+  "why": {
+   "None": 502,
+   "late": 58,
+   "other engine": 38,
+   "not run": 3,
+   "kv evicted": 2
+  },
+  "hit_via_store": 0
+ },
+ {
+  "kp": 6,
+  "lanes": 1712,
+  "same_engine": true,
+  "store": false,
+  "uncached": 12158,
+  "per_gpu": 315.1,
+  "child_first_n": 1260,
+  "hit_share": 0.106,
+  "miss_tokens_per_request": 1164,
+  "why": {
+   "None": 877,
+   "other engine": 109,
+   "late": 107,
+   "not run": 29,
+   "kv evicted": 5
+  },
+  "hit_via_store": 0
+ }
+]

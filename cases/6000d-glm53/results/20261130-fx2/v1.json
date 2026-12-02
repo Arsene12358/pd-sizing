@@ -1,0 +1,702 @@
+{
+ "registered_at": "2026-11-30 21:51",
+ "inputs": {
+  "出处": "fx2 第一版（11-30 21:5x）。P：#1 全开对全关，在途 20，+4.69 %【单压】（stress-plan/p1/RESULTS.md）；备用 0 %（specdec 核不过 C 的数值时 PSW 只留计时 + 探针）。D：#4 WK 对 A，每卡 24 条时每步 63.44 -> 61.78 ms，-1.66 ms = -2.62 %【单压，083 DEP8，一次起机各一臂，σ 等第 5 臂 A】，按相对变化乘到 DEP16 曲线上。名额：decode 的规则，省 1.1-2.7 ms -> 25 + 预留 7。路由关（总控）。",
+  "cases": [
+   [
+    "基线（fx1 校准，名额 24）",
+    {
+     "grid": [
+      1568,
+      1632,
+      1696
+     ]
+    }
+   ],
+   [
+    "只有 P +4.69 %（名额 24）",
+    {
+     "p_gain": 0.0469,
+     "grid": [
+      1568,
+      1632,
+      1696
+     ]
+    }
+   ],
+   [
+    "只有 D WK -2.62 %（名额 25）",
+    {
+     "d_step_rel": 0.0262,
+     "cap": 25,
+     "grid": [
+      1568,
+      1632,
+      1696,
+      1760
+     ]
+    }
+   ],
+   [
+    "主版本：P +4.69 %，D WK，名额 25",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0262,
+     "cap": 25,
+     "grid": [
+      1568,
+      1632,
+      1696,
+      1760,
+      1824
+     ]
+    }
+   ],
+   [
+    "备用：P 0 %，D WK，名额 25",
+    {
+     "d_step_rel": 0.0262,
+     "cap": 25,
+     "grid": [
+      1568,
+      1632,
+      1696,
+      1760
+     ]
+    }
+   ],
+   [
+    "主版本但名额 24",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0262,
+     "cap": 24,
+     "grid": [
+      1568,
+      1632,
+      1696,
+      1760
+     ]
+    }
+   ],
+   [
+    "参考：5 PP4，路由开，P +4.69 %，D WK，名额 25",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0262,
+     "cap": 25,
+     "grid": [
+      1376,
+      1440,
+      1504,
+      1568,
+      1632
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "基线（fx1 校准，名额 24）",
+   "levers": {
+    "grid": [
+     1568,
+     1632,
+     1696
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 588.976,
+    "tpot_p50": 15.308,
+    "ttft_p50": 2.378,
+    "ttft_p90": 8.47,
+    "p_util": 0.888,
+    "per_card": 22.664,
+    "done_rate": 23.439,
+    "uncached": 5370.225,
+    "uncached_equivalent": 5671,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 588.976,
+    "tpot_p50": 15.308,
+    "ttft_p50": 2.378,
+    "ttft_p90": 8.47,
+    "p_util": 0.888,
+    "per_card": 22.664,
+    "done_rate": 23.439,
+    "uncached": 5370.225,
+    "uncached_equivalent": 5671,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1568,
+     "per_gpu": 575.747,
+     "tpot_p50": 15.119,
+     "ttft_p50": 1.511,
+     "ttft_p90": 6.439,
+     "p_util": 0.863,
+     "per_card": 21.7,
+     "done_rate": 22.852,
+     "uncached": 5354.308,
+     "uncached_equivalent": 5654,
+     "ok": true
+    },
+    {
+     "lanes": 1632,
+     "per_gpu": 588.976,
+     "tpot_p50": 15.308,
+     "ttft_p50": 2.378,
+     "ttft_p90": 8.47,
+     "p_util": 0.888,
+     "per_card": 22.664,
+     "done_rate": 23.439,
+     "uncached": 5370.225,
+     "uncached_equivalent": 5671,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 600.633,
+     "tpot_p50": 15.415,
+     "ttft_p50": 4.156,
+     "ttft_p90": 10.878,
+     "p_util": 0.919,
+     "per_card": 23.379,
+     "done_rate": 24.016,
+     "uncached": 5419.448,
+     "uncached_equivalent": 5723,
+     "ok": false
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "只有 P +4.69 %（名额 24）",
+   "levers": {
+    "p_gain": 0.0469,
+    "grid": [
+     1568,
+     1632,
+     1696
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 592.075,
+    "tpot_p50": 15.349,
+    "ttft_p50": 2.366,
+    "ttft_p90": 7.816,
+    "p_util": 0.847,
+    "per_card": 22.842,
+    "done_rate": 23.538,
+    "uncached": 5336.165,
+    "uncached_equivalent": 5635,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 592.075,
+    "tpot_p50": 15.349,
+    "ttft_p50": 2.366,
+    "ttft_p90": 7.816,
+    "p_util": 0.847,
+    "per_card": 22.842,
+    "done_rate": 23.538,
+    "uncached": 5336.165,
+    "uncached_equivalent": 5635,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1568,
+     "per_gpu": 578.432,
+     "tpot_p50": 15.164,
+     "ttft_p50": 1.437,
+     "ttft_p90": 5.948,
+     "p_util": 0.826,
+     "per_card": 21.88,
+     "done_rate": 22.958,
+     "uncached": 5342.803,
+     "uncached_equivalent": 5642,
+     "ok": true
+    },
+    {
+     "lanes": 1632,
+     "per_gpu": 592.075,
+     "tpot_p50": 15.349,
+     "ttft_p50": 2.366,
+     "ttft_p90": 7.816,
+     "p_util": 0.847,
+     "per_card": 22.842,
+     "done_rate": 23.538,
+     "uncached": 5336.165,
+     "uncached_equivalent": 5635,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 602.454,
+     "tpot_p50": 15.434,
+     "ttft_p50": 4.267,
+     "ttft_p90": 10.634,
+     "p_util": 0.88,
+     "per_card": 23.464,
+     "done_rate": 24.067,
+     "uncached": 5425.828,
+     "uncached_equivalent": 5729,
+     "ok": false
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "只有 D WK -2.62 %（名额 25）",
+   "levers": {
+    "d_step_rel": 0.0262,
+    "cap": 25,
+    "grid": [
+     1568,
+     1632,
+     1696,
+     1760
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 597.767,
+    "tpot_p50": 15.123,
+    "ttft_p50": 1.663,
+    "ttft_p90": 7.56,
+    "p_util": 0.898,
+    "per_card": 22.635,
+    "done_rate": 23.718,
+    "uncached": 5365.649,
+    "uncached_equivalent": 5666,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 597.767,
+    "tpot_p50": 15.123,
+    "ttft_p50": 1.663,
+    "ttft_p90": 7.56,
+    "p_util": 0.898,
+    "per_card": 22.635,
+    "done_rate": 23.718,
+    "uncached": 5365.649,
+    "uncached_equivalent": 5666,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1568,
+     "per_gpu": 582.304,
+     "tpot_p50": 14.756,
+     "ttft_p50": 1.331,
+     "ttft_p90": 6.316,
+     "p_util": 0.863,
+     "per_card": 21.374,
+     "done_rate": 23.094,
+     "uncached": 5301.295,
+     "uncached_equivalent": 5598,
+     "ok": true
+    },
+    {
+     "lanes": 1632,
+     "per_gpu": 597.767,
+     "tpot_p50": 15.123,
+     "ttft_p50": 1.663,
+     "ttft_p90": 7.56,
+     "p_util": 0.898,
+     "per_card": 22.635,
+     "done_rate": 23.718,
+     "uncached": 5365.649,
+     "uncached_equivalent": 5666,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 607.87,
+     "tpot_p50": 15.244,
+     "ttft_p50": 2.604,
+     "ttft_p90": 12.142,
+     "p_util": 0.928,
+     "per_card": 23.318,
+     "done_rate": 24.323,
+     "uncached": 5406.237,
+     "uncached_equivalent": 5709,
+     "ok": false
+    }
+   ],
+   "seconds": 51
+  },
+  {
+   "name": "主版本：P +4.69 %，D WK，名额 25",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0262,
+    "cap": 25,
+    "grid": [
+     1568,
+     1632,
+     1696,
+     1760,
+     1824
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1696,
+    "per_gpu": 617.737,
+    "tpot_p50": 15.357,
+    "ttft_p50": 2.679,
+    "ttft_p90": 8.407,
+    "p_util": 0.896,
+    "per_card": 23.885,
+    "done_rate": 24.644,
+    "uncached": 5393.254,
+    "uncached_equivalent": 5695,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 600.672,
+    "tpot_p50": 15.16,
+    "ttft_p50": 1.564,
+    "ttft_p90": 6.489,
+    "p_util": 0.859,
+    "per_card": 22.817,
+    "done_rate": 23.829,
+    "uncached": 5347.894,
+    "uncached_equivalent": 5647,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1568,
+     "per_gpu": 583.666,
+     "tpot_p50": 14.791,
+     "ttft_p50": 1.292,
+     "ttft_p90": 5.651,
+     "p_util": 0.829,
+     "per_card": 21.477,
+     "done_rate": 23.14,
+     "uncached": 5318.788,
+     "uncached_equivalent": 5616,
+     "ok": true
+    },
+    {
+     "lanes": 1632,
+     "per_gpu": 600.672,
+     "tpot_p50": 15.16,
+     "ttft_p50": 1.564,
+     "ttft_p90": 6.489,
+     "p_util": 0.859,
+     "per_card": 22.817,
+     "done_rate": 23.829,
+     "uncached": 5347.894,
+     "uncached_equivalent": 5647,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 617.737,
+     "tpot_p50": 15.357,
+     "ttft_p50": 2.679,
+     "ttft_p90": 8.407,
+     "p_util": 0.896,
+     "per_card": 23.885,
+     "done_rate": 24.644,
+     "uncached": 5393.254,
+     "uncached_equivalent": 5695,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 621.089,
+     "tpot_p50": 15.4,
+     "ttft_p50": 3.57,
+     "ttft_p90": 10.089,
+     "p_util": 0.904,
+     "per_card": 24.124,
+     "done_rate": 24.841,
+     "uncached": 5400.622,
+     "uncached_equivalent": 5703,
+     "ok": false
+    }
+   ],
+   "seconds": 65
+  },
+  {
+   "name": "备用：P 0 %，D WK，名额 25",
+   "levers": {
+    "d_step_rel": 0.0262,
+    "cap": 25,
+    "grid": [
+     1568,
+     1632,
+     1696,
+     1760
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 597.767,
+    "tpot_p50": 15.123,
+    "ttft_p50": 1.663,
+    "ttft_p90": 7.56,
+    "p_util": 0.898,
+    "per_card": 22.635,
+    "done_rate": 23.718,
+    "uncached": 5365.649,
+    "uncached_equivalent": 5666,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 597.767,
+    "tpot_p50": 15.123,
+    "ttft_p50": 1.663,
+    "ttft_p90": 7.56,
+    "p_util": 0.898,
+    "per_card": 22.635,
+    "done_rate": 23.718,
+    "uncached": 5365.649,
+    "uncached_equivalent": 5666,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1568,
+     "per_gpu": 582.304,
+     "tpot_p50": 14.756,
+     "ttft_p50": 1.331,
+     "ttft_p90": 6.316,
+     "p_util": 0.863,
+     "per_card": 21.374,
+     "done_rate": 23.094,
+     "uncached": 5301.295,
+     "uncached_equivalent": 5598,
+     "ok": true
+    },
+    {
+     "lanes": 1632,
+     "per_gpu": 597.767,
+     "tpot_p50": 15.123,
+     "ttft_p50": 1.663,
+     "ttft_p90": 7.56,
+     "p_util": 0.898,
+     "per_card": 22.635,
+     "done_rate": 23.718,
+     "uncached": 5365.649,
+     "uncached_equivalent": 5666,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 607.87,
+     "tpot_p50": 15.244,
+     "ttft_p50": 2.604,
+     "ttft_p90": 12.142,
+     "p_util": 0.928,
+     "per_card": 23.318,
+     "done_rate": 24.323,
+     "uncached": 5406.237,
+     "uncached_equivalent": 5709,
+     "ok": false
+    }
+   ],
+   "seconds": 48
+  },
+  {
+   "name": "主版本但名额 24",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0262,
+    "cap": 24,
+    "grid": [
+     1568,
+     1632,
+     1696,
+     1760
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 618.24,
+    "tpot_p50": 15.031,
+    "ttft_p50": 4.461,
+    "ttft_p90": 11.047,
+    "p_util": 0.9,
+    "per_card": 23.486,
+    "done_rate": 24.74,
+    "uncached": 5397.974,
+    "uncached_equivalent": 5700,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 601.283,
+    "tpot_p50": 14.887,
+    "ttft_p50": 1.9,
+    "ttft_p90": 7.111,
+    "p_util": 0.86,
+    "per_card": 22.463,
+    "done_rate": 23.838,
+    "uncached": 5354.702,
+    "uncached_equivalent": 5654,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1568,
+     "per_gpu": 585.962,
+     "tpot_p50": 14.642,
+     "ttft_p50": 1.351,
+     "ttft_p90": 5.779,
+     "p_util": 0.833,
+     "per_card": 21.28,
+     "done_rate": 23.218,
+     "uncached": 5324.647,
+     "uncached_equivalent": 5623,
+     "ok": true
+    },
+    {
+     "lanes": 1632,
+     "per_gpu": 601.283,
+     "tpot_p50": 14.887,
+     "ttft_p50": 1.9,
+     "ttft_p90": 7.111,
+     "p_util": 0.86,
+     "per_card": 22.463,
+     "done_rate": 23.838,
+     "uncached": 5354.702,
+     "uncached_equivalent": 5654,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 615.125,
+     "tpot_p50": 15.002,
+     "ttft_p50": 3.415,
+     "ttft_p90": 9.55,
+     "p_util": 0.894,
+     "per_card": 23.261,
+     "done_rate": 24.534,
+     "uncached": 5403.915,
+     "uncached_equivalent": 5706,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 618.24,
+     "tpot_p50": 15.031,
+     "ttft_p50": 4.461,
+     "ttft_p90": 11.047,
+     "p_util": 0.9,
+     "per_card": 23.486,
+     "done_rate": 24.74,
+     "uncached": 5397.974,
+     "uncached_equivalent": 5700,
+     "ok": true
+    }
+   ],
+   "seconds": 64
+  },
+  {
+   "name": "参考：5 PP4，路由开，P +4.69 %，D WK，名额 25",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0262,
+    "cap": 25,
+    "grid": [
+     1376,
+     1440,
+     1504,
+     1568,
+     1632
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1440,
+    "per_gpu": 607.703,
+    "tpot_p50": 13.336,
+    "ttft_p50": 1.341,
+    "ttft_p90": 7.004,
+    "p_util": 0.887,
+    "per_card": 18.192,
+    "done_rate": 21.68,
+    "uncached": 5061.554,
+    "uncached_equivalent": 5345,
+    "ok": true
+   },
+   "at_1632": null,
+   "scan": [
+    {
+     "lanes": 1376,
+     "per_gpu": 590.534,
+     "tpot_p50": 12.663,
+     "ttft_p50": 1.263,
+     "ttft_p90": 5.321,
+     "p_util": 0.848,
+     "per_card": 16.93,
+     "done_rate": 20.92,
+     "uncached": 5017.148,
+     "uncached_equivalent": 5298,
+     "ok": true
+    },
+    {
+     "lanes": 1440,
+     "per_gpu": 607.703,
+     "tpot_p50": 13.336,
+     "ttft_p50": 1.341,
+     "ttft_p90": 7.004,
+     "p_util": 0.887,
+     "per_card": 18.192,
+     "done_rate": 21.68,
+     "uncached": 5061.554,
+     "uncached_equivalent": 5345,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 622.666,
+     "tpot_p50": 13.751,
+     "ttft_p50": 1.394,
+     "ttft_p90": 8.36,
+     "p_util": 0.913,
+     "per_card": 19.432,
+     "done_rate": 22.191,
+     "uncached": 5087.869,
+     "uncached_equivalent": 5373,
+     "ok": false
+    }
+   ],
+   "seconds": 47
+  }
+ ]
+}

@@ -1,0 +1,8322 @@
+{
+ "at": "2026-12-01 23:38",
+ "inputs": {
+  "出处": "总控 12-01 21:2x：给 P 找回余量以后 D 侧收益能兑现多少。共同：路 5，存储 3.2e12，早分配，总位置 32，D 底数 1.07 + K 实测 0.88 ms，“多占一步”新算法（hold=1，每步省时用不扣 0.26 的值），P 侧草稿行第 2 档 1.4 %。四种 P：KV 0.989（p_gain 0.0499）；KV 0.998（0.0594）；分块 8,192 = P 容量 +4 % 且每条请求在 P 里多待 0.7 s（0.0919，p_extra 0.7）；两样同开（0.1018，p_extra 0.7）。名额 25 / 26，1,824 / 1,888 路。",
+  "cases": [
+   [
+    "ov1.65 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.05945,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.05945,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.05945,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.05945,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.05945,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.05945,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.05945,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.05945,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.06869,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.06869,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.06869,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.06869,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.06869,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.06869,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.06869,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov1.65+SE0.6 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.06869,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov2.0 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.06484,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "ov2.0 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.06484,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "ov2.0 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.06484,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "ov2.0 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.06484,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "ov2.0 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.06484,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov2.0 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.06484,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov2.0 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.06484,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "ov2.0 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.06484,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.08255,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.08255,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.08255,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.08255,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.08255,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.08255,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.08255,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省1.5 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.08255,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.09795,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.09795,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.09795,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.09795,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.09795,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.09795,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.09795,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+D再省2.5 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.09795,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.09179,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.09179,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.09179,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.09179,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.09179,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.09179,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.09179,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.09179,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.10719,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0499,
+     "d_step_rel": 0.10719,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.10719,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0594,
+     "d_step_rel": 0.10719,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.10719,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.0919,
+     "d_step_rel": 0.10719,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192+KV0.998 名额25",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.10719,
+     "cap": 25,
+     "extra": 7,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ],
+   [
+    "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192+KV0.998 名额26",
+    {
+     "kp": 6,
+     "route": 1,
+     "l3_scale": 1.1429,
+     "early_slot": 1,
+     "nobreak": 1,
+     "grid": [
+      1824,
+      1888
+     ],
+     "p_gain": 0.1018,
+     "d_step_rel": 0.10719,
+     "cap": 26,
+     "extra": 6,
+     "hold": 1,
+     "p_extra": 0.7
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "ov1.65 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 641.512,
+    "tpot_p50": 14.882,
+    "ttft_p50": 5.032,
+    "ttft_p90": 11.805,
+    "p_util": 0.887,
+    "per_card": 24.149,
+    "done_rate": 25.534,
+    "uncached": 5171.092,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.2,
+     "late": 94.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 312,
+     "late": 220,
+     "other engine": 24
+    },
+    "state_write_share": 0.3475,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10011273120320.0,
+    "l3_end_vs_line": 0.869,
+    "l3_peak_vs_line": 0.869,
+    "ok": true,
+    "pool_use_mean": 0.805,
+    "pool_use_p90": 0.97,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7819,
+    "l3_read_reqs": 1723,
+    "l3_tokens_per_req": 2928.2,
+    "l3_tokens_per_read": 158193,
+    "slot_idle_share": 0.2848
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 641.512,
+     "tpot_p50": 14.882,
+     "ttft_p50": 5.032,
+     "ttft_p90": 11.805,
+     "p_util": 0.887,
+     "per_card": 24.149,
+     "done_rate": 25.534,
+     "uncached": 5171.092,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.2,
+      "late": 94.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 220,
+      "other engine": 24
+     },
+     "state_write_share": 0.3475,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10011273120320.0,
+     "l3_end_vs_line": 0.869,
+     "l3_peak_vs_line": 0.869,
+     "ok": true,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7819,
+     "l3_read_reqs": 1723,
+     "l3_tokens_per_req": 2928.2,
+     "l3_tokens_per_read": 158193,
+     "slot_idle_share": 0.2848
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 642.615,
+     "tpot_p50": 14.893,
+     "ttft_p50": 7.546,
+     "ttft_p90": 14.802,
+     "p_util": 0.901,
+     "per_card": 24.218,
+     "done_rate": 25.538,
+     "uncached": 5246.626,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.2,
+      "late": 111.8,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 259,
+      "other engine": 22
+     },
+     "state_write_share": 0.3655,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10367134011840.0,
+     "l3_end_vs_line": 0.8999,
+     "l3_peak_vs_line": 0.8999,
+     "ok": false,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9405,
+     "l3_read_reqs": 1930,
+     "l3_tokens_per_req": 3219.5,
+     "l3_tokens_per_read": 155379,
+     "slot_idle_share": 0.2903
+    }
+   ],
+   "seconds": 40
+  },
+  {
+   "name": "ov1.65 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 642.688,
+    "tpot_p50": 15.241,
+    "ttft_p50": 4.391,
+    "ttft_p90": 10.846,
+    "p_util": 0.894,
+    "per_card": 24.763,
+    "done_rate": 25.659,
+    "uncached": 5185.156,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.8,
+     "late": 97.9,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 312,
+     "late": 235,
+     "other engine": 22
+    },
+    "state_write_share": 0.3501,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10060709138560.0,
+    "l3_end_vs_line": 0.8733,
+    "l3_peak_vs_line": 0.8733,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.971,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.778,
+    "l3_read_reqs": 1749,
+    "l3_tokens_per_req": 2935.3,
+    "l3_tokens_per_read": 157031,
+    "slot_idle_share": 0.2463
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 642.688,
+     "tpot_p50": 15.241,
+     "ttft_p50": 4.391,
+     "ttft_p90": 10.846,
+     "p_util": 0.894,
+     "per_card": 24.763,
+     "done_rate": 25.659,
+     "uncached": 5185.156,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.8,
+      "late": 97.9,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 235,
+      "other engine": 22
+     },
+     "state_write_share": 0.3501,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10060709138560.0,
+     "l3_end_vs_line": 0.8733,
+     "l3_peak_vs_line": 0.8733,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.778,
+     "l3_read_reqs": 1749,
+     "l3_tokens_per_req": 2935.3,
+     "l3_tokens_per_read": 157031,
+     "slot_idle_share": 0.2463
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 645.381,
+     "tpot_p50": 15.244,
+     "ttft_p50": 6.859,
+     "ttft_p90": 13.797,
+     "p_util": 0.903,
+     "per_card": 24.889,
+     "done_rate": 25.696,
+     "uncached": 5231.057,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.6,
+      "late": 100.7,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 243,
+      "other engine": 20
+     },
+     "state_write_share": 0.3628,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10385709629440.0,
+     "l3_end_vs_line": 0.9015,
+     "l3_peak_vs_line": 0.9015,
+     "ok": false,
+     "pool_use_mean": 0.808,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9339,
+     "l3_read_reqs": 1922,
+     "l3_tokens_per_req": 3188.0,
+     "l3_tokens_per_read": 155409,
+     "slot_idle_share": 0.2514
+    }
+   ],
+   "seconds": 48
+  },
+  {
+   "name": "ov1.65 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 642.897,
+    "tpot_p50": 14.894,
+    "ttft_p50": 4.989,
+    "ttft_p90": 11.228,
+    "p_util": 0.882,
+    "per_card": 24.261,
+    "done_rate": 25.612,
+    "uncached": 5168.76,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.1,
+     "late": 101.5,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 237,
+     "other engine": 21
+    },
+    "state_write_share": 0.3481,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10043649671040.0,
+    "l3_end_vs_line": 0.8718,
+    "l3_peak_vs_line": 0.8718,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.966,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7744,
+    "l3_read_reqs": 1728,
+    "l3_tokens_per_req": 2881.4,
+    "l3_tokens_per_read": 155717,
+    "slot_idle_share": 0.2806
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 642.897,
+     "tpot_p50": 14.894,
+     "ttft_p50": 4.989,
+     "ttft_p90": 11.228,
+     "p_util": 0.882,
+     "per_card": 24.261,
+     "done_rate": 25.612,
+     "uncached": 5168.76,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.1,
+      "late": 101.5,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 237,
+      "other engine": 21
+     },
+     "state_write_share": 0.3481,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10043649671040.0,
+     "l3_end_vs_line": 0.8718,
+     "l3_peak_vs_line": 0.8718,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7744,
+     "l3_read_reqs": 1728,
+     "l3_tokens_per_req": 2881.4,
+     "l3_tokens_per_read": 155717,
+     "slot_idle_share": 0.2806
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 642.932,
+     "tpot_p50": 14.888,
+     "ttft_p50": 7.625,
+     "ttft_p90": 15.032,
+     "p_util": 0.892,
+     "per_card": 24.198,
+     "done_rate": 25.51,
+     "uncached": 5249.51,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.6,
+      "late": 114.2,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 256,
+      "other engine": 27
+     },
+     "state_write_share": 0.3669,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10388543024320.0,
+     "l3_end_vs_line": 0.9017,
+     "l3_peak_vs_line": 0.9017,
+     "ok": false,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9389,
+     "l3_read_reqs": 1928,
+     "l3_tokens_per_req": 3267.7,
+     "l3_tokens_per_read": 157643,
+     "slot_idle_share": 0.2919
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "ov1.65 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 646.05,
+    "tpot_p50": 15.263,
+    "ttft_p50": 6.823,
+    "ttft_p90": 13.779,
+    "p_util": 0.895,
+    "per_card": 24.925,
+    "done_rate": 25.697,
+    "uncached": 5231.436,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.2,
+     "late": 105.6,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 324,
+     "late": 251,
+     "other engine": 27
+    },
+    "state_write_share": 0.3655,
+    "l3_bytes_start": 2704456725120.0,
+    "l3_bytes_end": 10410278439680.0,
+    "l3_end_vs_line": 0.9036,
+    "l3_peak_vs_line": 0.9036,
+    "ok": true,
+    "pool_use_mean": 0.807,
+    "pool_use_p90": 0.972,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9347,
+    "l3_read_reqs": 1922,
+    "l3_tokens_per_req": 3217.7,
+    "l3_tokens_per_read": 156868,
+    "slot_idle_share": 0.2513
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 644.131,
+     "tpot_p50": 15.255,
+     "ttft_p50": 4.284,
+     "ttft_p90": 10.684,
+     "p_util": 0.886,
+     "per_card": 24.852,
+     "done_rate": 25.71,
+     "uncached": 5172.581,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.9,
+      "late": 97.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 218,
+      "other engine": 23
+     },
+     "state_write_share": 0.3485,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10073169584320.0,
+     "l3_end_vs_line": 0.8744,
+     "l3_peak_vs_line": 0.8744,
+     "ok": true,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7507,
+     "l3_read_reqs": 1703,
+     "l3_tokens_per_req": 2880.3,
+     "l3_tokens_per_read": 158547,
+     "slot_idle_share": 0.2449
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 646.05,
+     "tpot_p50": 15.263,
+     "ttft_p50": 6.823,
+     "ttft_p90": 13.779,
+     "p_util": 0.895,
+     "per_card": 24.925,
+     "done_rate": 25.697,
+     "uncached": 5231.436,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.2,
+      "late": 105.6,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 251,
+      "other engine": 27
+     },
+     "state_write_share": 0.3655,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10410278439680.0,
+     "l3_end_vs_line": 0.9036,
+     "l3_peak_vs_line": 0.9036,
+     "ok": true,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.972,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9347,
+     "l3_read_reqs": 1922,
+     "l3_tokens_per_req": 3217.7,
+     "l3_tokens_per_read": 156868,
+     "slot_idle_share": 0.2513
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "ov1.65 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 638.029,
+    "tpot_p50": 14.853,
+    "ttft_p50": 8.156,
+    "ttft_p90": 14.961,
+    "p_util": 0.862,
+    "per_card": 24.0,
+    "done_rate": 25.378,
+    "uncached": 5251.754,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.9,
+     "late": 112.7,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 264,
+     "other engine": 18
+    },
+    "state_write_share": 0.3683,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10352905439040.0,
+    "l3_end_vs_line": 0.8987,
+    "l3_peak_vs_line": 0.8987,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9432,
+    "l3_read_reqs": 1915,
+    "l3_tokens_per_req": 3261.2,
+    "l3_tokens_per_read": 157625,
+    "slot_idle_share": 0.3008
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 638.719,
+     "tpot_p50": 14.856,
+     "ttft_p50": 5.539,
+     "ttft_p90": 11.702,
+     "p_util": 0.851,
+     "per_card": 24.039,
+     "done_rate": 25.459,
+     "uncached": 5174.026,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.2,
+      "late": 96.1,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 232,
+      "other engine": 24
+     },
+     "state_write_share": 0.3488,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10017034857920.0,
+     "l3_end_vs_line": 0.8695,
+     "l3_peak_vs_line": 0.8695,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8052,
+     "l3_read_reqs": 1720,
+     "l3_tokens_per_req": 2886.0,
+     "l3_tokens_per_read": 155755,
+     "slot_idle_share": 0.2917
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 638.029,
+     "tpot_p50": 14.853,
+     "ttft_p50": 8.156,
+     "ttft_p90": 14.961,
+     "p_util": 0.862,
+     "per_card": 24.0,
+     "done_rate": 25.378,
+     "uncached": 5251.754,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.9,
+      "late": 112.7,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 264,
+      "other engine": 18
+     },
+     "state_write_share": 0.3683,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10352905439040.0,
+     "l3_end_vs_line": 0.8987,
+     "l3_peak_vs_line": 0.8987,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9432,
+     "l3_read_reqs": 1915,
+     "l3_tokens_per_req": 3261.2,
+     "l3_tokens_per_read": 157625,
+     "slot_idle_share": 0.3008
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "ov1.65 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 641.035,
+    "tpot_p50": 15.218,
+    "ttft_p50": 7.546,
+    "ttft_p90": 13.987,
+    "p_util": 0.866,
+    "per_card": 24.665,
+    "done_rate": 25.499,
+    "uncached": 5256.591,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.7,
+     "late": 118.2,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 325,
+     "late": 255,
+     "other engine": 19
+    },
+    "state_write_share": 0.3673,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10394708624640.0,
+    "l3_end_vs_line": 0.9023,
+    "l3_peak_vs_line": 0.9023,
+    "ok": true,
+    "pool_use_mean": 0.806,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9399,
+    "l3_read_reqs": 1892,
+    "l3_tokens_per_req": 3215.6,
+    "l3_tokens_per_read": 158016,
+    "slot_idle_share": 0.2636
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 640.092,
+     "tpot_p50": 15.205,
+     "ttft_p50": 4.946,
+     "ttft_p90": 10.832,
+     "p_util": 0.851,
+     "per_card": 24.654,
+     "done_rate": 25.55,
+     "uncached": 5154.019,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.9,
+      "late": 92.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 231,
+      "other engine": 18
+     },
+     "state_write_share": 0.3482,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 9997358993280.0,
+     "l3_end_vs_line": 0.8678,
+     "l3_peak_vs_line": 0.8678,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8017,
+     "l3_read_reqs": 1697,
+     "l3_tokens_per_req": 2888.3,
+     "l3_tokens_per_read": 158575,
+     "slot_idle_share": 0.2552
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 641.035,
+     "tpot_p50": 15.218,
+     "ttft_p50": 7.546,
+     "ttft_p90": 13.987,
+     "p_util": 0.866,
+     "per_card": 24.665,
+     "done_rate": 25.499,
+     "uncached": 5256.591,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.7,
+      "late": 118.2,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 255,
+      "other engine": 19
+     },
+     "state_write_share": 0.3673,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10394708624640.0,
+     "l3_end_vs_line": 0.9023,
+     "l3_peak_vs_line": 0.9023,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9399,
+     "l3_read_reqs": 1892,
+     "l3_tokens_per_req": 3215.6,
+     "l3_tokens_per_read": 158016,
+     "slot_idle_share": 0.2636
+    }
+   ],
+   "seconds": 46
+  },
+  {
+   "name": "ov1.65 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.05945,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 640.464,
+    "tpot_p50": 14.868,
+    "ttft_p50": 8.058,
+    "ttft_p90": 14.713,
+    "p_util": 0.855,
+    "per_card": 24.108,
+    "done_rate": 25.438,
+    "uncached": 5247.569,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.6,
+     "late": 109.5,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 261,
+     "other engine": 23
+    },
+    "state_write_share": 0.3669,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10351139187520.0,
+    "l3_end_vs_line": 0.8985,
+    "l3_peak_vs_line": 0.8985,
+    "ok": true,
+    "pool_use_mean": 0.802,
+    "pool_use_p90": 0.967,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9456,
+    "l3_read_reqs": 1924,
+    "l3_tokens_per_req": 3230.0,
+    "l3_tokens_per_read": 155724,
+    "slot_idle_share": 0.2964
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 638.839,
+     "tpot_p50": 14.856,
+     "ttft_p50": 5.557,
+     "ttft_p90": 11.779,
+     "p_util": 0.847,
+     "per_card": 24.035,
+     "done_rate": 25.459,
+     "uncached": 5190.839,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.7,
+      "late": 98.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 242,
+      "other engine": 21
+     },
+     "state_write_share": 0.3492,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10010408781760.0,
+     "l3_end_vs_line": 0.8689,
+     "l3_peak_vs_line": 0.8689,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8243,
+     "l3_read_reqs": 1734,
+     "l3_tokens_per_req": 2919.9,
+     "l3_tokens_per_read": 156344,
+     "slot_idle_share": 0.2925
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 640.464,
+     "tpot_p50": 14.868,
+     "ttft_p50": 8.058,
+     "ttft_p90": 14.713,
+     "p_util": 0.855,
+     "per_card": 24.108,
+     "done_rate": 25.438,
+     "uncached": 5247.569,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.6,
+      "late": 109.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 261,
+      "other engine": 23
+     },
+     "state_write_share": 0.3669,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10351139187520.0,
+     "l3_end_vs_line": 0.8985,
+     "l3_peak_vs_line": 0.8985,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9456,
+     "l3_read_reqs": 1924,
+     "l3_tokens_per_req": 3230.0,
+     "l3_tokens_per_read": 155724,
+     "slot_idle_share": 0.2964
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "ov1.65 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.05945,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 642.0,
+    "tpot_p50": 15.219,
+    "ttft_p50": 7.532,
+    "ttft_p90": 14.157,
+    "p_util": 0.856,
+    "per_card": 24.672,
+    "done_rate": 25.499,
+    "uncached": 5244.817,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.4,
+     "late": 113.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 261,
+     "other engine": 23
+    },
+    "state_write_share": 0.3674,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10381120333120.0,
+    "l3_end_vs_line": 0.9011,
+    "l3_peak_vs_line": 0.9011,
+    "ok": true,
+    "pool_use_mean": 0.806,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9426,
+    "l3_read_reqs": 1918,
+    "l3_tokens_per_req": 3225.2,
+    "l3_tokens_per_read": 156330,
+    "slot_idle_share": 0.2626
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 641.055,
+     "tpot_p50": 15.217,
+     "ttft_p50": 4.934,
+     "ttft_p90": 10.69,
+     "p_util": 0.844,
+     "per_card": 24.683,
+     "done_rate": 25.566,
+     "uncached": 5151.575,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.7,
+      "late": 88.9,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 236,
+      "other engine": 21
+     },
+     "state_write_share": 0.3478,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10013965844160.0,
+     "l3_end_vs_line": 0.8692,
+     "l3_peak_vs_line": 0.8692,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7967,
+     "l3_read_reqs": 1712,
+     "l3_tokens_per_req": 2887.5,
+     "l3_tokens_per_read": 157234,
+     "slot_idle_share": 0.2525
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 642.0,
+     "tpot_p50": 15.219,
+     "ttft_p50": 7.532,
+     "ttft_p90": 14.157,
+     "p_util": 0.856,
+     "per_card": 24.672,
+     "done_rate": 25.499,
+     "uncached": 5244.817,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.4,
+      "late": 113.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 261,
+      "other engine": 23
+     },
+     "state_write_share": 0.3674,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10381120333120.0,
+     "l3_end_vs_line": 0.9011,
+     "l3_peak_vs_line": 0.9011,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9426,
+     "l3_read_reqs": 1918,
+     "l3_tokens_per_req": 3225.2,
+     "l3_tokens_per_read": 156330,
+     "slot_idle_share": 0.2626
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 646.713,
+    "tpot_p50": 14.733,
+    "ttft_p50": 4.695,
+    "ttft_p90": 11.236,
+    "p_util": 0.897,
+    "per_card": 24.142,
+    "done_rate": 25.78,
+    "uncached": 5178.16,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.3,
+     "late": 102.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 315,
+     "late": 238,
+     "other engine": 22
+    },
+    "state_write_share": 0.3469,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10055850412480.0,
+    "l3_end_vs_line": 0.8729,
+    "l3_peak_vs_line": 0.8729,
+    "ok": true,
+    "pool_use_mean": 0.803,
+    "pool_use_p90": 0.966,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7366,
+    "l3_read_reqs": 1718,
+    "l3_tokens_per_req": 2875.2,
+    "l3_tokens_per_read": 157297,
+    "slot_idle_share": 0.2822
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 646.713,
+     "tpot_p50": 14.733,
+     "ttft_p50": 4.695,
+     "ttft_p90": 11.236,
+     "p_util": 0.897,
+     "per_card": 24.142,
+     "done_rate": 25.78,
+     "uncached": 5178.16,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.3,
+      "late": 102.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 315,
+      "late": 238,
+      "other engine": 22
+     },
+     "state_write_share": 0.3469,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10055850412480.0,
+     "l3_end_vs_line": 0.8729,
+     "l3_peak_vs_line": 0.8729,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7366,
+     "l3_read_reqs": 1718,
+     "l3_tokens_per_req": 2875.2,
+     "l3_tokens_per_read": 157297,
+     "slot_idle_share": 0.2822
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 647.313,
+     "tpot_p50": 14.732,
+     "ttft_p50": 7.256,
+     "ttft_p90": 14.449,
+     "p_util": 0.906,
+     "per_card": 24.113,
+     "done_rate": 25.728,
+     "uncached": 5237.018,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.5,
+      "late": 108.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 255,
+      "other engine": 27
+     },
+     "state_write_share": 0.3645,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10411400942080.0,
+     "l3_end_vs_line": 0.9037,
+     "l3_peak_vs_line": 0.9037,
+     "ok": false,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9348,
+     "l3_read_reqs": 1931,
+     "l3_tokens_per_req": 3236.3,
+     "l3_tokens_per_read": 157225,
+     "slot_idle_share": 0.2931
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 647.012,
+    "tpot_p50": 15.083,
+    "ttft_p50": 4.046,
+    "ttft_p90": 10.478,
+    "p_util": 0.899,
+    "per_card": 24.667,
+    "done_rate": 25.82,
+    "uncached": 5183.015,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.0,
+     "late": 97.7,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 233,
+     "other engine": 24
+    },
+    "state_write_share": 0.3477,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10085190904000.0,
+    "l3_end_vs_line": 0.8754,
+    "l3_peak_vs_line": 0.8754,
+    "ok": true,
+    "pool_use_mean": 0.803,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7231,
+    "l3_read_reqs": 1746,
+    "l3_tokens_per_req": 2913.9,
+    "l3_tokens_per_read": 157119,
+    "slot_idle_share": 0.2478
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 647.012,
+     "tpot_p50": 15.083,
+     "ttft_p50": 4.046,
+     "ttft_p90": 10.478,
+     "p_util": 0.899,
+     "per_card": 24.667,
+     "done_rate": 25.82,
+     "uncached": 5183.015,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.0,
+      "late": 97.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 233,
+      "other engine": 24
+     },
+     "state_write_share": 0.3477,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10085190904000.0,
+     "l3_end_vs_line": 0.8754,
+     "l3_peak_vs_line": 0.8754,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7231,
+     "l3_read_reqs": 1746,
+     "l3_tokens_per_req": 2913.9,
+     "l3_tokens_per_read": 157119,
+     "slot_idle_share": 0.2478
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 648.308,
+     "tpot_p50": 15.091,
+     "ttft_p50": 6.634,
+     "ttft_p90": 13.773,
+     "p_util": 0.911,
+     "per_card": 24.736,
+     "done_rate": 25.829,
+     "uncached": 5247.718,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.2,
+      "late": 112.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 243,
+      "other engine": 23
+     },
+     "state_write_share": 0.3647,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10462526283200.0,
+     "l3_end_vs_line": 0.9082,
+     "l3_peak_vs_line": 0.9082,
+     "ok": false,
+     "pool_use_mean": 0.808,
+     "pool_use_p90": 0.972,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.929,
+     "l3_read_reqs": 1937,
+     "l3_tokens_per_req": 3239.7,
+     "l3_tokens_per_read": 157540,
+     "slot_idle_share": 0.2593
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 648.514,
+    "tpot_p50": 14.736,
+    "ttft_p50": 7.268,
+    "ttft_p90": 14.352,
+    "p_util": 0.899,
+    "per_card": 24.153,
+    "done_rate": 25.739,
+    "uncached": 5242.18,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.9,
+     "late": 110.0,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 255,
+     "other engine": 21
+    },
+    "state_write_share": 0.3645,
+    "l3_bytes_start": 2704456725120.0,
+    "l3_bytes_end": 10413883592000.0,
+    "l3_end_vs_line": 0.9039,
+    "l3_peak_vs_line": 0.9039,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.967,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9345,
+    "l3_read_reqs": 1930,
+    "l3_tokens_per_req": 3230.8,
+    "l3_tokens_per_read": 157122,
+    "slot_idle_share": 0.2928
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 648.492,
+     "tpot_p50": 14.737,
+     "ttft_p50": 4.571,
+     "ttft_p90": 11.005,
+     "p_util": 0.888,
+     "per_card": 24.2,
+     "done_rate": 25.813,
+     "uncached": 5166.977,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.5,
+      "late": 99.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 222,
+      "other engine": 25
+     },
+     "state_write_share": 0.3452,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10041617582400.0,
+     "l3_end_vs_line": 0.8716,
+     "l3_peak_vs_line": 0.8716,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7234,
+     "l3_read_reqs": 1730,
+     "l3_tokens_per_req": 2925.9,
+     "l3_tokens_per_read": 159184,
+     "slot_idle_share": 0.2769
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 648.514,
+     "tpot_p50": 14.736,
+     "ttft_p50": 7.268,
+     "ttft_p90": 14.352,
+     "p_util": 0.899,
+     "per_card": 24.153,
+     "done_rate": 25.739,
+     "uncached": 5242.18,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.9,
+      "late": 110.0,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 255,
+      "other engine": 21
+     },
+     "state_write_share": 0.3645,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10413883592000.0,
+     "l3_end_vs_line": 0.9039,
+     "l3_peak_vs_line": 0.9039,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9345,
+     "l3_read_reqs": 1930,
+     "l3_tokens_per_req": 3230.8,
+     "l3_tokens_per_read": 157122,
+     "slot_idle_share": 0.2928
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 648.464,
+    "tpot_p50": 15.075,
+    "ttft_p50": 4.124,
+    "ttft_p90": 10.429,
+    "p_util": 0.888,
+    "per_card": 24.731,
+    "done_rate": 25.866,
+    "uncached": 5158.033,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.8,
+     "late": 91.2,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 312,
+     "late": 225,
+     "other engine": 28
+    },
+    "state_write_share": 0.3469,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10089051629760.0,
+    "l3_end_vs_line": 0.8758,
+    "l3_peak_vs_line": 0.8758,
+    "ok": true,
+    "pool_use_mean": 0.805,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7294,
+    "l3_read_reqs": 1710,
+    "l3_tokens_per_req": 2877.8,
+    "l3_tokens_per_read": 158677,
+    "slot_idle_share": 0.2448
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 648.464,
+     "tpot_p50": 15.075,
+     "ttft_p50": 4.124,
+     "ttft_p90": 10.429,
+     "p_util": 0.888,
+     "per_card": 24.731,
+     "done_rate": 25.866,
+     "uncached": 5158.033,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.8,
+      "late": 91.2,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 225,
+      "other engine": 28
+     },
+     "state_write_share": 0.3469,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10089051629760.0,
+     "l3_end_vs_line": 0.8758,
+     "l3_peak_vs_line": 0.8758,
+     "ok": true,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7294,
+     "l3_read_reqs": 1710,
+     "l3_tokens_per_req": 2877.8,
+     "l3_tokens_per_read": 158677,
+     "slot_idle_share": 0.2448
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 651.806,
+     "tpot_p50": 15.108,
+     "ttft_p50": 6.485,
+     "ttft_p90": 13.283,
+     "p_util": 0.902,
+     "per_card": 24.885,
+     "done_rate": 25.905,
+     "uncached": 5229.439,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.2,
+      "late": 104.8,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 251,
+      "other engine": 26
+     },
+     "state_write_share": 0.3627,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10439395144640.0,
+     "l3_end_vs_line": 0.9062,
+     "l3_peak_vs_line": 0.9062,
+     "ok": false,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.972,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9278,
+     "l3_read_reqs": 1952,
+     "l3_tokens_per_req": 3262.1,
+     "l3_tokens_per_read": 157865,
+     "slot_idle_share": 0.252
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 646.003,
+    "tpot_p50": 14.71,
+    "ttft_p50": 7.685,
+    "ttft_p90": 14.25,
+    "p_util": 0.87,
+    "per_card": 24.069,
+    "done_rate": 25.687,
+    "uncached": 5239.643,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.2,
+     "late": 105.9,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 254,
+     "other engine": 18
+    },
+    "state_write_share": 0.3649,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10399883051200.0,
+    "l3_end_vs_line": 0.9027,
+    "l3_peak_vs_line": 0.9027,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9397,
+    "l3_read_reqs": 1929,
+    "l3_tokens_per_req": 3223.2,
+    "l3_tokens_per_read": 156530,
+    "slot_idle_share": 0.2979
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 644.165,
+     "tpot_p50": 14.701,
+     "ttft_p50": 5.17,
+     "ttft_p90": 11.166,
+     "p_util": 0.858,
+     "per_card": 23.973,
+     "done_rate": 25.641,
+     "uncached": 5175.562,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.4,
+      "late": 97.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 231,
+      "other engine": 22
+     },
+     "state_write_share": 0.349,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10064427593920.0,
+     "l3_end_vs_line": 0.8736,
+     "l3_peak_vs_line": 0.8736,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7758,
+     "l3_read_reqs": 1733,
+     "l3_tokens_per_req": 2911.6,
+     "l3_tokens_per_read": 157062,
+     "slot_idle_share": 0.2915
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 646.003,
+     "tpot_p50": 14.71,
+     "ttft_p50": 7.685,
+     "ttft_p90": 14.25,
+     "p_util": 0.87,
+     "per_card": 24.069,
+     "done_rate": 25.687,
+     "uncached": 5239.643,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.2,
+      "late": 105.9,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 254,
+      "other engine": 18
+     },
+     "state_write_share": 0.3649,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10399883051200.0,
+     "l3_end_vs_line": 0.9027,
+     "l3_peak_vs_line": 0.9027,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9397,
+     "l3_read_reqs": 1929,
+     "l3_tokens_per_req": 3223.2,
+     "l3_tokens_per_read": 156530,
+     "slot_idle_share": 0.2979
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 647.052,
+    "tpot_p50": 15.059,
+    "ttft_p50": 7.141,
+    "ttft_p90": 13.414,
+    "p_util": 0.87,
+    "per_card": 24.64,
+    "done_rate": 25.732,
+    "uncached": 5232.184,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.3,
+     "late": 109.8,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 253,
+     "other engine": 25
+    },
+    "state_write_share": 0.3639,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10389713805760.0,
+    "l3_end_vs_line": 0.9019,
+    "l3_peak_vs_line": 0.9019,
+    "ok": true,
+    "pool_use_mean": 0.807,
+    "pool_use_p90": 0.967,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9383,
+    "l3_read_reqs": 1921,
+    "l3_tokens_per_req": 3213.4,
+    "l3_tokens_per_read": 156975,
+    "slot_idle_share": 0.2653
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 644.753,
+     "tpot_p50": 15.039,
+     "ttft_p50": 4.632,
+     "ttft_p90": 10.518,
+     "p_util": 0.856,
+     "per_card": 24.525,
+     "done_rate": 25.707,
+     "uncached": 5151.607,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.6,
+      "late": 92.1,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 235,
+      "other engine": 21
+     },
+     "state_write_share": 0.3464,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10040854556800.0,
+     "l3_end_vs_line": 0.8716,
+     "l3_peak_vs_line": 0.8716,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7686,
+     "l3_read_reqs": 1733,
+     "l3_tokens_per_req": 2903.4,
+     "l3_tokens_per_read": 157043,
+     "slot_idle_share": 0.258
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 647.052,
+     "tpot_p50": 15.059,
+     "ttft_p50": 7.141,
+     "ttft_p90": 13.414,
+     "p_util": 0.87,
+     "per_card": 24.64,
+     "done_rate": 25.732,
+     "uncached": 5232.184,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.3,
+      "late": 109.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 253,
+      "other engine": 25
+     },
+     "state_write_share": 0.3639,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10389713805760.0,
+     "l3_end_vs_line": 0.9019,
+     "l3_peak_vs_line": 0.9019,
+     "ok": true,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9383,
+     "l3_read_reqs": 1921,
+     "l3_tokens_per_req": 3213.4,
+     "l3_tokens_per_read": 156975,
+     "slot_idle_share": 0.2653
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06869,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 646.3,
+    "tpot_p50": 14.711,
+    "ttft_p50": 7.691,
+    "ttft_p90": 14.229,
+    "p_util": 0.86,
+    "per_card": 24.06,
+    "done_rate": 25.659,
+    "uncached": 5230.121,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.3,
+     "late": 111.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 253,
+     "other engine": 21
+    },
+    "state_write_share": 0.3651,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10406118200320.0,
+    "l3_end_vs_line": 0.9033,
+    "l3_peak_vs_line": 0.9033,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9432,
+    "l3_read_reqs": 1931,
+    "l3_tokens_per_req": 3180.4,
+    "l3_tokens_per_read": 154103,
+    "slot_idle_share": 0.2973
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 644.892,
+     "tpot_p50": 14.699,
+     "ttft_p50": 5.175,
+     "ttft_p90": 11.235,
+     "p_util": 0.849,
+     "per_card": 24.004,
+     "done_rate": 25.676,
+     "uncached": 5165.335,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.9,
+      "late": 96.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 238,
+      "other engine": 19
+     },
+     "state_write_share": 0.3488,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10060764273920.0,
+     "l3_end_vs_line": 0.8733,
+     "l3_peak_vs_line": 0.8733,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7829,
+     "l3_read_reqs": 1737,
+     "l3_tokens_per_req": 2916.9,
+     "l3_tokens_per_read": 157194,
+     "slot_idle_share": 0.2907
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 646.3,
+     "tpot_p50": 14.711,
+     "ttft_p50": 7.691,
+     "ttft_p90": 14.229,
+     "p_util": 0.86,
+     "per_card": 24.06,
+     "done_rate": 25.659,
+     "uncached": 5230.121,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.3,
+      "late": 111.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 253,
+      "other engine": 21
+     },
+     "state_write_share": 0.3651,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10406118200320.0,
+     "l3_end_vs_line": 0.9033,
+     "l3_peak_vs_line": 0.9033,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9432,
+     "l3_read_reqs": 1931,
+     "l3_tokens_per_req": 3180.4,
+     "l3_tokens_per_read": 154103,
+     "slot_idle_share": 0.2973
+    }
+   ],
+   "seconds": 42
+  },
+  {
+   "name": "ov1.65+SE0.6 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06869,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 647.649,
+    "tpot_p50": 15.062,
+    "ttft_p50": 7.046,
+    "ttft_p90": 13.379,
+    "p_util": 0.862,
+    "per_card": 24.653,
+    "done_rate": 25.729,
+    "uncached": 5231.911,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.3,
+     "late": 107.8,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 251,
+     "other engine": 21
+    },
+    "state_write_share": 0.3645,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10407756593280.0,
+    "l3_end_vs_line": 0.9034,
+    "l3_peak_vs_line": 0.9034,
+    "ok": true,
+    "pool_use_mean": 0.806,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9406,
+    "l3_read_reqs": 1915,
+    "l3_tokens_per_req": 3185.3,
+    "l3_tokens_per_read": 156041,
+    "slot_idle_share": 0.2624
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 644.349,
+     "tpot_p50": 15.042,
+     "ttft_p50": 4.681,
+     "ttft_p90": 10.815,
+     "p_util": 0.853,
+     "per_card": 24.507,
+     "done_rate": 25.69,
+     "uncached": 5182.109,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.4,
+      "late": 98.1,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 236,
+      "other engine": 24
+     },
+     "state_write_share": 0.3487,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10080009129920.0,
+     "l3_end_vs_line": 0.875,
+     "l3_peak_vs_line": 0.875,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.773,
+     "l3_read_reqs": 1727,
+     "l3_tokens_per_req": 2901.4,
+     "l3_tokens_per_read": 157351,
+     "slot_idle_share": 0.258
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 647.649,
+     "tpot_p50": 15.062,
+     "ttft_p50": 7.046,
+     "ttft_p90": 13.379,
+     "p_util": 0.862,
+     "per_card": 24.653,
+     "done_rate": 25.729,
+     "uncached": 5231.911,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.3,
+      "late": 107.8,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 251,
+      "other engine": 21
+     },
+     "state_write_share": 0.3645,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10407756593280.0,
+     "l3_end_vs_line": 0.9034,
+     "l3_peak_vs_line": 0.9034,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9406,
+     "l3_read_reqs": 1915,
+     "l3_tokens_per_req": 3185.3,
+     "l3_tokens_per_read": 156041,
+     "slot_idle_share": 0.2624
+    }
+   ],
+   "seconds": 40
+  },
+  {
+   "name": "ov2.0 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 643.737,
+    "tpot_p50": 14.787,
+    "ttft_p50": 4.841,
+    "ttft_p90": 11.35,
+    "p_util": 0.896,
+    "per_card": 24.126,
+    "done_rate": 25.687,
+    "uncached": 5187.06,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.8,
+     "late": 101.0,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 312,
+     "late": 233,
+     "other engine": 25
+    },
+    "state_write_share": 0.3478,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10048728882880.0,
+    "l3_end_vs_line": 0.8723,
+    "l3_peak_vs_line": 0.8723,
+    "ok": true,
+    "pool_use_mean": 0.803,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7735,
+    "l3_read_reqs": 1729,
+    "l3_tokens_per_req": 2900.0,
+    "l3_tokens_per_read": 157107,
+    "slot_idle_share": 0.2835
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 643.737,
+     "tpot_p50": 14.787,
+     "ttft_p50": 4.841,
+     "ttft_p90": 11.35,
+     "p_util": 0.896,
+     "per_card": 24.126,
+     "done_rate": 25.687,
+     "uncached": 5187.06,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.8,
+      "late": 101.0,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 233,
+      "other engine": 25
+     },
+     "state_write_share": 0.3478,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10048728882880.0,
+     "l3_end_vs_line": 0.8723,
+     "l3_peak_vs_line": 0.8723,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7735,
+     "l3_read_reqs": 1729,
+     "l3_tokens_per_req": 2900.0,
+     "l3_tokens_per_read": 157107,
+     "slot_idle_share": 0.2835
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 646.452,
+     "tpot_p50": 14.801,
+     "ttft_p50": 7.342,
+     "ttft_p90": 14.457,
+     "p_util": 0.904,
+     "per_card": 24.194,
+     "done_rate": 25.67,
+     "uncached": 5242.976,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.3,
+      "late": 113.0,
+      "other engine": 1.3
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 252,
+      "other engine": 30
+     },
+     "state_write_share": 0.3641,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10410470453440.0,
+     "l3_end_vs_line": 0.9037,
+     "l3_peak_vs_line": 0.9037,
+     "ok": false,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9385,
+     "l3_read_reqs": 1895,
+     "l3_tokens_per_req": 3195.1,
+     "l3_tokens_per_read": 157790,
+     "slot_idle_share": 0.2911
+    }
+   ],
+   "seconds": 43
+  },
+  {
+   "name": "ov2.0 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 646.036,
+    "tpot_p50": 15.145,
+    "ttft_p50": 4.231,
+    "ttft_p90": 10.658,
+    "p_util": 0.891,
+    "per_card": 24.765,
+    "done_rate": 25.784,
+    "uncached": 5139.715,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.2,
+     "late": 94.7,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 315,
+     "late": 231,
+     "other engine": 23
+    },
+    "state_write_share": 0.3461,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10047418960640.0,
+    "l3_end_vs_line": 0.8721,
+    "l3_peak_vs_line": 0.8721,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.7356,
+    "l3_read_reqs": 1754,
+    "l3_tokens_per_req": 2878.0,
+    "l3_tokens_per_read": 154268,
+    "slot_idle_share": 0.2447
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 646.036,
+     "tpot_p50": 15.145,
+     "ttft_p50": 4.231,
+     "ttft_p90": 10.658,
+     "p_util": 0.891,
+     "per_card": 24.765,
+     "done_rate": 25.784,
+     "uncached": 5139.715,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.2,
+      "late": 94.7,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 315,
+      "late": 231,
+      "other engine": 23
+     },
+     "state_write_share": 0.3461,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10047418960640.0,
+     "l3_end_vs_line": 0.8721,
+     "l3_peak_vs_line": 0.8721,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7356,
+     "l3_read_reqs": 1754,
+     "l3_tokens_per_req": 2878.0,
+     "l3_tokens_per_read": 154268,
+     "slot_idle_share": 0.2447
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 647.618,
+     "tpot_p50": 15.161,
+     "ttft_p50": 6.742,
+     "ttft_p90": 13.702,
+     "p_util": 0.907,
+     "per_card": 24.806,
+     "done_rate": 25.755,
+     "uncached": 5240.0,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.4,
+      "late": 106.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 239,
+      "other engine": 25
+     },
+     "state_write_share": 0.3658,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10424451061760.0,
+     "l3_end_vs_line": 0.9049,
+     "l3_peak_vs_line": 0.9049,
+     "ok": false,
+     "pool_use_mean": 0.808,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9317,
+     "l3_read_reqs": 1947,
+     "l3_tokens_per_req": 3257.0,
+     "l3_tokens_per_read": 157122,
+     "slot_idle_share": 0.2558
+    }
+   ],
+   "seconds": 42
+  },
+  {
+   "name": "ov2.0 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 645.261,
+    "tpot_p50": 14.814,
+    "ttft_p50": 7.439,
+    "ttft_p90": 14.637,
+    "p_util": 0.897,
+    "per_card": 24.175,
+    "done_rate": 25.664,
+    "uncached": 5248.703,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.2,
+     "late": 111.8,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 252,
+     "other engine": 23
+    },
+    "state_write_share": 0.365,
+    "l3_bytes_start": 2704456725120.0,
+    "l3_bytes_end": 10403356470720.0,
+    "l3_end_vs_line": 0.903,
+    "l3_peak_vs_line": 0.903,
+    "ok": true,
+    "pool_use_mean": 0.802,
+    "pool_use_p90": 0.966,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.935,
+    "l3_read_reqs": 1933,
+    "l3_tokens_per_req": 3255.6,
+    "l3_tokens_per_read": 157615,
+    "slot_idle_share": 0.2929
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 644.857,
+     "tpot_p50": 14.793,
+     "ttft_p50": 4.949,
+     "ttft_p90": 11.456,
+     "p_util": 0.885,
+     "per_card": 24.148,
+     "done_rate": 25.672,
+     "uncached": 5179.1,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 98.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 315,
+      "late": 233,
+      "other engine": 21
+     },
+     "state_write_share": 0.3477,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10058523967360.0,
+     "l3_end_vs_line": 0.8731,
+     "l3_peak_vs_line": 0.8731,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7757,
+     "l3_read_reqs": 1724,
+     "l3_tokens_per_req": 2918.6,
+     "l3_tokens_per_read": 158441,
+     "slot_idle_share": 0.2809
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 645.261,
+     "tpot_p50": 14.814,
+     "ttft_p50": 7.439,
+     "ttft_p90": 14.637,
+     "p_util": 0.897,
+     "per_card": 24.175,
+     "done_rate": 25.664,
+     "uncached": 5248.703,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.2,
+      "late": 111.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 252,
+      "other engine": 23
+     },
+     "state_write_share": 0.365,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10403356470720.0,
+     "l3_end_vs_line": 0.903,
+     "l3_peak_vs_line": 0.903,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.935,
+     "l3_read_reqs": 1933,
+     "l3_tokens_per_req": 3255.6,
+     "l3_tokens_per_read": 157615,
+     "slot_idle_share": 0.2929
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "ov2.0 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 647.513,
+    "tpot_p50": 15.161,
+    "ttft_p50": 6.677,
+    "ttft_p90": 13.664,
+    "p_util": 0.897,
+    "per_card": 24.853,
+    "done_rate": 25.779,
+    "uncached": 5225.215,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.4,
+     "late": 105.4,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 238,
+     "other engine": 30
+    },
+    "state_write_share": 0.363,
+    "l3_bytes_start": 2704456725120.0,
+    "l3_bytes_end": 10412866910080.0,
+    "l3_end_vs_line": 0.9039,
+    "l3_peak_vs_line": 0.9039,
+    "ok": true,
+    "pool_use_mean": 0.808,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9263,
+    "l3_read_reqs": 1928,
+    "l3_tokens_per_req": 3216.4,
+    "l3_tokens_per_read": 156846,
+    "slot_idle_share": 0.2543
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 648.483,
+     "tpot_p50": 15.161,
+     "ttft_p50": 4.1,
+     "ttft_p90": 10.091,
+     "p_util": 0.888,
+     "per_card": 24.893,
+     "done_rate": 25.863,
+     "uncached": 5155.744,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.6,
+      "late": 94.4,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 311,
+      "late": 225,
+      "other engine": 20
+     },
+     "state_write_share": 0.3459,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10065118246400.0,
+     "l3_end_vs_line": 0.8737,
+     "l3_peak_vs_line": 0.8737,
+     "ok": true,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7326,
+     "l3_read_reqs": 1748,
+     "l3_tokens_per_req": 2908.1,
+     "l3_tokens_per_read": 156874,
+     "slot_idle_share": 0.2392
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 647.513,
+     "tpot_p50": 15.161,
+     "ttft_p50": 6.677,
+     "ttft_p90": 13.664,
+     "p_util": 0.897,
+     "per_card": 24.853,
+     "done_rate": 25.779,
+     "uncached": 5225.215,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.4,
+      "late": 105.4,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 238,
+      "other engine": 30
+     },
+     "state_write_share": 0.363,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10412866910080.0,
+     "l3_end_vs_line": 0.9039,
+     "l3_peak_vs_line": 0.9039,
+     "ok": true,
+     "pool_use_mean": 0.808,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9263,
+     "l3_read_reqs": 1928,
+     "l3_tokens_per_req": 3216.4,
+     "l3_tokens_per_read": 156846,
+     "slot_idle_share": 0.2543
+    }
+   ],
+   "seconds": 42
+  },
+  {
+   "name": "ov2.0 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 644.656,
+    "tpot_p50": 14.779,
+    "ttft_p50": 7.74,
+    "ttft_p90": 14.303,
+    "p_util": 0.866,
+    "per_card": 24.113,
+    "done_rate": 25.602,
+    "uncached": 5235.185,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 85.0,
+     "late": 109.9,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 263,
+     "other engine": 19
+    },
+    "state_write_share": 0.3641,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10368959234560.0,
+    "l3_end_vs_line": 0.9,
+    "l3_peak_vs_line": 0.9,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.971,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9387,
+    "l3_read_reqs": 1914,
+    "l3_tokens_per_req": 3201.2,
+    "l3_tokens_per_read": 156144,
+    "slot_idle_share": 0.297
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 641.58,
+     "tpot_p50": 14.765,
+     "ttft_p50": 5.39,
+     "ttft_p90": 11.643,
+     "p_util": 0.855,
+     "per_card": 23.965,
+     "done_rate": 25.539,
+     "uncached": 5178.014,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.9,
+      "late": 102.2,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 241,
+      "other engine": 20
+     },
+     "state_write_share": 0.3492,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10029792861760.0,
+     "l3_end_vs_line": 0.8706,
+     "l3_peak_vs_line": 0.8706,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8015,
+     "l3_read_reqs": 1720,
+     "l3_tokens_per_req": 2914.1,
+     "l3_tokens_per_read": 157795,
+     "slot_idle_share": 0.2941
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 644.656,
+     "tpot_p50": 14.779,
+     "ttft_p50": 7.74,
+     "ttft_p90": 14.303,
+     "p_util": 0.866,
+     "per_card": 24.113,
+     "done_rate": 25.602,
+     "uncached": 5235.185,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 85.0,
+      "late": 109.9,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 263,
+      "other engine": 19
+     },
+     "state_write_share": 0.3641,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10368959234560.0,
+     "l3_end_vs_line": 0.9,
+     "l3_peak_vs_line": 0.9,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9387,
+     "l3_read_reqs": 1914,
+     "l3_tokens_per_req": 3201.2,
+     "l3_tokens_per_read": 156144,
+     "slot_idle_share": 0.297
+    }
+   ],
+   "seconds": 43
+  },
+  {
+   "name": "ov2.0 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 643.884,
+    "tpot_p50": 15.116,
+    "ttft_p50": 7.249,
+    "ttft_p90": 13.624,
+    "p_util": 0.867,
+    "per_card": 24.625,
+    "done_rate": 25.614,
+    "uncached": 5240.368,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.8,
+     "late": 110.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 258,
+     "other engine": 22
+    },
+    "state_write_share": 0.3645,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10383679865280.0,
+    "l3_end_vs_line": 0.9013,
+    "l3_peak_vs_line": 0.9013,
+    "ok": true,
+    "pool_use_mean": 0.808,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9425,
+    "l3_read_reqs": 1913,
+    "l3_tokens_per_req": 3213.5,
+    "l3_tokens_per_read": 156889,
+    "slot_idle_share": 0.2641
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 641.889,
+     "tpot_p50": 15.097,
+     "ttft_p50": 4.894,
+     "ttft_p90": 10.915,
+     "p_util": 0.857,
+     "per_card": 24.528,
+     "done_rate": 25.612,
+     "uncached": 5176.233,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.1,
+      "late": 100.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 236,
+      "other engine": 24
+     },
+     "state_write_share": 0.3495,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10050966293760.0,
+     "l3_end_vs_line": 0.8724,
+     "l3_peak_vs_line": 0.8724,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7762,
+     "l3_read_reqs": 1727,
+     "l3_tokens_per_req": 2930.6,
+     "l3_tokens_per_read": 158486,
+     "slot_idle_share": 0.26
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 643.884,
+     "tpot_p50": 15.116,
+     "ttft_p50": 7.249,
+     "ttft_p90": 13.624,
+     "p_util": 0.867,
+     "per_card": 24.625,
+     "done_rate": 25.614,
+     "uncached": 5240.368,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.8,
+      "late": 110.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 258,
+      "other engine": 22
+     },
+     "state_write_share": 0.3645,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10383679865280.0,
+     "l3_end_vs_line": 0.9013,
+     "l3_peak_vs_line": 0.9013,
+     "ok": true,
+     "pool_use_mean": 0.808,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9425,
+     "l3_read_reqs": 1913,
+     "l3_tokens_per_req": 3213.5,
+     "l3_tokens_per_read": 156889,
+     "slot_idle_share": 0.2641
+    }
+   ],
+   "seconds": 42
+  },
+  {
+   "name": "ov2.0 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06484,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 643.678,
+    "tpot_p50": 14.773,
+    "ttft_p50": 7.885,
+    "ttft_p90": 14.458,
+    "p_util": 0.857,
+    "per_card": 24.065,
+    "done_rate": 25.56,
+    "uncached": 5238.86,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.4,
+     "late": 110.2,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 270,
+     "other engine": 21
+    },
+    "state_write_share": 0.3644,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10375151033600.0,
+    "l3_end_vs_line": 0.9006,
+    "l3_peak_vs_line": 0.9006,
+    "ok": true,
+    "pool_use_mean": 0.802,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9427,
+    "l3_read_reqs": 1897,
+    "l3_tokens_per_req": 3206.6,
+    "l3_tokens_per_read": 157502,
+    "slot_idle_share": 0.2971
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 642.259,
+     "tpot_p50": 14.769,
+     "ttft_p50": 5.4,
+     "ttft_p90": 11.287,
+     "p_util": 0.849,
+     "per_card": 24.005,
+     "done_rate": 25.586,
+     "uncached": 5178.93,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 96.3,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 229,
+      "other engine": 25
+     },
+     "state_write_share": 0.3489,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10033947313600.0,
+     "l3_end_vs_line": 0.871,
+     "l3_peak_vs_line": 0.871,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8042,
+     "l3_read_reqs": 1717,
+     "l3_tokens_per_req": 2919.0,
+     "l3_tokens_per_read": 158623,
+     "slot_idle_share": 0.2912
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 643.678,
+     "tpot_p50": 14.773,
+     "ttft_p50": 7.885,
+     "ttft_p90": 14.458,
+     "p_util": 0.857,
+     "per_card": 24.065,
+     "done_rate": 25.56,
+     "uncached": 5238.86,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.4,
+      "late": 110.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 270,
+      "other engine": 21
+     },
+     "state_write_share": 0.3644,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10375151033600.0,
+     "l3_end_vs_line": 0.9006,
+     "l3_peak_vs_line": 0.9006,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9427,
+     "l3_read_reqs": 1897,
+     "l3_tokens_per_req": 3206.6,
+     "l3_tokens_per_read": 157502,
+     "slot_idle_share": 0.2971
+    }
+   ],
+   "seconds": 41
+  },
+  {
+   "name": "ov2.0 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.06484,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 646.304,
+    "tpot_p50": 15.136,
+    "ttft_p50": 7.271,
+    "ttft_p90": 13.508,
+    "p_util": 0.86,
+    "per_card": 24.718,
+    "done_rate": 25.694,
+    "uncached": 5223.678,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 84.7,
+     "late": 106.4,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 250,
+     "other engine": 22
+    },
+    "state_write_share": 0.365,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10390447080960.0,
+    "l3_end_vs_line": 0.9019,
+    "l3_peak_vs_line": 0.9019,
+    "ok": true,
+    "pool_use_mean": 0.806,
+    "pool_use_p90": 0.97,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9363,
+    "l3_read_reqs": 1915,
+    "l3_tokens_per_req": 3184.5,
+    "l3_tokens_per_read": 155790,
+    "slot_idle_share": 0.2609
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 643.185,
+     "tpot_p50": 15.123,
+     "ttft_p50": 4.786,
+     "ttft_p90": 10.629,
+     "p_util": 0.847,
+     "per_card": 24.586,
+     "done_rate": 25.628,
+     "uncached": 5160.44,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.1,
+      "late": 88.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 230,
+      "other engine": 24
+     },
+     "state_write_share": 0.3483,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10042999891200.0,
+     "l3_end_vs_line": 0.8718,
+     "l3_peak_vs_line": 0.8718,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7683,
+     "l3_read_reqs": 1735,
+     "l3_tokens_per_req": 2921.4,
+     "l3_tokens_per_read": 157324,
+     "slot_idle_share": 0.2561
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 646.304,
+     "tpot_p50": 15.136,
+     "ttft_p50": 7.271,
+     "ttft_p90": 13.508,
+     "p_util": 0.86,
+     "per_card": 24.718,
+     "done_rate": 25.694,
+     "uncached": 5223.678,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 84.7,
+      "late": 106.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 250,
+      "other engine": 22
+     },
+     "state_write_share": 0.365,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10390447080960.0,
+     "l3_end_vs_line": 0.9019,
+     "l3_peak_vs_line": 0.9019,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9363,
+     "l3_read_reqs": 1915,
+     "l3_tokens_per_req": 3184.5,
+     "l3_tokens_per_read": 155790,
+     "slot_idle_share": 0.2609
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 653.19,
+     "tpot_p50": 14.475,
+     "ttft_p50": 4.174,
+     "ttft_p90": 10.926,
+     "p_util": 0.904,
+     "per_card": 23.92,
+     "done_rate": 26.004,
+     "uncached": 5175.023,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.2,
+      "late": 98.4,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 311,
+      "late": 228,
+      "other engine": 26
+     },
+     "state_write_share": 0.3447,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10108850178240.0,
+     "l3_end_vs_line": 0.8775,
+     "l3_peak_vs_line": 0.8775,
+     "ok": false,
+     "pool_use_mean": 0.801,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6948,
+     "l3_read_reqs": 1736,
+     "l3_tokens_per_req": 2880.8,
+     "l3_tokens_per_read": 157313,
+     "slot_idle_share": 0.2849
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 657.203,
+     "tpot_p50": 14.512,
+     "ttft_p50": 6.561,
+     "ttft_p90": 13.608,
+     "p_util": 0.917,
+     "per_card": 24.124,
+     "done_rate": 26.095,
+     "uncached": 5225.898,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.3,
+      "late": 101.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 240,
+      "other engine": 25
+     },
+     "state_write_share": 0.3607,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10479526212800.0,
+     "l3_end_vs_line": 0.9096,
+     "l3_peak_vs_line": 0.9096,
+     "ok": false,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9089,
+     "l3_read_reqs": 1930,
+     "l3_tokens_per_req": 3192.7,
+     "l3_tokens_per_read": 157396,
+     "slot_idle_share": 0.293
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 656.746,
+     "tpot_p50": 14.835,
+     "ttft_p50": 3.507,
+     "ttft_p90": 9.823,
+     "p_util": 0.905,
+     "per_card": 24.598,
+     "done_rate": 26.138,
+     "uncached": 5151.93,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.2,
+      "late": 96.2,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 222,
+      "other engine": 24
+     },
+     "state_write_share": 0.3439,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10127957928320.0,
+     "l3_end_vs_line": 0.8791,
+     "l3_peak_vs_line": 0.8791,
+     "ok": false,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.967,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6416,
+     "l3_read_reqs": 1746,
+     "l3_tokens_per_req": 2878.8,
+     "l3_tokens_per_read": 157091,
+     "slot_idle_share": 0.2439
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 657.44,
+     "tpot_p50": 14.838,
+     "ttft_p50": 6.044,
+     "ttft_p90": 13.109,
+     "p_util": 0.918,
+     "per_card": 24.644,
+     "done_rate": 26.136,
+     "uncached": 5223.995,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.5,
+      "late": 103.8,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 232,
+      "other engine": 27
+     },
+     "state_write_share": 0.3613,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10477909070720.0,
+     "l3_end_vs_line": 0.9095,
+     "l3_peak_vs_line": 0.9095,
+     "ok": false,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8947,
+     "l3_read_reqs": 1927,
+     "l3_tokens_per_req": 3187.4,
+     "l3_tokens_per_read": 157648,
+     "slot_idle_share": 0.2602
+    }
+   ],
+   "seconds": 49
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 656.422,
+    "tpot_p50": 14.499,
+    "ttft_p50": 4.101,
+    "ttft_p90": 10.502,
+    "p_util": 0.895,
+    "per_card": 24.075,
+    "done_rate": 26.104,
+    "uncached": 5146.835,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.2,
+     "late": 97.8,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 230,
+     "other engine": 21
+    },
+    "state_write_share": 0.3434,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10112647238400.0,
+    "l3_end_vs_line": 0.8778,
+    "l3_peak_vs_line": 0.8778,
+    "ok": true,
+    "pool_use_mean": 0.8,
+    "pool_use_p90": 0.966,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.6793,
+    "l3_read_reqs": 1756,
+    "l3_tokens_per_req": 2883.0,
+    "l3_tokens_per_read": 156228,
+    "slot_idle_share": 0.278
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 656.422,
+     "tpot_p50": 14.499,
+     "ttft_p50": 4.101,
+     "ttft_p90": 10.502,
+     "p_util": 0.895,
+     "per_card": 24.075,
+     "done_rate": 26.104,
+     "uncached": 5146.835,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.2,
+      "late": 97.8,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 230,
+      "other engine": 21
+     },
+     "state_write_share": 0.3434,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10112647238400.0,
+     "l3_end_vs_line": 0.8778,
+     "l3_peak_vs_line": 0.8778,
+     "ok": true,
+     "pool_use_mean": 0.8,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6793,
+     "l3_read_reqs": 1756,
+     "l3_tokens_per_req": 2883.0,
+     "l3_tokens_per_read": 156228,
+     "slot_idle_share": 0.278
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 656.405,
+     "tpot_p50": 14.507,
+     "ttft_p50": 6.593,
+     "ttft_p90": 13.615,
+     "p_util": 0.906,
+     "per_card": 24.089,
+     "done_rate": 26.076,
+     "uncached": 5213.908,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.3,
+      "late": 99.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 242,
+      "other engine": 23
+     },
+     "state_write_share": 0.3609,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10470983652800.0,
+     "l3_end_vs_line": 0.9089,
+     "l3_peak_vs_line": 0.9089,
+     "ok": false,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9089,
+     "l3_read_reqs": 1936,
+     "l3_tokens_per_req": 3223.6,
+     "l3_tokens_per_read": 158335,
+     "slot_idle_share": 0.2936
+    }
+   ],
+   "seconds": 43
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 656.372,
+    "tpot_p50": 14.834,
+    "ttft_p50": 3.527,
+    "ttft_p90": 9.938,
+    "p_util": 0.895,
+    "per_card": 24.604,
+    "done_rate": 26.135,
+    "uncached": 5144.324,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.9,
+     "late": 102.3,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 314,
+     "late": 229,
+     "other engine": 21
+    },
+    "state_write_share": 0.3436,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10118437503040.0,
+    "l3_end_vs_line": 0.8783,
+    "l3_peak_vs_line": 0.8783,
+    "ok": true,
+    "pool_use_mean": 0.801,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.6458,
+    "l3_read_reqs": 1763,
+    "l3_tokens_per_req": 2907.7,
+    "l3_tokens_per_read": 157137,
+    "slot_idle_share": 0.2426
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 656.372,
+     "tpot_p50": 14.834,
+     "ttft_p50": 3.527,
+     "ttft_p90": 9.938,
+     "p_util": 0.895,
+     "per_card": 24.604,
+     "done_rate": 26.135,
+     "uncached": 5144.324,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.9,
+      "late": 102.3,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 229,
+      "other engine": 21
+     },
+     "state_write_share": 0.3436,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10118437503040.0,
+     "l3_end_vs_line": 0.8783,
+     "l3_peak_vs_line": 0.8783,
+     "ok": true,
+     "pool_use_mean": 0.801,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6458,
+     "l3_read_reqs": 1763,
+     "l3_tokens_per_req": 2907.7,
+     "l3_tokens_per_read": 157137,
+     "slot_idle_share": 0.2426
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 657.626,
+     "tpot_p50": 14.847,
+     "ttft_p50": 5.998,
+     "ttft_p90": 13.102,
+     "p_util": 0.912,
+     "per_card": 24.68,
+     "done_rate": 26.158,
+     "uncached": 5233.114,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.8,
+      "late": 106.1,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 254,
+      "other engine": 22
+     },
+     "state_write_share": 0.3606,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10502739639680.0,
+     "l3_end_vs_line": 0.9117,
+     "l3_peak_vs_line": 0.9117,
+     "ok": false,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9117,
+     "l3_read_reqs": 1927,
+     "l3_tokens_per_req": 3181.1,
+     "l3_tokens_per_read": 157471,
+     "slot_idle_share": 0.2602
+    }
+   ],
+   "seconds": 43
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 653.724,
+    "tpot_p50": 14.483,
+    "ttft_p50": 7.075,
+    "ttft_p90": 13.736,
+    "p_util": 0.878,
+    "per_card": 23.965,
+    "done_rate": 25.984,
+    "uncached": 5227.397,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.4,
+     "late": 103.7,
+     "other engine": 0.7
+    },
+    "lost_by": {
+     "not run": 325,
+     "late": 258,
+     "other engine": 16
+    },
+    "state_write_share": 0.3629,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10481242159040.0,
+    "l3_end_vs_line": 0.9098,
+    "l3_peak_vs_line": 0.9098,
+    "ok": true,
+    "pool_use_mean": 0.805,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9303,
+    "l3_read_reqs": 1944,
+    "l3_tokens_per_req": 3228.1,
+    "l3_tokens_per_read": 157347,
+    "slot_idle_share": 0.3027
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 652.384,
+     "tpot_p50": 14.47,
+     "ttft_p50": 4.622,
+     "ttft_p90": 10.591,
+     "p_util": 0.866,
+     "per_card": 23.883,
+     "done_rate": 25.965,
+     "uncached": 5164.002,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.9,
+      "late": 99.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 237,
+      "other engine": 25
+     },
+     "state_write_share": 0.345,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10099633079680.0,
+     "l3_end_vs_line": 0.8767,
+     "l3_peak_vs_line": 0.8767,
+     "ok": true,
+     "pool_use_mean": 0.8,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.702,
+     "l3_read_reqs": 1716,
+     "l3_tokens_per_req": 2847.8,
+     "l3_tokens_per_read": 157090,
+     "slot_idle_share": 0.2906
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 653.724,
+     "tpot_p50": 14.483,
+     "ttft_p50": 7.075,
+     "ttft_p90": 13.736,
+     "p_util": 0.878,
+     "per_card": 23.965,
+     "done_rate": 25.984,
+     "uncached": 5227.397,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.4,
+      "late": 103.7,
+      "other engine": 0.7
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 258,
+      "other engine": 16
+     },
+     "state_write_share": 0.3629,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10481242159040.0,
+     "l3_end_vs_line": 0.9098,
+     "l3_peak_vs_line": 0.9098,
+     "ok": true,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9303,
+     "l3_read_reqs": 1944,
+     "l3_tokens_per_req": 3228.1,
+     "l3_tokens_per_read": 157347,
+     "slot_idle_share": 0.3027
+    }
+   ],
+   "seconds": 42
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 655.501,
+    "tpot_p50": 14.812,
+    "ttft_p50": 6.6,
+    "ttft_p90": 12.994,
+    "p_util": 0.878,
+    "per_card": 24.522,
+    "done_rate": 26.041,
+    "uncached": 5219.176,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.4,
+     "late": 101.4,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 325,
+     "late": 268,
+     "other engine": 22
+    },
+    "state_write_share": 0.3618,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10479786304000.0,
+    "l3_end_vs_line": 0.9097,
+    "l3_peak_vs_line": 0.9097,
+    "ok": true,
+    "pool_use_mean": 0.806,
+    "pool_use_p90": 0.971,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9097,
+    "l3_read_reqs": 1939,
+    "l3_tokens_per_req": 3192.0,
+    "l3_tokens_per_read": 156301,
+    "slot_idle_share": 0.2673
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 652.403,
+     "tpot_p50": 14.782,
+     "ttft_p50": 4.227,
+     "ttft_p90": 10.097,
+     "p_util": 0.864,
+     "per_card": 24.387,
+     "done_rate": 25.955,
+     "uncached": 5153.502,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.8,
+      "late": 87.1,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 231,
+      "other engine": 26
+     },
+     "state_write_share": 0.3444,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10079794708480.0,
+     "l3_end_vs_line": 0.8749,
+     "l3_peak_vs_line": 0.8749,
+     "ok": true,
+     "pool_use_mean": 0.801,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7037,
+     "l3_read_reqs": 1739,
+     "l3_tokens_per_req": 2878.9,
+     "l3_tokens_per_read": 156618,
+     "slot_idle_share": 0.2558
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 655.501,
+     "tpot_p50": 14.812,
+     "ttft_p50": 6.6,
+     "ttft_p90": 12.994,
+     "p_util": 0.878,
+     "per_card": 24.522,
+     "done_rate": 26.041,
+     "uncached": 5219.176,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.4,
+      "late": 101.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 268,
+      "other engine": 22
+     },
+     "state_write_share": 0.3618,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10479786304000.0,
+     "l3_end_vs_line": 0.9097,
+     "l3_peak_vs_line": 0.9097,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9097,
+     "l3_read_reqs": 1939,
+     "l3_tokens_per_req": 3192.0,
+     "l3_tokens_per_read": 156301,
+     "slot_idle_share": 0.2673
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.08255,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 655.497,
+    "tpot_p50": 14.493,
+    "ttft_p50": 7.034,
+    "ttft_p90": 13.386,
+    "p_util": 0.872,
+    "per_card": 24.019,
+    "done_rate": 26.019,
+    "uncached": 5234.326,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 83.6,
+     "late": 108.0,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 254,
+     "other engine": 21
+    },
+    "state_write_share": 0.3608,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10464382590400.0,
+    "l3_end_vs_line": 0.9083,
+    "l3_peak_vs_line": 0.9083,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9204,
+    "l3_read_reqs": 1952,
+    "l3_tokens_per_req": 3211.6,
+    "l3_tokens_per_read": 156106,
+    "slot_idle_share": 0.2992
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 652.864,
+     "tpot_p50": 14.474,
+     "ttft_p50": 4.649,
+     "ttft_p90": 10.562,
+     "p_util": 0.855,
+     "per_card": 23.883,
+     "done_rate": 25.955,
+     "uncached": 5142.733,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.4,
+      "late": 90.2,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 234,
+      "other engine": 27
+     },
+     "state_write_share": 0.3454,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10088136984320.0,
+     "l3_end_vs_line": 0.8757,
+     "l3_peak_vs_line": 0.8757,
+     "ok": true,
+     "pool_use_mean": 0.801,
+     "pool_use_p90": 0.964,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.7203,
+     "l3_read_reqs": 1725,
+     "l3_tokens_per_req": 2865.4,
+     "l3_tokens_per_read": 157136,
+     "slot_idle_share": 0.2898
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 655.497,
+     "tpot_p50": 14.493,
+     "ttft_p50": 7.034,
+     "ttft_p90": 13.386,
+     "p_util": 0.872,
+     "per_card": 24.019,
+     "done_rate": 26.019,
+     "uncached": 5234.326,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.6,
+      "late": 108.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 254,
+      "other engine": 21
+     },
+     "state_write_share": 0.3608,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10464382590400.0,
+     "l3_end_vs_line": 0.9083,
+     "l3_peak_vs_line": 0.9083,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9204,
+     "l3_read_reqs": 1952,
+     "l3_tokens_per_req": 3211.6,
+     "l3_tokens_per_read": 156106,
+     "slot_idle_share": 0.2992
+    }
+   ],
+   "seconds": 45
+  },
+  {
+   "name": "【假设】ov1.65+D再省1.5 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.08255,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 656.054,
+    "tpot_p50": 14.819,
+    "ttft_p50": 6.491,
+    "ttft_p90": 12.847,
+    "p_util": 0.871,
+    "per_card": 24.558,
+    "done_rate": 26.062,
+    "uncached": 5221.356,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.9,
+     "late": 103.5,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 249,
+     "other engine": 19
+    },
+    "state_write_share": 0.3618,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10467590934080.0,
+    "l3_end_vs_line": 0.9086,
+    "l3_peak_vs_line": 0.9086,
+    "ok": true,
+    "pool_use_mean": 0.809,
+    "pool_use_p90": 0.972,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9242,
+    "l3_read_reqs": 1922,
+    "l3_tokens_per_req": 3197.5,
+    "l3_tokens_per_read": 158081,
+    "slot_idle_share": 0.2658
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 654.404,
+     "tpot_p50": 14.804,
+     "ttft_p50": 4.034,
+     "ttft_p90": 9.66,
+     "p_util": 0.857,
+     "per_card": 24.479,
+     "done_rate": 26.018,
+     "uncached": 5141.831,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 98.3,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 228,
+      "other engine": 23
+     },
+     "state_write_share": 0.3452,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10104147578880.0,
+     "l3_end_vs_line": 0.8771,
+     "l3_peak_vs_line": 0.8771,
+     "ok": true,
+     "pool_use_mean": 0.802,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6717,
+     "l3_read_reqs": 1719,
+     "l3_tokens_per_req": 2835.5,
+     "l3_tokens_per_read": 156434,
+     "slot_idle_share": 0.2538
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 656.054,
+     "tpot_p50": 14.819,
+     "ttft_p50": 6.491,
+     "ttft_p90": 12.847,
+     "p_util": 0.871,
+     "per_card": 24.558,
+     "done_rate": 26.062,
+     "uncached": 5221.356,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.9,
+      "late": 103.5,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 249,
+      "other engine": 19
+     },
+     "state_write_share": 0.3618,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10467590934080.0,
+     "l3_end_vs_line": 0.9086,
+     "l3_peak_vs_line": 0.9086,
+     "ok": true,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.972,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9242,
+     "l3_read_reqs": 1922,
+     "l3_tokens_per_req": 3197.5,
+     "l3_tokens_per_read": 158081,
+     "slot_idle_share": 0.2658
+    }
+   ],
+   "seconds": 47
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 664.707,
+     "tpot_p50": 14.232,
+     "ttft_p50": 3.497,
+     "ttft_p90": 9.678,
+     "p_util": 0.912,
+     "per_card": 23.897,
+     "done_rate": 26.416,
+     "uncached": 5138.71,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.6,
+      "late": 92.5,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 213,
+      "other engine": 26
+     },
+     "state_write_share": 0.3417,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10151713814080.0,
+     "l3_end_vs_line": 0.8812,
+     "l3_peak_vs_line": 0.8812,
+     "ok": false,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.961,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5629,
+     "l3_read_reqs": 1736,
+     "l3_tokens_per_req": 2841.7,
+     "l3_tokens_per_read": 157642,
+     "slot_idle_share": 0.2738
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 663.81,
+     "tpot_p50": 14.232,
+     "ttft_p50": 6.042,
+     "ttft_p90": 13.29,
+     "p_util": 0.921,
+     "per_card": 23.893,
+     "done_rate": 26.348,
+     "uncached": 5198.892,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.3,
+      "late": 97.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 230,
+      "other engine": 25
+     },
+     "state_write_share": 0.357,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10499344490560.0,
+     "l3_end_vs_line": 0.9114,
+     "l3_peak_vs_line": 0.9114,
+     "ok": false,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8677,
+     "l3_read_reqs": 1932,
+     "l3_tokens_per_req": 3178.3,
+     "l3_tokens_per_read": 158042,
+     "slot_idle_share": 0.2984
+    }
+   ],
+   "seconds": 50
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 663.3,
+     "tpot_p50": 14.547,
+     "ttft_p50": 3.128,
+     "ttft_p90": 9.386,
+     "p_util": 0.909,
+     "per_card": 24.346,
+     "done_rate": 26.383,
+     "uncached": 5125.396,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.0,
+      "late": 90.9,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 212,
+      "other engine": 22
+     },
+     "state_write_share": 0.3409,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10141031979520.0,
+     "l3_end_vs_line": 0.8803,
+     "l3_peak_vs_line": 0.8803,
+     "ok": false,
+     "pool_use_mean": 0.8,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5645,
+     "l3_read_reqs": 1751,
+     "l3_tokens_per_req": 2843.3,
+     "l3_tokens_per_read": 156193,
+     "slot_idle_share": 0.2439
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 664.654,
+     "tpot_p50": 14.571,
+     "ttft_p50": 5.506,
+     "ttft_p90": 13.065,
+     "p_util": 0.924,
+     "per_card": 24.447,
+     "done_rate": 26.416,
+     "uncached": 5205.931,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.0,
+      "late": 96.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 236,
+      "other engine": 25
+     },
+     "state_write_share": 0.359,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10540786004480.0,
+     "l3_end_vs_line": 0.915,
+     "l3_peak_vs_line": 0.915,
+     "ok": false,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.972,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8618,
+     "l3_read_reqs": 1938,
+     "l3_tokens_per_req": 3178.2,
+     "l3_tokens_per_read": 157954,
+     "slot_idle_share": 0.2665
+    }
+   ],
+   "seconds": 51
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 665.512,
+     "tpot_p50": 14.244,
+     "ttft_p50": 3.499,
+     "ttft_p90": 9.777,
+     "p_util": 0.906,
+     "per_card": 23.931,
+     "done_rate": 26.439,
+     "uncached": 5147.521,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.5,
+      "late": 88.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 231,
+      "other engine": 23
+     },
+     "state_write_share": 0.3414,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10170331886400.0,
+     "l3_end_vs_line": 0.8828,
+     "l3_peak_vs_line": 0.8828,
+     "ok": false,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.959,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.54,
+     "l3_read_reqs": 1751,
+     "l3_tokens_per_req": 2835.6,
+     "l3_tokens_per_read": 156062,
+     "slot_idle_share": 0.2745
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 664.366,
+     "tpot_p50": 14.241,
+     "ttft_p50": 6.001,
+     "ttft_p90": 13.215,
+     "p_util": 0.915,
+     "per_card": 23.905,
+     "done_rate": 26.363,
+     "uncached": 5210.337,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.8,
+      "late": 104.0,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 240,
+      "other engine": 23
+     },
+     "state_write_share": 0.3596,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10542392431680.0,
+     "l3_end_vs_line": 0.9151,
+     "l3_peak_vs_line": 0.9151,
+     "ok": false,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8709,
+     "l3_read_reqs": 1953,
+     "l3_tokens_per_req": 3204.6,
+     "l3_tokens_per_read": 157712,
+     "slot_idle_share": 0.302
+    }
+   ],
+   "seconds": 53
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 664.691,
+     "tpot_p50": 14.555,
+     "ttft_p50": 3.106,
+     "ttft_p90": 9.05,
+     "p_util": 0.904,
+     "per_card": 24.436,
+     "done_rate": 26.435,
+     "uncached": 5135.149,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.6,
+      "late": 94.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 235,
+      "other engine": 23
+     },
+     "state_write_share": 0.3414,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10170487668480.0,
+     "l3_end_vs_line": 0.8828,
+     "l3_peak_vs_line": 0.8828,
+     "ok": false,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.963,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5431,
+     "l3_read_reqs": 1753,
+     "l3_tokens_per_req": 2861.4,
+     "l3_tokens_per_read": 157300,
+     "slot_idle_share": 0.2398
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 667.54,
+     "tpot_p50": 14.603,
+     "ttft_p50": 5.332,
+     "ttft_p90": 12.029,
+     "p_util": 0.914,
+     "per_card": 24.606,
+     "done_rate": 26.505,
+     "uncached": 5178.689,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.7,
+      "late": 95.0,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 237,
+      "other engine": 25
+     },
+     "state_write_share": 0.3562,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10509602797440.0,
+     "l3_end_vs_line": 0.9123,
+     "l3_peak_vs_line": 0.9123,
+     "ok": false,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8399,
+     "l3_read_reqs": 1963,
+     "l3_tokens_per_req": 3186.2,
+     "l3_tokens_per_read": 156857,
+     "slot_idle_share": 0.2606
+    }
+   ],
+   "seconds": 53
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 663.669,
+    "tpot_p50": 14.225,
+    "ttft_p50": 6.506,
+    "ttft_p90": 12.947,
+    "p_util": 0.883,
+    "per_card": 23.861,
+    "done_rate": 26.3,
+    "uncached": 5198.664,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.6,
+     "late": 98.7,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 250,
+     "other engine": 20
+    },
+    "state_write_share": 0.359,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10505301411520.0,
+    "l3_end_vs_line": 0.9119,
+    "l3_peak_vs_line": 0.9119,
+    "ok": true,
+    "pool_use_mean": 0.803,
+    "pool_use_p90": 0.968,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8942,
+    "l3_read_reqs": 1927,
+    "l3_tokens_per_req": 3142.4,
+    "l3_tokens_per_read": 156335,
+    "slot_idle_share": 0.3036
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 661.117,
+     "tpot_p50": 14.203,
+     "ttft_p50": 4.064,
+     "ttft_p90": 9.944,
+     "p_util": 0.875,
+     "per_card": 23.72,
+     "done_rate": 26.25,
+     "uncached": 5158.265,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.7,
+      "late": 96.8,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 243,
+      "other engine": 22
+     },
+     "state_write_share": 0.3436,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10139261541440.0,
+     "l3_end_vs_line": 0.8801,
+     "l3_peak_vs_line": 0.8801,
+     "ok": true,
+     "pool_use_mean": 0.796,
+     "pool_use_p90": 0.961,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6104,
+     "l3_read_reqs": 1748,
+     "l3_tokens_per_req": 2875.2,
+     "l3_tokens_per_read": 157426,
+     "slot_idle_share": 0.2871
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 663.669,
+     "tpot_p50": 14.225,
+     "ttft_p50": 6.506,
+     "ttft_p90": 12.947,
+     "p_util": 0.883,
+     "per_card": 23.861,
+     "done_rate": 26.3,
+     "uncached": 5198.664,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.6,
+      "late": 98.7,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 250,
+      "other engine": 20
+     },
+     "state_write_share": 0.359,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10505301411520.0,
+     "l3_end_vs_line": 0.9119,
+     "l3_peak_vs_line": 0.9119,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.968,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8942,
+     "l3_read_reqs": 1927,
+     "l3_tokens_per_req": 3142.4,
+     "l3_tokens_per_read": 156335,
+     "slot_idle_share": 0.3036
+    }
+   ],
+   "seconds": 52
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 662.603,
+    "tpot_p50": 14.538,
+    "ttft_p50": 6.086,
+    "ttft_p90": 12.405,
+    "p_util": 0.885,
+    "per_card": 24.353,
+    "done_rate": 26.319,
+    "uncached": 5203.841,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.8,
+     "late": 98.8,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 323,
+     "late": 243,
+     "other engine": 23
+    },
+    "state_write_share": 0.3586,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10511501003840.0,
+    "l3_end_vs_line": 0.9124,
+    "l3_peak_vs_line": 0.9124,
+    "ok": true,
+    "pool_use_mean": 0.807,
+    "pool_use_p90": 0.97,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8948,
+    "l3_read_reqs": 1950,
+    "l3_tokens_per_req": 3202.5,
+    "l3_tokens_per_read": 157592,
+    "slot_idle_share": 0.2731
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 661.408,
+     "tpot_p50": 14.527,
+     "ttft_p50": 3.688,
+     "ttft_p90": 9.228,
+     "p_util": 0.874,
+     "per_card": 24.252,
+     "done_rate": 26.288,
+     "uncached": 5144.564,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.0,
+      "late": 94.1,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 223,
+      "other engine": 22
+     },
+     "state_write_share": 0.3421,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10130555222400.0,
+     "l3_end_vs_line": 0.8794,
+     "l3_peak_vs_line": 0.8794,
+     "ok": true,
+     "pool_use_mean": 0.798,
+     "pool_use_p90": 0.966,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5996,
+     "l3_read_reqs": 1741,
+     "l3_tokens_per_req": 2854.5,
+     "l3_tokens_per_read": 157120,
+     "slot_idle_share": 0.2545
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 662.603,
+     "tpot_p50": 14.538,
+     "ttft_p50": 6.086,
+     "ttft_p90": 12.405,
+     "p_util": 0.885,
+     "per_card": 24.353,
+     "done_rate": 26.319,
+     "uncached": 5203.841,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 98.8,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 323,
+      "late": 243,
+      "other engine": 23
+     },
+     "state_write_share": 0.3586,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10511501003840.0,
+     "l3_end_vs_line": 0.9124,
+     "l3_peak_vs_line": 0.9124,
+     "ok": true,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8948,
+     "l3_read_reqs": 1950,
+     "l3_tokens_per_req": 3202.5,
+     "l3_tokens_per_read": 157592,
+     "slot_idle_share": 0.2731
+    }
+   ],
+   "seconds": 53
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09795,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 664.179,
+    "tpot_p50": 14.238,
+    "ttft_p50": 6.449,
+    "ttft_p90": 12.709,
+    "p_util": 0.878,
+    "per_card": 23.899,
+    "done_rate": 26.344,
+    "uncached": 5203.803,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.3,
+     "late": 99.2,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 238,
+     "other engine": 21
+    },
+    "state_write_share": 0.3583,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10522310150720.0,
+    "l3_end_vs_line": 0.9134,
+    "l3_peak_vs_line": 0.9134,
+    "ok": true,
+    "pool_use_mean": 0.803,
+    "pool_use_p90": 0.971,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8793,
+    "l3_read_reqs": 1948,
+    "l3_tokens_per_req": 3194.2,
+    "l3_tokens_per_read": 157467,
+    "slot_idle_share": 0.3012
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 661.696,
+     "tpot_p50": 14.204,
+     "ttft_p50": 4.058,
+     "ttft_p90": 9.883,
+     "p_util": 0.865,
+     "per_card": 23.76,
+     "done_rate": 26.258,
+     "uncached": 5146.799,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.7,
+      "late": 90.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 221,
+      "other engine": 23
+     },
+     "state_write_share": 0.3433,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10135660355200.0,
+     "l3_end_vs_line": 0.8798,
+     "l3_peak_vs_line": 0.8798,
+     "ok": true,
+     "pool_use_mean": 0.795,
+     "pool_use_p90": 0.961,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.604,
+     "l3_read_reqs": 1750,
+     "l3_tokens_per_req": 2838.6,
+     "l3_tokens_per_read": 155265,
+     "slot_idle_share": 0.2854
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 664.179,
+     "tpot_p50": 14.238,
+     "ttft_p50": 6.449,
+     "ttft_p90": 12.709,
+     "p_util": 0.878,
+     "per_card": 23.899,
+     "done_rate": 26.344,
+     "uncached": 5203.803,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.3,
+      "late": 99.2,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 238,
+      "other engine": 21
+     },
+     "state_write_share": 0.3583,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10522310150720.0,
+     "l3_end_vs_line": 0.9134,
+     "l3_peak_vs_line": 0.9134,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8793,
+     "l3_read_reqs": 1948,
+     "l3_tokens_per_req": 3194.2,
+     "l3_tokens_per_read": 157467,
+     "slot_idle_share": 0.3012
+    }
+   ],
+   "seconds": 51
+  },
+  {
+   "name": "【假设】ov1.65+D再省2.5 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09795,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 665.52,
+    "tpot_p50": 14.563,
+    "ttft_p50": 5.894,
+    "ttft_p90": 11.902,
+    "p_util": 0.877,
+    "per_card": 24.488,
+    "done_rate": 26.42,
+    "uncached": 5184.571,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.7,
+     "late": 93.7,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 237,
+     "other engine": 21
+    },
+    "state_write_share": 0.358,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10517969502400.0,
+    "l3_end_vs_line": 0.913,
+    "l3_peak_vs_line": 0.913,
+    "ok": true,
+    "pool_use_mean": 0.807,
+    "pool_use_p90": 0.973,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8742,
+    "l3_read_reqs": 1952,
+    "l3_tokens_per_req": 3213.9,
+    "l3_tokens_per_read": 158581,
+    "slot_idle_share": 0.2662
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 661.734,
+     "tpot_p50": 14.527,
+     "ttft_p50": 3.583,
+     "ttft_p90": 9.435,
+     "p_util": 0.865,
+     "per_card": 24.242,
+     "done_rate": 26.3,
+     "uncached": 5136.33,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.2,
+      "late": 95.1,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 222,
+      "other engine": 24
+     },
+     "state_write_share": 0.3429,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10148700244160.0,
+     "l3_end_vs_line": 0.8809,
+     "l3_peak_vs_line": 0.8809,
+     "ok": true,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5641,
+     "l3_read_reqs": 1742,
+     "l3_tokens_per_req": 2847.9,
+     "l3_tokens_per_read": 156726,
+     "slot_idle_share": 0.2548
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 665.52,
+     "tpot_p50": 14.563,
+     "ttft_p50": 5.894,
+     "ttft_p90": 11.902,
+     "p_util": 0.877,
+     "per_card": 24.488,
+     "done_rate": 26.42,
+     "uncached": 5184.571,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.7,
+      "late": 93.7,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 237,
+      "other engine": 21
+     },
+     "state_write_share": 0.358,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10517969502400.0,
+     "l3_end_vs_line": 0.913,
+     "l3_peak_vs_line": 0.913,
+     "ok": true,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8742,
+     "l3_read_reqs": 1952,
+     "l3_tokens_per_req": 3213.9,
+     "l3_tokens_per_read": 158581,
+     "slot_idle_share": 0.2662
+    }
+   ],
+   "seconds": 53
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 658.882,
+     "tpot_p50": 14.325,
+     "ttft_p50": 3.791,
+     "ttft_p90": 10.529,
+     "p_util": 0.91,
+     "per_card": 23.843,
+     "done_rate": 26.216,
+     "uncached": 5166.227,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 102.0,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 229,
+      "other engine": 25
+     },
+     "state_write_share": 0.3435,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10145342036160.0,
+     "l3_end_vs_line": 0.8806,
+     "l3_peak_vs_line": 0.8806,
+     "ok": false,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6141,
+     "l3_read_reqs": 1730,
+     "l3_tokens_per_req": 2844.4,
+     "l3_tokens_per_read": 157116,
+     "slot_idle_share": 0.2812
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 660.525,
+     "tpot_p50": 14.346,
+     "ttft_p50": 6.265,
+     "ttft_p90": 13.883,
+     "p_util": 0.919,
+     "per_card": 23.948,
+     "done_rate": 26.232,
+     "uncached": 5212.441,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.3,
+      "late": 95.7,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 236,
+      "other engine": 21
+     },
+     "state_write_share": 0.3602,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10498521645440.0,
+     "l3_end_vs_line": 0.9113,
+     "l3_peak_vs_line": 0.9113,
+     "ok": false,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.879,
+     "l3_read_reqs": 1951,
+     "l3_tokens_per_req": 3180.6,
+     "l3_tokens_per_read": 155931,
+     "slot_idle_share": 0.2996
+    }
+   ],
+   "seconds": 52
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 661.156,
+     "tpot_p50": 14.675,
+     "ttft_p50": 3.285,
+     "ttft_p90": 9.442,
+     "p_util": 0.908,
+     "per_card": 24.477,
+     "done_rate": 26.294,
+     "uncached": 5141.87,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.0,
+      "late": 96.6,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 219,
+      "other engine": 22
+     },
+     "state_write_share": 0.3437,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10154704894080.0,
+     "l3_end_vs_line": 0.8815,
+     "l3_peak_vs_line": 0.8815,
+     "ok": false,
+     "pool_use_mean": 0.801,
+     "pool_use_p90": 0.965,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5925,
+     "l3_read_reqs": 1750,
+     "l3_tokens_per_req": 2879.2,
+     "l3_tokens_per_read": 157700,
+     "slot_idle_share": 0.2447
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 659.972,
+     "tpot_p50": 14.664,
+     "ttft_p50": 5.841,
+     "ttft_p90": 13.085,
+     "p_util": 0.921,
+     "per_card": 24.438,
+     "done_rate": 26.234,
+     "uncached": 5220.549,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.1,
+      "late": 101.2,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 240,
+      "other engine": 24
+     },
+     "state_write_share": 0.3596,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10495523859840.0,
+     "l3_end_vs_line": 0.911,
+     "l3_peak_vs_line": 0.911,
+     "ok": false,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8774,
+     "l3_read_reqs": 1936,
+     "l3_tokens_per_req": 3201.5,
+     "l3_tokens_per_read": 158184,
+     "slot_idle_share": 0.2683
+    }
+   ],
+   "seconds": 52
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1824,
+    "per_gpu": 659.764,
+    "tpot_p50": 14.342,
+    "ttft_p50": 3.79,
+    "ttft_p90": 10.418,
+    "p_util": 0.9,
+    "per_card": 23.902,
+    "done_rate": 26.214,
+    "uncached": 5153.075,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.0,
+     "late": 99.4,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 313,
+     "late": 232,
+     "other engine": 28
+    },
+    "state_write_share": 0.3437,
+    "l3_bytes_start": 2611247344640.0,
+    "l3_bytes_end": 10144718866240.0,
+    "l3_end_vs_line": 0.8806,
+    "l3_peak_vs_line": 0.8806,
+    "ok": true,
+    "pool_use_mean": 0.797,
+    "pool_use_p90": 0.962,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.6098,
+    "l3_read_reqs": 1755,
+    "l3_tokens_per_req": 2893.4,
+    "l3_tokens_per_read": 157550,
+    "slot_idle_share": 0.2786
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 659.764,
+     "tpot_p50": 14.342,
+     "ttft_p50": 3.79,
+     "ttft_p90": 10.418,
+     "p_util": 0.9,
+     "per_card": 23.902,
+     "done_rate": 26.214,
+     "uncached": 5153.075,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.0,
+      "late": 99.4,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 232,
+      "other engine": 28
+     },
+     "state_write_share": 0.3437,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10144718866240.0,
+     "l3_end_vs_line": 0.8806,
+     "l3_peak_vs_line": 0.8806,
+     "ok": true,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6098,
+     "l3_read_reqs": 1755,
+     "l3_tokens_per_req": 2893.4,
+     "l3_tokens_per_read": 157550,
+     "slot_idle_share": 0.2786
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 661.966,
+     "tpot_p50": 14.36,
+     "ttft_p50": 6.222,
+     "ttft_p90": 13.32,
+     "p_util": 0.91,
+     "per_card": 24.021,
+     "done_rate": 26.293,
+     "uncached": 5197.591,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 83.7,
+      "late": 94.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 237,
+      "other engine": 26
+     },
+     "state_write_share": 0.3593,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10497517343680.0,
+     "l3_end_vs_line": 0.9112,
+     "l3_peak_vs_line": 0.9112,
+     "ok": false,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8847,
+     "l3_read_reqs": 1929,
+     "l3_tokens_per_req": 3202.1,
+     "l3_tokens_per_read": 159131,
+     "slot_idle_share": 0.2967
+    }
+   ],
+   "seconds": 52
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 659.959,
+     "tpot_p50": 14.662,
+     "ttft_p50": 3.306,
+     "ttft_p90": 9.852,
+     "p_util": 0.905,
+     "per_card": 24.446,
+     "done_rate": 26.275,
+     "uncached": 5169.053,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.0,
+      "late": 97.3,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 218,
+      "other engine": 20
+     },
+     "state_write_share": 0.3441,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10160850409600.0,
+     "l3_end_vs_line": 0.882,
+     "l3_peak_vs_line": 0.882,
+     "ok": false,
+     "pool_use_mean": 0.799,
+     "pool_use_p90": 0.963,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.594,
+     "l3_read_reqs": 1758,
+     "l3_tokens_per_req": 2868.2,
+     "l3_tokens_per_read": 156345,
+     "slot_idle_share": 0.2477
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 664.318,
+     "tpot_p50": 14.693,
+     "ttft_p50": 5.538,
+     "ttft_p90": 12.361,
+     "p_util": 0.916,
+     "per_card": 24.691,
+     "done_rate": 26.403,
+     "uncached": 5210.995,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 93.6,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 234,
+      "other engine": 25
+     },
+     "state_write_share": 0.3584,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10525045244480.0,
+     "l3_end_vs_line": 0.9136,
+     "l3_peak_vs_line": 0.9136,
+     "ok": false,
+     "pool_use_mean": 0.809,
+     "pool_use_p90": 0.974,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8566,
+     "l3_read_reqs": 1945,
+     "l3_tokens_per_req": 3192.5,
+     "l3_tokens_per_read": 158011,
+     "slot_idle_share": 0.2577
+    }
+   ],
+   "seconds": 53
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 660.257,
+    "tpot_p50": 14.327,
+    "ttft_p50": 6.685,
+    "ttft_p90": 13.121,
+    "p_util": 0.882,
+    "per_card": 23.94,
+    "done_rate": 26.188,
+    "uncached": 5209.509,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.9,
+     "late": 97.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 325,
+     "late": 242,
+     "other engine": 23
+    },
+    "state_write_share": 0.3593,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10482394734400.0,
+    "l3_end_vs_line": 0.9099,
+    "l3_peak_vs_line": 0.9099,
+    "ok": true,
+    "pool_use_mean": 0.803,
+    "pool_use_p90": 0.97,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9002,
+    "l3_read_reqs": 1931,
+    "l3_tokens_per_req": 3175.9,
+    "l3_tokens_per_read": 157029,
+    "slot_idle_share": 0.301
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 657.81,
+     "tpot_p50": 14.308,
+     "ttft_p50": 4.346,
+     "ttft_p90": 10.167,
+     "p_util": 0.87,
+     "per_card": 23.782,
+     "done_rate": 26.123,
+     "uncached": 5154.281,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.9,
+      "late": 95.3,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 230,
+      "other engine": 17
+     },
+     "state_write_share": 0.3439,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10095829623040.0,
+     "l3_end_vs_line": 0.8763,
+     "l3_peak_vs_line": 0.8763,
+     "ok": true,
+     "pool_use_mean": 0.797,
+     "pool_use_p90": 0.964,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6537,
+     "l3_read_reqs": 1741,
+     "l3_tokens_per_req": 2859.1,
+     "l3_tokens_per_read": 156408,
+     "slot_idle_share": 0.2891
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 660.257,
+     "tpot_p50": 14.327,
+     "ttft_p50": 6.685,
+     "ttft_p90": 13.121,
+     "p_util": 0.882,
+     "per_card": 23.94,
+     "done_rate": 26.188,
+     "uncached": 5209.509,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.9,
+      "late": 97.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 242,
+      "other engine": 23
+     },
+     "state_write_share": 0.3593,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10482394734400.0,
+     "l3_end_vs_line": 0.9099,
+     "l3_peak_vs_line": 0.9099,
+     "ok": true,
+     "pool_use_mean": 0.803,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9002,
+     "l3_read_reqs": 1931,
+     "l3_tokens_per_req": 3175.9,
+     "l3_tokens_per_read": 157029,
+     "slot_idle_share": 0.301
+    }
+   ],
+   "seconds": 51
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 660.323,
+    "tpot_p50": 14.658,
+    "ttft_p50": 6.284,
+    "ttft_p90": 12.71,
+    "p_util": 0.884,
+    "per_card": 24.436,
+    "done_rate": 26.205,
+    "uncached": 5219.761,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.2,
+     "late": 103.3,
+     "other engine": 1.1
+    },
+    "lost_by": {
+     "not run": 327,
+     "late": 244,
+     "other engine": 26
+    },
+    "state_write_share": 0.3596,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10492008766400.0,
+    "l3_end_vs_line": 0.9107,
+    "l3_peak_vs_line": 0.9107,
+    "ok": true,
+    "pool_use_mean": 0.807,
+    "pool_use_p90": 0.973,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8927,
+    "l3_read_reqs": 1936,
+    "l3_tokens_per_req": 3174.9,
+    "l3_tokens_per_read": 156696,
+    "slot_idle_share": 0.2705
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 657.153,
+     "tpot_p50": 14.629,
+     "ttft_p50": 3.884,
+     "ttft_p90": 9.61,
+     "p_util": 0.872,
+     "per_card": 24.256,
+     "done_rate": 26.145,
+     "uncached": 5160.701,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.4,
+      "late": 98.8,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 311,
+      "late": 243,
+      "other engine": 19
+     },
+     "state_write_share": 0.3444,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10127790588480.0,
+     "l3_end_vs_line": 0.8791,
+     "l3_peak_vs_line": 0.8791,
+     "ok": true,
+     "pool_use_mean": 0.799,
+     "pool_use_p90": 0.965,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6396,
+     "l3_read_reqs": 1764,
+     "l3_tokens_per_req": 2941.3,
+     "l3_tokens_per_read": 158944,
+     "slot_idle_share": 0.2593
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 660.323,
+     "tpot_p50": 14.658,
+     "ttft_p50": 6.284,
+     "ttft_p90": 12.71,
+     "p_util": 0.884,
+     "per_card": 24.436,
+     "done_rate": 26.205,
+     "uncached": 5219.761,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.2,
+      "late": 103.3,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 327,
+      "late": 244,
+      "other engine": 26
+     },
+     "state_write_share": 0.3596,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10492008766400.0,
+     "l3_end_vs_line": 0.9107,
+     "l3_peak_vs_line": 0.9107,
+     "ok": true,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8927,
+     "l3_read_reqs": 1936,
+     "l3_tokens_per_req": 3174.9,
+     "l3_tokens_per_read": 156696,
+     "slot_idle_share": 0.2705
+    }
+   ],
+   "seconds": 40
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09179,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 660.39,
+    "tpot_p50": 14.332,
+    "ttft_p50": 6.642,
+    "ttft_p90": 13.012,
+    "p_util": 0.874,
+    "per_card": 23.954,
+    "done_rate": 26.208,
+    "uncached": 5209.538,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.4,
+     "late": 97.6,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 242,
+     "other engine": 26
+    },
+    "state_write_share": 0.3593,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10484102530240.0,
+    "l3_end_vs_line": 0.91,
+    "l3_peak_vs_line": 0.91,
+    "ok": true,
+    "pool_use_mean": 0.805,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.9022,
+    "l3_read_reqs": 1967,
+    "l3_tokens_per_req": 3255.7,
+    "l3_tokens_per_read": 158173,
+    "slot_idle_share": 0.2996
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 659.543,
+     "tpot_p50": 14.322,
+     "ttft_p50": 4.242,
+     "ttft_p90": 9.999,
+     "p_util": 0.862,
+     "per_card": 23.862,
+     "done_rate": 26.198,
+     "uncached": 5139.905,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.3,
+      "late": 94.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 311,
+      "late": 239,
+      "other engine": 21
+     },
+     "state_write_share": 0.3434,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10125724066880.0,
+     "l3_end_vs_line": 0.8789,
+     "l3_peak_vs_line": 0.8789,
+     "ok": true,
+     "pool_use_mean": 0.798,
+     "pool_use_p90": 0.963,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6274,
+     "l3_read_reqs": 1738,
+     "l3_tokens_per_req": 2852.8,
+     "l3_tokens_per_read": 156758,
+     "slot_idle_share": 0.2862
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 660.39,
+     "tpot_p50": 14.332,
+     "ttft_p50": 6.642,
+     "ttft_p90": 13.012,
+     "p_util": 0.874,
+     "per_card": 23.954,
+     "done_rate": 26.208,
+     "uncached": 5209.538,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.4,
+      "late": 97.6,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 242,
+      "other engine": 26
+     },
+     "state_write_share": 0.3593,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10484102530240.0,
+     "l3_end_vs_line": 0.91,
+     "l3_peak_vs_line": 0.91,
+     "ok": true,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.9022,
+     "l3_read_reqs": 1967,
+     "l3_tokens_per_req": 3255.7,
+     "l3_tokens_per_read": 158173,
+     "slot_idle_share": 0.2996
+    }
+   ],
+   "seconds": 51
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省1.5 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.09179,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 660.582,
+    "tpot_p50": 14.665,
+    "ttft_p50": 6.135,
+    "ttft_p90": 12.604,
+    "p_util": 0.874,
+    "per_card": 24.476,
+    "done_rate": 26.228,
+    "uncached": 5203.835,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.7,
+     "late": 93.7,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 326,
+     "late": 233,
+     "other engine": 25
+    },
+    "state_write_share": 0.3596,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10498525382400.0,
+    "l3_end_vs_line": 0.9113,
+    "l3_peak_vs_line": 0.9113,
+    "ok": true,
+    "pool_use_mean": 0.808,
+    "pool_use_p90": 0.97,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.887,
+    "l3_read_reqs": 1931,
+    "l3_tokens_per_req": 3180.8,
+    "l3_tokens_per_read": 157505,
+    "slot_idle_share": 0.2685
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 657.779,
+     "tpot_p50": 14.632,
+     "ttft_p50": 3.865,
+     "ttft_p90": 9.655,
+     "p_util": 0.861,
+     "per_card": 24.301,
+     "done_rate": 26.164,
+     "uncached": 5140.678,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.7,
+      "late": 89.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 223,
+      "other engine": 24
+     },
+     "state_write_share": 0.344,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10120617148800.0,
+     "l3_end_vs_line": 0.8785,
+     "l3_peak_vs_line": 0.8785,
+     "ok": true,
+     "pool_use_mean": 0.8,
+     "pool_use_p90": 0.964,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.6362,
+     "l3_read_reqs": 1740,
+     "l3_tokens_per_req": 2850.5,
+     "l3_tokens_per_read": 156260,
+     "slot_idle_share": 0.2569
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 660.582,
+     "tpot_p50": 14.665,
+     "ttft_p50": 6.135,
+     "ttft_p90": 12.604,
+     "p_util": 0.874,
+     "per_card": 24.476,
+     "done_rate": 26.228,
+     "uncached": 5203.835,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.7,
+      "late": 93.7,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 233,
+      "other engine": 25
+     },
+     "state_write_share": 0.3596,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10498525382400.0,
+     "l3_end_vs_line": 0.9113,
+     "l3_peak_vs_line": 0.9113,
+     "ok": true,
+     "pool_use_mean": 0.808,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.887,
+     "l3_read_reqs": 1931,
+     "l3_tokens_per_req": 3180.8,
+     "l3_tokens_per_read": 157505,
+     "slot_idle_share": 0.2685
+    }
+   ],
+   "seconds": 44
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 666.042,
+     "tpot_p50": 14.048,
+     "ttft_p50": 3.439,
+     "ttft_p90": 10.19,
+     "p_util": 0.917,
+     "per_card": 23.602,
+     "done_rate": 26.422,
+     "uncached": 5163.315,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.0,
+      "late": 94.0,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 230,
+      "other engine": 21
+     },
+     "state_write_share": 0.3408,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10158294585280.0,
+     "l3_end_vs_line": 0.8818,
+     "l3_peak_vs_line": 0.8818,
+     "ok": false,
+     "pool_use_mean": 0.794,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5573,
+     "l3_read_reqs": 1766,
+     "l3_tokens_per_req": 2868.7,
+     "l3_tokens_per_read": 156444,
+     "slot_idle_share": 0.2825
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 667.529,
+     "tpot_p50": 14.066,
+     "ttft_p50": 5.702,
+     "ttft_p90": 13.274,
+     "p_util": 0.927,
+     "per_card": 23.739,
+     "done_rate": 26.501,
+     "uncached": 5203.336,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 91.4,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 228,
+      "other engine": 23
+     },
+     "state_write_share": 0.3576,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10545977573760.0,
+     "l3_end_vs_line": 0.9154,
+     "l3_peak_vs_line": 0.9154,
+     "ok": false,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.97,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8456,
+     "l3_read_reqs": 1956,
+     "l3_tokens_per_req": 3186.1,
+     "l3_tokens_per_read": 157371,
+     "slot_idle_share": 0.3048
+    }
+   ],
+   "seconds": 42
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0499,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 666.424,
+     "tpot_p50": 14.366,
+     "ttft_p50": 2.954,
+     "ttft_p90": 9.83,
+     "p_util": 0.915,
+     "per_card": 24.13,
+     "done_rate": 26.49,
+     "uncached": 5138.404,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 79.3,
+      "late": 88.6,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 215,
+      "other engine": 26
+     },
+     "state_write_share": 0.3413,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10178877853760.0,
+     "l3_end_vs_line": 0.8836,
+     "l3_peak_vs_line": 0.8836,
+     "ok": false,
+     "pool_use_mean": 0.793,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5185,
+     "l3_read_reqs": 1753,
+     "l3_tokens_per_req": 2845.2,
+     "l3_tokens_per_read": 156737,
+     "slot_idle_share": 0.2485
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 667.561,
+     "tpot_p50": 14.403,
+     "ttft_p50": 5.347,
+     "ttft_p90": 13.443,
+     "p_util": 0.927,
+     "per_card": 24.2,
+     "done_rate": 26.502,
+     "uncached": 5204.976,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.3,
+      "late": 99.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 230,
+      "other engine": 23
+     },
+     "state_write_share": 0.3591,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10575518543360.0,
+     "l3_end_vs_line": 0.918,
+     "l3_peak_vs_line": 0.918,
+     "ok": false,
+     "pool_use_mean": 0.805,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8412,
+     "l3_read_reqs": 1949,
+     "l3_tokens_per_req": 3159.6,
+     "l3_tokens_per_read": 156630,
+     "slot_idle_share": 0.2744
+    }
+   ],
+   "seconds": 61
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 669.552,
+     "tpot_p50": 14.076,
+     "ttft_p50": 3.307,
+     "ttft_p90": 9.627,
+     "p_util": 0.906,
+     "per_card": 23.78,
+     "done_rate": 26.564,
+     "uncached": 5124.837,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.6,
+      "late": 86.9,
+      "other engine": 1.1
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 226,
+      "other engine": 25
+     },
+     "state_write_share": 0.3393,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10173672016960.0,
+     "l3_end_vs_line": 0.8831,
+     "l3_peak_vs_line": 0.8831,
+     "ok": false,
+     "pool_use_mean": 0.793,
+     "pool_use_p90": 0.956,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5071,
+     "l3_read_reqs": 1753,
+     "l3_tokens_per_req": 2815.5,
+     "l3_tokens_per_read": 155506,
+     "slot_idle_share": 0.2746
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 670.948,
+     "tpot_p50": 14.099,
+     "ttft_p50": 5.529,
+     "ttft_p90": 12.468,
+     "p_util": 0.921,
+     "per_card": 23.887,
+     "done_rate": 26.619,
+     "uncached": 5197.419,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.1,
+      "late": 95.9,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 326,
+      "late": 242,
+      "other engine": 22
+     },
+     "state_write_share": 0.3562,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10547932775360.0,
+     "l3_end_vs_line": 0.9156,
+     "l3_peak_vs_line": 0.9156,
+     "ok": false,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8331,
+     "l3_read_reqs": 1952,
+     "l3_tokens_per_req": 3182.7,
+     "l3_tokens_per_read": 158243,
+     "slot_idle_share": 0.2981
+    }
+   ],
+   "seconds": 60
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0594,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1
+   },
+   "gpus": 40,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 668.862,
+     "tpot_p50": 14.381,
+     "ttft_p50": 2.823,
+     "ttft_p90": 9.005,
+     "p_util": 0.91,
+     "per_card": 24.288,
+     "done_rate": 26.59,
+     "uncached": 5140.477,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.5,
+      "late": 93.7,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 312,
+      "late": 211,
+      "other engine": 20
+     },
+     "state_write_share": 0.3393,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10192895250880.0,
+     "l3_end_vs_line": 0.8848,
+     "l3_peak_vs_line": 0.8848,
+     "ok": false,
+     "pool_use_mean": 0.796,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5022,
+     "l3_read_reqs": 1746,
+     "l3_tokens_per_req": 2839.8,
+     "l3_tokens_per_read": 157656,
+     "slot_idle_share": 0.2428
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 671.321,
+     "tpot_p50": 14.415,
+     "ttft_p50": 5.044,
+     "ttft_p90": 12.073,
+     "p_util": 0.923,
+     "per_card": 24.443,
+     "done_rate": 26.646,
+     "uncached": 5200.651,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.8,
+      "late": 94.4,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 222,
+      "other engine": 20
+     },
+     "state_write_share": 0.3567,
+     "l3_bytes_start": 2704456725120.0,
+     "l3_bytes_end": 10557356407040.0,
+     "l3_end_vs_line": 0.9164,
+     "l3_peak_vs_line": 0.9164,
+     "ok": false,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8291,
+     "l3_read_reqs": 1957,
+     "l3_tokens_per_req": 3160.1,
+     "l3_tokens_per_read": 156848,
+     "slot_idle_share": 0.2641
+    }
+   ],
+   "seconds": 69
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 668.832,
+    "tpot_p50": 14.058,
+    "ttft_p50": 6.075,
+    "ttft_p90": 12.481,
+    "p_util": 0.893,
+    "per_card": 23.791,
+    "done_rate": 26.521,
+    "uncached": 5210.941,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.8,
+     "late": 92.8,
+     "other engine": 1.2
+    },
+    "lost_by": {
+     "not run": 324,
+     "late": 229,
+     "other engine": 25
+    },
+    "state_write_share": 0.3577,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10538601549760.0,
+    "l3_end_vs_line": 0.9148,
+    "l3_peak_vs_line": 0.9148,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.971,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8587,
+    "l3_read_reqs": 1967,
+    "l3_tokens_per_req": 3200.9,
+    "l3_tokens_per_read": 157346,
+    "slot_idle_share": 0.3039
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 664.358,
+     "tpot_p50": 14.037,
+     "ttft_p50": 3.835,
+     "ttft_p90": 9.947,
+     "p_util": 0.876,
+     "per_card": 23.527,
+     "done_rate": 26.369,
+     "uncached": 5141.961,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.3,
+      "late": 89.7,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 314,
+      "late": 218,
+      "other engine": 27
+     },
+     "state_write_share": 0.3427,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10178282832640.0,
+     "l3_end_vs_line": 0.8835,
+     "l3_peak_vs_line": 0.8835,
+     "ok": true,
+     "pool_use_mean": 0.793,
+     "pool_use_p90": 0.962,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5576,
+     "l3_read_reqs": 1756,
+     "l3_tokens_per_req": 2838.6,
+     "l3_tokens_per_read": 155373,
+     "slot_idle_share": 0.2914
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 668.832,
+     "tpot_p50": 14.058,
+     "ttft_p50": 6.075,
+     "ttft_p90": 12.481,
+     "p_util": 0.893,
+     "per_card": 23.791,
+     "done_rate": 26.521,
+     "uncached": 5210.941,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.8,
+      "late": 92.8,
+      "other engine": 1.2
+     },
+     "lost_by": {
+      "not run": 324,
+      "late": 229,
+      "other engine": 25
+     },
+     "state_write_share": 0.3577,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10538601549760.0,
+     "l3_end_vs_line": 0.9148,
+     "l3_peak_vs_line": 0.9148,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.971,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8587,
+     "l3_read_reqs": 1967,
+     "l3_tokens_per_req": 3200.9,
+     "l3_tokens_per_read": 157346,
+     "slot_idle_share": 0.3039
+    }
+   ],
+   "seconds": 65
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.0919,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 669.069,
+    "tpot_p50": 14.385,
+    "ttft_p50": 5.635,
+    "ttft_p90": 11.887,
+    "p_util": 0.891,
+    "per_card": 24.324,
+    "done_rate": 26.548,
+    "uncached": 5194.251,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 82.1,
+     "late": 96.5,
+     "other engine": 1.0
+    },
+    "lost_by": {
+     "not run": 325,
+     "late": 249,
+     "other engine": 23
+    },
+    "state_write_share": 0.3571,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10537015511040.0,
+    "l3_end_vs_line": 0.9146,
+    "l3_peak_vs_line": 0.9146,
+    "ok": true,
+    "pool_use_mean": 0.807,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.856,
+    "l3_read_reqs": 1962,
+    "l3_tokens_per_req": 3192.9,
+    "l3_tokens_per_read": 157520,
+    "slot_idle_share": 0.272
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 664.658,
+     "tpot_p50": 14.345,
+     "ttft_p50": 3.446,
+     "ttft_p90": 9.434,
+     "p_util": 0.88,
+     "per_card": 24.04,
+     "done_rate": 26.387,
+     "uncached": 5162.162,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.7,
+      "late": 89.6,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 220,
+      "other engine": 23
+     },
+     "state_write_share": 0.3416,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10172898257600.0,
+     "l3_end_vs_line": 0.883,
+     "l3_peak_vs_line": 0.883,
+     "ok": true,
+     "pool_use_mean": 0.795,
+     "pool_use_p90": 0.964,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5377,
+     "l3_read_reqs": 1758,
+     "l3_tokens_per_req": 2862.3,
+     "l3_tokens_per_read": 156599,
+     "slot_idle_share": 0.2587
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 669.069,
+     "tpot_p50": 14.385,
+     "ttft_p50": 5.635,
+     "ttft_p90": 11.887,
+     "p_util": 0.891,
+     "per_card": 24.324,
+     "done_rate": 26.548,
+     "uncached": 5194.251,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 82.1,
+      "late": 96.5,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 325,
+      "late": 249,
+      "other engine": 23
+     },
+     "state_write_share": 0.3571,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10537015511040.0,
+     "l3_end_vs_line": 0.9146,
+     "l3_peak_vs_line": 0.9146,
+     "ok": true,
+     "pool_use_mean": 0.807,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.856,
+     "l3_read_reqs": 1962,
+     "l3_tokens_per_req": 3192.9,
+     "l3_tokens_per_read": 157520,
+     "slot_idle_share": 0.272
+    }
+   ],
+   "seconds": 57
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192+KV0.998 名额25",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.10719,
+    "cap": 25,
+    "extra": 7,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 669.087,
+    "tpot_p50": 14.068,
+    "ttft_p50": 6.098,
+    "ttft_p90": 12.312,
+    "p_util": 0.883,
+    "per_card": 23.831,
+    "done_rate": 26.529,
+    "uncached": 5200.476,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 81.1,
+     "late": 99.3,
+     "other engine": 0.9
+    },
+    "lost_by": {
+     "not run": 323,
+     "late": 233,
+     "other engine": 19
+    },
+    "state_write_share": 0.3552,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10525148726400.0,
+    "l3_end_vs_line": 0.9136,
+    "l3_peak_vs_line": 0.9136,
+    "ok": true,
+    "pool_use_mean": 0.804,
+    "pool_use_p90": 0.973,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8681,
+    "l3_read_reqs": 1929,
+    "l3_tokens_per_req": 3119.6,
+    "l3_tokens_per_read": 156400,
+    "slot_idle_share": 0.3005
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 666.365,
+     "tpot_p50": 14.049,
+     "ttft_p50": 3.763,
+     "ttft_p90": 9.567,
+     "p_util": 0.872,
+     "per_card": 23.634,
+     "done_rate": 26.442,
+     "uncached": 5151.676,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.8,
+      "late": 97.4,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 217,
+      "other engine": 24
+     },
+     "state_write_share": 0.3423,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10161164277760.0,
+     "l3_end_vs_line": 0.882,
+     "l3_peak_vs_line": 0.882,
+     "ok": true,
+     "pool_use_mean": 0.792,
+     "pool_use_p90": 0.958,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.5333,
+     "l3_read_reqs": 1739,
+     "l3_tokens_per_req": 2833.7,
+     "l3_tokens_per_read": 157087,
+     "slot_idle_share": 0.2851
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 669.087,
+     "tpot_p50": 14.068,
+     "ttft_p50": 6.098,
+     "ttft_p90": 12.312,
+     "p_util": 0.883,
+     "per_card": 23.831,
+     "done_rate": 26.529,
+     "uncached": 5200.476,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 81.1,
+      "late": 99.3,
+      "other engine": 0.9
+     },
+     "lost_by": {
+      "not run": 323,
+      "late": 233,
+      "other engine": 19
+     },
+     "state_write_share": 0.3552,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10525148726400.0,
+     "l3_end_vs_line": 0.9136,
+     "l3_peak_vs_line": 0.9136,
+     "ok": true,
+     "pool_use_mean": 0.804,
+     "pool_use_p90": 0.973,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8681,
+     "l3_read_reqs": 1929,
+     "l3_tokens_per_req": 3119.6,
+     "l3_tokens_per_read": 156400,
+     "slot_idle_share": 0.3005
+    }
+   ],
+   "seconds": 55
+  },
+  {
+   "name": "【假设】ov1.65+SE0.6+D再省2.5 P1.4+分块8192+KV0.998 名额26",
+   "levers": {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "nobreak": 1,
+    "grid": [
+     1824,
+     1888
+    ],
+    "p_gain": 0.1018,
+    "d_step_rel": 0.10719,
+    "cap": 26,
+    "extra": 6,
+    "hold": 1,
+    "p_extra": 0.7
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1888,
+    "per_gpu": 669.39,
+    "tpot_p50": 14.381,
+    "ttft_p50": 5.671,
+    "ttft_p90": 11.89,
+    "p_util": 0.881,
+    "per_card": 24.318,
+    "done_rate": 26.536,
+    "uncached": 5185.833,
+    "l3_first_eviction": [
+     null
+    ],
+    "lost_tokens_by": {
+     "not run": 80.6,
+     "late": 93.1,
+     "other engine": 0.8
+    },
+    "lost_by": {
+     "not run": 323,
+     "late": 235,
+     "other engine": 20
+    },
+    "state_write_share": 0.3564,
+    "l3_bytes_start": 2704182725120.0,
+    "l3_bytes_end": 10533288938240.0,
+    "l3_end_vs_line": 0.9143,
+    "l3_peak_vs_line": 0.9143,
+    "ok": true,
+    "pool_use_mean": 0.806,
+    "pool_use_p90": 0.969,
+    "pool_use_max": 1.0,
+    "kv_wait_share": 0.8488,
+    "l3_read_reqs": 1959,
+    "l3_tokens_per_req": 3195.2,
+    "l3_tokens_per_read": 157768,
+    "slot_idle_share": 0.2739
+   },
+   "scan": [
+    {
+     "lanes": 1824,
+     "per_gpu": 666.841,
+     "tpot_p50": 14.364,
+     "ttft_p50": 3.336,
+     "ttft_p90": 8.758,
+     "p_util": 0.871,
+     "per_card": 24.144,
+     "done_rate": 26.451,
+     "uncached": 5141.598,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.2,
+      "late": 89.1,
+      "other engine": 1.0
+     },
+     "lost_by": {
+      "not run": 313,
+      "late": 224,
+      "other engine": 22
+     },
+     "state_write_share": 0.3418,
+     "l3_bytes_start": 2611247344640.0,
+     "l3_bytes_end": 10167303259520.0,
+     "l3_end_vs_line": 0.8825,
+     "l3_peak_vs_line": 0.8825,
+     "ok": true,
+     "pool_use_mean": 0.795,
+     "pool_use_p90": 0.959,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.521,
+     "l3_read_reqs": 1741,
+     "l3_tokens_per_req": 2843.7,
+     "l3_tokens_per_read": 157511,
+     "slot_idle_share": 0.2541
+    },
+    {
+     "lanes": 1888,
+     "per_gpu": 669.39,
+     "tpot_p50": 14.381,
+     "ttft_p50": 5.671,
+     "ttft_p90": 11.89,
+     "p_util": 0.881,
+     "per_card": 24.318,
+     "done_rate": 26.536,
+     "uncached": 5185.833,
+     "l3_first_eviction": [
+      null
+     ],
+     "lost_tokens_by": {
+      "not run": 80.6,
+      "late": 93.1,
+      "other engine": 0.8
+     },
+     "lost_by": {
+      "not run": 323,
+      "late": 235,
+      "other engine": 20
+     },
+     "state_write_share": 0.3564,
+     "l3_bytes_start": 2704182725120.0,
+     "l3_bytes_end": 10533288938240.0,
+     "l3_end_vs_line": 0.9143,
+     "l3_peak_vs_line": 0.9143,
+     "ok": true,
+     "pool_use_mean": 0.806,
+     "pool_use_p90": 0.969,
+     "pool_use_max": 1.0,
+     "kv_wait_share": 0.8488,
+     "l3_read_reqs": 1959,
+     "l3_tokens_per_req": 3195.2,
+     "l3_tokens_per_read": 157768,
+     "slot_idle_share": 0.2739
+    }
+   ],
+   "seconds": 62
+  }
+ ]
+}

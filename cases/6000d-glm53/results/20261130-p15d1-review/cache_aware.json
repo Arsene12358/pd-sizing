@@ -1,0 +1,227 @@
+[
+ {
+  "name": "fx1 登记（session_aware，“只有最新一轮”关）",
+  "switches": {
+   "latest": false
+  },
+  "per_gpu": 597.1,
+  "uncached_replay": 5340,
+  "uncached_equivalent": 5639,
+  "ttft_p50": 1.99,
+  "ttft_p90": 7.79,
+  "tpot": 14.94,
+  "p_load": 0.892,
+  "per_card": 22.36,
+  "p_tok_s_by_engine": [
+   21772,
+   21094,
+   22006,
+   19970,
+   21441,
+   21803
+  ],
+  "p_max_over_mean": 1.031,
+  "p_min_over_mean": 0.935,
+  "requests_by_engine": [
+   14198,
+   14659,
+   15056,
+   13699,
+   14385,
+   14348
+  ],
+  "continuation_moved_engine": 0.0,
+  "by_prefix_share": null,
+  "blocks_ttft_p90": [
+   5.3,
+   7.8,
+   11.6,
+   7.9,
+   7.8,
+   5.3
+  ],
+  "seconds": 12,
+  "fa_child_first_hit": "293 个，命中 66.9 %",
+  "sa_child_first_hit": "1963 个，命中 25.2 %"
+ },
+ {
+  "name": "session_aware（“只有最新一轮”开）",
+  "switches": {},
+  "per_gpu": 576.4,
+  "uncached_replay": 5866,
+  "uncached_equivalent": 6194,
+  "ttft_p50": 2.27,
+  "ttft_p90": 14.9,
+  "tpot": 14.64,
+  "p_load": 0.95,
+  "per_card": 21.08,
+  "p_tok_s_by_engine": [
+   23636,
+   22259,
+   23640,
+   23042,
+   22529,
+   21317
+  ],
+  "p_max_over_mean": 1.04,
+  "p_min_over_mean": 0.938,
+  "requests_by_engine": [
+   14749,
+   13509,
+   13328,
+   14052,
+   14512,
+   13571
+  ],
+  "continuation_moved_engine": 0.0,
+  "by_prefix_share": null,
+  "blocks_ttft_p90": [
+   6.1,
+   15.8,
+   35.4,
+   16.6,
+   14.9,
+   11.4
+  ],
+  "seconds": 15,
+  "fa_child_first_hit": "289 个，命中 23.5 %",
+  "sa_child_first_hit": "1925 个，命中 24.4 %"
+ },
+ {
+  "name": "只路由主对话分叉",
+  "switches": {
+   "fork": true
+  },
+  "per_gpu": 594.7,
+  "uncached_replay": 5330,
+  "uncached_equivalent": 5629,
+  "ttft_p50": 2.0,
+  "ttft_p90": 8.35,
+  "tpot": 14.92,
+  "p_load": 0.888,
+  "per_card": 22.26,
+  "p_tok_s_by_engine": [
+   21373,
+   21183,
+   19677,
+   21083,
+   20907,
+   23206
+  ],
+  "p_max_over_mean": 1.093,
+  "p_min_over_mean": 0.927,
+  "requests_by_engine": [
+   14147,
+   14889,
+   13713,
+   13513,
+   14615,
+   15184
+  ],
+  "continuation_moved_engine": 0.0,
+  "by_prefix_share": null,
+  "blocks_ttft_p90": [
+   5.2,
+   9.3,
+   14.3,
+   7.2,
+   8.5,
+   6.1
+  ],
+  "seconds": 15,
+  "fa_child_first_hit": "295 个，命中 78.6 %",
+  "sa_child_first_hit": "1957 个，命中 23.8 %"
+ },
+ {
+  "name": "cache_aware，门槛 8,192",
+  "switches": {
+   "ca": 8192
+  },
+  "per_gpu": 598.3,
+  "uncached_replay": 5125,
+  "uncached_equivalent": 5412,
+  "ttft_p50": 1.95,
+  "ttft_p90": 7.36,
+  "tpot": 14.95,
+  "p_load": 0.858,
+  "per_card": 22.47,
+  "p_tok_s_by_engine": [
+   21546,
+   20883,
+   20307,
+   20005,
+   19643,
+   20790
+  ],
+  "p_max_over_mean": 1.05,
+  "p_min_over_mean": 0.957,
+  "requests_by_engine": [
+   15584,
+   14556,
+   14397,
+   13825,
+   14206,
+   13953
+  ],
+  "continuation_moved_engine": 0.0082,
+  "by_prefix_share": null,
+  "blocks_ttft_p90": [
+   5.0,
+   7.9,
+   10.3,
+   7.1,
+   7.1,
+   5.0
+  ],
+  "seconds": 17,
+  "fa_child_first_hit": "294 个，命中 79.6 %",
+  "sa_child_first_hit": "1975 个，命中 43.6 %",
+  "by_prefix_share_注": "脚本读不到这一项（回放导出的逐请求记录里没有 ca_by_prefix 字段），原来写的 0.0 无效"
+ },
+ {
+  "name": "cache_aware，门槛 65,536",
+  "switches": {
+   "ca": 65536
+  },
+  "per_gpu": 358.8,
+  "uncached_replay": 10571,
+  "uncached_equivalent": 11163,
+  "ttft_p50": 46.57,
+  "ttft_p90": 82.18,
+  "tpot": 10.46,
+  "p_load": 1.047,
+  "per_card": 9.5,
+  "p_tok_s_by_engine": [
+   24863,
+   25591,
+   25237,
+   24911,
+   24790,
+   24933
+  ],
+  "p_max_over_mean": 1.021,
+  "p_min_over_mean": 0.989,
+  "requests_by_engine": [
+   8766,
+   8529,
+   8272,
+   8721,
+   8501,
+   8405
+  ],
+  "continuation_moved_engine": 0.2443,
+  "by_prefix_share": null,
+  "blocks_ttft_p90": [
+   55.4,
+   72.1,
+   91.3,
+   94.3,
+   75.9,
+   89.1
+  ],
+  "seconds": 17,
+  "fa_child_first_hit": "181 个，命中 72.4 %",
+  "sa_child_first_hit": "1183 个，命中 18.7 %",
+  "by_prefix_share_注": "脚本读不到这一项（回放导出的逐请求记录里没有 ca_by_prefix 字段），原来写的 0.0 无效"
+ }
+]

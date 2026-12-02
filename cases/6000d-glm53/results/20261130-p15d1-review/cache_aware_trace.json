@@ -1,0 +1,48 @@
+[
+ {
+  "name": "cache_aware 8,192 + 同一条 trace 的各路共用系统前缀（上界）",
+  "switches": {
+   "ca": 8192,
+   "trace": true
+  },
+  "per_gpu": 584.7,
+  "uncached_replay": 5147,
+  "uncached_equivalent": 5435,
+  "ttft_p50": 2.13,
+  "ttft_p90": 16.52,
+  "tpot": 14.81,
+  "p_load": 0.843,
+  "per_card": 21.62,
+  "p_tok_s_by_engine": [
+   20183,
+   20339,
+   18776,
+   23265,
+   20948,
+   17479
+  ],
+  "p_max_over_mean": 1.154,
+  "p_min_over_mean": 0.867,
+  "requests_by_engine": [
+   13300,
+   14317,
+   13893,
+   15574,
+   13574,
+   13962
+  ],
+  "continuation_moved_engine": 0.0,
+  "by_prefix_share": 0.0,
+  "blocks_ttft_p90": [
+   22.0,
+   20.7,
+   29.4,
+   12.3,
+   7.2,
+   8.2
+  ],
+  "seconds": 13,
+  "fa_child_first_hit": "287 个，命中 78.4 %",
+  "sa_child_first_hit": "1946 个，命中 43.8 %"
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "registered_at": "2026-11-30 23:18",
+ "run": "fx2（e2e，约 00:20 起；用户 11-30 22:1x 放行）",
+ "config": {
+  "layout": "DEP16（082 + 083）+ 6 PP4（086:a 086:b 080:a 080:b 084:a 084:b）",
+  "lanes": 1760,
+  "cap": "24 + 8",
+  "prefill_switches": "计时 + 探针 + 三项同开（OUT_VIEW、DIRECT、PACK、DESC_CACHE=1024）",
+  "decode_switches": "W（DW，看 specdec 的宽块核对）；K 关（DK=0）；fastids 开（DFI=1）",
+  "route": "session_aware（缓存感知路由关）",
+  "acceptance": 4.2
+ },
+ "inputs": {
+  "base": "fx1 校准的回放：P 表 x0.947（每请求现算 5,644），D 每步 x1.073；重放 fx1 得 589.0 /GPU、TPOT 15.31，实测 593.1 / 15.30",
+  "p_gain": "+4.69 %【单压 #1，在途 20，全开对全关】",
+  "d_step": "W：每卡 24 条时 -1.34 ms = -2.11 %【单压 #4，083 DEP8，一臂一次】，乘到 DEP16 曲线上",
+  "code": "fx2_pred.py（本目录），回放 lag/replay_agentx.py（p15d1 复盘目录），pin4.py / sizing.py"
+ },
+ "prediction_W_on": {
+  "per_gpu": 615.921,
+  "tpot_p50": 15.112,
+  "ttft_p50": 4.68,
+  "ttft_p90": 11.208,
+  "p_util": 0.896,
+  "per_card": 23.525,
+  "done_rate": 24.641
+ },
+ "prediction_W_off": {
+  "per_gpu": 604.634,
+  "tpot_p50": 15.446,
+  "ttft_p50": 5.464,
+  "ttft_p90": 12.225,
+  "p_util": 0.885,
+  "per_card": 23.604,
+  "done_rate": 24.228
+ },
+ "range": "每 GPU 和 TPOT 按 fx1 的校准误差（每 GPU 实测比回放高 0.7 %，TPOT -0.1 %）取 ±1 %：W 开 610–622 /GPU、TPOT 14.96–15.26；W 关 599–611、TPOT 15.30–15.60",
+ "sla": "TPOT p50 <= 15.75（15 ms 加 5 %），首 token p90 <= 20 s：两版都过",
+ "front_end": "每秒约 24.6 个请求，开 fastids 时 D 的 HTTP 进程约 37 % CPU【估，decode 的系数】",
+ "notes": [
+  "P 用到 0.896，离选点规则的 0.90 很近：首 token p90 的预测 11.2 s，有余量但对现算量敏感",
+  "名额 24 时 D 每卡 23.5 / 24，D 和 P 几乎同时到头",
+  "比 fx1 实测 593.1：W 开 +3.8 %，W 关 +1.9 %",
+  "11-30 23:3x 补（总控）：存储按用户的新规则只放 PD 集群节点，MCN = 080 / 086 / 084 / 083（085 让给 kimi），MCCAP 3e12 x 4 = 1.2e13，和 fx1（按 1.12e13 算）相当，预测照用。存储服务这次在 083（D 节点）上，会不会拖慢 D 没量过：kvcache 早先估平均约占一步的 0.3–0.5 %，突发排队算不出来。",
+  "fx1 的 593.1 用了 085 的存储，按新规则不完全干净；对账时把存储容量的变化单列。"
+ ]
+}

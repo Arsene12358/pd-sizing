@@ -1,0 +1,366 @@
+{
+ "at": "2026-12-01 11:07",
+ "inputs": {
+  "出处": "总控 12-01 11:xx：(1) 5 PP4 + 缓存感知开 WRITE_ON_FREE；(2) 缓存感知门槛 8192 / 4096 / 2048。其余同 ca5（P 全开 +4.69 %，D 只有 W，名额 24 + 8，存储 4 x 2.95e12）。淘汰后腾到 0.70（实际 required = 0.20 x 上限）。",
+  "cases": [
+   [
+    "5 PP4 CA8192 WOF关",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "grid": [
+      1472,
+      1504,
+      1536
+     ]
+    }
+   ],
+   [
+    "5 PP4 CA8192 WOF开",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "wof": 1,
+     "grid": [
+      1472,
+      1504,
+      1536,
+      1568,
+      1600
+     ]
+    }
+   ],
+   [
+    "5 PP4 CA4096",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "ca_th": 4096,
+     "grid": [
+      1472,
+      1504,
+      1536
+     ]
+    }
+   ],
+   [
+    "5 PP4 CA2048",
+    {
+     "kp": 5,
+     "route": 1,
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "l3_scale": 1.054,
+     "ca_th": 2048,
+     "grid": [
+      1472,
+      1504,
+      1536
+     ]
+    }
+   ]
+  ]
+ },
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "5 PP4 CA8192 WOF关",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "grid": [
+     1472,
+     1504,
+     1536
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 615.451,
+    "tpot_p50": 13.664,
+    "ttft_p50": 1.379,
+    "ttft_p90": 7.509,
+    "p_util": 0.898,
+    "per_card": 19.01,
+    "done_rate": 21.948,
+    "uncached": 5060.347,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3297,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8215786108480.0,
+    "l3_end_vs_line": 0.7733,
+    "l3_peak_vs_line": 0.7733,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 615.451,
+     "tpot_p50": 13.664,
+     "ttft_p50": 1.379,
+     "ttft_p90": 7.509,
+     "p_util": 0.898,
+     "per_card": 19.01,
+     "done_rate": 21.948,
+     "uncached": 5060.347,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3297,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8215786108480.0,
+     "l3_end_vs_line": 0.7733,
+     "l3_peak_vs_line": 0.7733,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 624.026,
+     "tpot_p50": 13.899,
+     "ttft_p50": 1.402,
+     "ttft_p90": 7.738,
+     "p_util": 0.911,
+     "per_card": 19.586,
+     "done_rate": 22.216,
+     "uncached": 5070.423,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3359,
+     "l3_bytes_start": 2166425749760.0,
+     "l3_bytes_end": 8430929859200.0,
+     "l3_end_vs_line": 0.7936,
+     "l3_peak_vs_line": 0.7936,
+     "ok": false
+    }
+   ],
+   "seconds": 26
+  },
+  {
+   "name": "5 PP4 CA8192 WOF开",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "wof": 1,
+    "grid": [
+     1472,
+     1504,
+     1536,
+     1568,
+     1600
+    ]
+   },
+   "gpus": 36,
+   "pick": null,
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 590.183,
+     "tpot_p50": 13.61,
+     "ttft_p50": 1.74,
+     "ttft_p90": 13.508,
+     "p_util": 0.988,
+     "per_card": 17.875,
+     "done_rate": 21.038,
+     "uncached": 5804.773,
+     "l3_first_eviction": [
+      2182.142240094598
+     ],
+     "state_write_share": 0.994,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8354257982080.0,
+     "l3_end_vs_line": 0.7863,
+     "l3_peak_vs_line": 1.0,
+     "ok": false
+    }
+   ],
+   "seconds": 15
+  },
+  {
+   "name": "5 PP4 CA4096",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "ca_th": 4096,
+    "grid": [
+     1472,
+     1504,
+     1536
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 615.723,
+    "tpot_p50": 13.628,
+    "ttft_p50": 1.379,
+    "ttft_p90": 7.611,
+    "p_util": 0.899,
+    "per_card": 19.015,
+    "done_rate": 21.954,
+    "uncached": 5065.815,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3292,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8204717652800.0,
+    "l3_end_vs_line": 0.7723,
+    "l3_peak_vs_line": 0.7723,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 615.723,
+     "tpot_p50": 13.628,
+     "ttft_p50": 1.379,
+     "ttft_p90": 7.611,
+     "p_util": 0.899,
+     "per_card": 19.015,
+     "done_rate": 21.954,
+     "uncached": 5065.815,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3292,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8204717652800.0,
+     "l3_end_vs_line": 0.7723,
+     "l3_peak_vs_line": 0.7723,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 622.241,
+     "tpot_p50": 13.84,
+     "ttft_p50": 1.426,
+     "ttft_p90": 8.503,
+     "p_util": 0.912,
+     "per_card": 19.446,
+     "done_rate": 22.161,
+     "uncached": 5088.161,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3376,
+     "l3_bytes_start": 2166425749760.0,
+     "l3_bytes_end": 8410045208640.0,
+     "l3_end_vs_line": 0.7916,
+     "l3_peak_vs_line": 0.7916,
+     "ok": false
+    }
+   ],
+   "seconds": 31
+  },
+  {
+   "name": "5 PP4 CA2048",
+   "levers": {
+    "kp": 5,
+    "route": 1,
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "l3_scale": 1.054,
+    "ca_th": 2048,
+    "grid": [
+     1472,
+     1504,
+     1536
+    ]
+   },
+   "gpus": 36,
+   "pick": {
+    "lanes": 1472,
+    "per_gpu": 616.57,
+    "tpot_p50": 13.652,
+    "ttft_p50": 1.361,
+    "ttft_p90": 6.883,
+    "p_util": 0.896,
+    "per_card": 19.041,
+    "done_rate": 21.999,
+    "uncached": 5040.106,
+    "l3_first_eviction": [
+     null
+    ],
+    "state_write_share": 0.3277,
+    "l3_bytes_start": 2113551004160.0,
+    "l3_bytes_end": 8188849811200.0,
+    "l3_end_vs_line": 0.7708,
+    "l3_peak_vs_line": 0.7708,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1472,
+     "per_gpu": 616.57,
+     "tpot_p50": 13.652,
+     "ttft_p50": 1.361,
+     "ttft_p90": 6.883,
+     "p_util": 0.896,
+     "per_card": 19.041,
+     "done_rate": 21.999,
+     "uncached": 5040.106,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3277,
+     "l3_bytes_start": 2113551004160.0,
+     "l3_bytes_end": 8188849811200.0,
+     "l3_end_vs_line": 0.7708,
+     "l3_peak_vs_line": 0.7708,
+     "ok": true
+    },
+    {
+     "lanes": 1504,
+     "per_gpu": 621.798,
+     "tpot_p50": 13.847,
+     "ttft_p50": 1.426,
+     "ttft_p90": 8.816,
+     "p_util": 0.911,
+     "per_card": 19.456,
+     "done_rate": 22.156,
+     "uncached": 5082.448,
+     "l3_first_eviction": [
+      null
+     ],
+     "state_write_share": 0.3367,
+     "l3_bytes_start": 2166425749760.0,
+     "l3_bytes_end": 8395881755520.0,
+     "l3_end_vs_line": 0.7903,
+     "l3_peak_vs_line": 0.7903,
+     "ok": false
+    }
+   ],
+   "seconds": 29
+  }
+ ]
+}

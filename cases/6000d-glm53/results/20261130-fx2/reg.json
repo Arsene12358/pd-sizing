@@ -1,0 +1,211 @@
+{
+ "registered_at": "2026-11-30 23:16",
+ "inputs": {
+  "出处": "fx2 登记（11-30 23:1x，总控 23:2x 给的配置；用户 22:1x 放行）。6 PP4 + DEP16，路由关，名额 24 + 8，1,760 路，fastids 开（只影响前端）。P：#1 全开对全关 +4.69 %【单压，在途 20】。D：只有 W（K 没过 #4，DK=0），#4 W 对 A 每卡 24 条时每步 63.44 -> 62.10 ms，-1.34 ms = -2.11 %【单压，083 DEP8，一臂一次，重复误差等第 5 臂 A】，乘到 DEP16 曲线上；W 要等 specdec 的宽块核对（DW），没过就是 D 不变那一行。",
+  "cases": [
+   [
+    "登记：P +4.69 %，D 只有 W，名额 24",
+    {
+     "p_gain": 0.0469,
+     "d_step_rel": 0.0211,
+     "cap": 24,
+     "grid": [
+      1632,
+      1696,
+      1760,
+      1824
+     ]
+    }
+   ],
+   [
+    "W 没过核对：P +4.69 %，D 不变，名额 24",
+    {
+     "p_gain": 0.0469,
+     "cap": 24,
+     "grid": [
+      1632,
+      1696,
+      1760,
+      1824
+     ]
+    }
+   ]
+  ]
+ },
+ "grid": [
+  1632,
+  1696,
+  1760,
+  1824,
+  1888,
+  1952
+ ],
+ "rule": "P <= 0.90, 首 token p90 <= 15 s, TPOT p50 <= 15.4 ms",
+ "results": [
+  {
+   "name": "登记：P +4.69 %，D 只有 W，名额 24",
+   "levers": {
+    "p_gain": 0.0469,
+    "d_step_rel": 0.0211,
+    "cap": 24,
+    "grid": [
+     1632,
+     1696,
+     1760,
+     1824
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1760,
+    "per_gpu": 615.921,
+    "tpot_p50": 15.112,
+    "ttft_p50": 4.68,
+    "ttft_p90": 11.208,
+    "p_util": 0.896,
+    "per_card": 23.525,
+    "done_rate": 24.641,
+    "uncached": 5394.072,
+    "uncached_equivalent": 5696,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 600.042,
+    "tpot_p50": 14.974,
+    "ttft_p50": 1.978,
+    "ttft_p90": 7.117,
+    "p_util": 0.853,
+    "per_card": 22.554,
+    "done_rate": 23.786,
+    "uncached": 5322.953,
+    "uncached_equivalent": 5621,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 600.042,
+     "tpot_p50": 14.974,
+     "ttft_p50": 1.978,
+     "ttft_p90": 7.117,
+     "p_util": 0.853,
+     "per_card": 22.554,
+     "done_rate": 23.786,
+     "uncached": 5322.953,
+     "uncached_equivalent": 5621,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 612.434,
+     "tpot_p50": 15.088,
+     "ttft_p50": 3.573,
+     "ttft_p90": 9.705,
+     "p_util": 0.888,
+     "per_card": 23.275,
+     "done_rate": 24.42,
+     "uncached": 5398.139,
+     "uncached_equivalent": 5700,
+     "ok": true
+    },
+    {
+     "lanes": 1760,
+     "per_gpu": 615.921,
+     "tpot_p50": 15.112,
+     "ttft_p50": 4.68,
+     "ttft_p90": 11.208,
+     "p_util": 0.896,
+     "per_card": 23.525,
+     "done_rate": 24.641,
+     "uncached": 5394.072,
+     "uncached_equivalent": 5696,
+     "ok": true
+    },
+    {
+     "lanes": 1824,
+     "per_gpu": 616.945,
+     "tpot_p50": 15.121,
+     "ttft_p50": 6.936,
+     "ttft_p90": 14.965,
+     "p_util": 0.913,
+     "per_card": 23.618,
+     "done_rate": 24.658,
+     "uncached": 5491.594,
+     "uncached_equivalent": 5799,
+     "ok": false
+    }
+   ],
+   "seconds": 66
+  },
+  {
+   "name": "W 没过核对：P +4.69 %，D 不变，名额 24",
+   "levers": {
+    "p_gain": 0.0469,
+    "cap": 24,
+    "grid": [
+     1632,
+     1696,
+     1760,
+     1824
+    ]
+   },
+   "gpus": 40,
+   "pick": {
+    "lanes": 1632,
+    "per_gpu": 592.075,
+    "tpot_p50": 15.349,
+    "ttft_p50": 2.366,
+    "ttft_p90": 7.816,
+    "p_util": 0.847,
+    "per_card": 22.842,
+    "done_rate": 23.538,
+    "uncached": 5336.165,
+    "uncached_equivalent": 5635,
+    "ok": true
+   },
+   "at_1632": {
+    "lanes": 1632,
+    "per_gpu": 592.075,
+    "tpot_p50": 15.349,
+    "ttft_p50": 2.366,
+    "ttft_p90": 7.816,
+    "p_util": 0.847,
+    "per_card": 22.842,
+    "done_rate": 23.538,
+    "uncached": 5336.165,
+    "uncached_equivalent": 5635,
+    "ok": true
+   },
+   "scan": [
+    {
+     "lanes": 1632,
+     "per_gpu": 592.075,
+     "tpot_p50": 15.349,
+     "ttft_p50": 2.366,
+     "ttft_p90": 7.816,
+     "p_util": 0.847,
+     "per_card": 22.842,
+     "done_rate": 23.538,
+     "uncached": 5336.165,
+     "uncached_equivalent": 5635,
+     "ok": true
+    },
+    {
+     "lanes": 1696,
+     "per_gpu": 602.454,
+     "tpot_p50": 15.434,
+     "ttft_p50": 4.267,
+     "ttft_p90": 10.634,
+     "p_util": 0.88,
+     "per_card": 23.464,
+     "done_rate": 24.067,
+     "uncached": 5425.828,
+     "uncached_equivalent": 5729,
+     "ok": false
+    }
+   ],
+   "seconds": 34
+  }
+ ]
+}

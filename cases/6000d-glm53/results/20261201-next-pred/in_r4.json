@@ -1,0 +1,275 @@
+{
+ "出处": "D5 出齐（20:17）：K + 小开关在 DEP8 上实测每步省 0.883 ms（三档平均 −1.52 %，两次 A 之差均 0.087 ms），按绝对 ms 搬到 DEP16，替换 r3 里估的 0.72 ms（d_step_rel 各加 0.00252）。其余同 in_r3.json。",
+ "cases": [
+  [
+   "O1 路5 overlap净低1.3名额24 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05012,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净低1.3名额25 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05012,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O1 路5 overlap净低1.3名额26 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05012,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O1 路5 overlap净点1.65名额24 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05552,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净点1.65名额25 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05552,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O1 路5 overlap净点1.65名额26 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.05552,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O1 路5 overlap净高2.0名额24 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.06092,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O1 路5 overlap净高2.0名额25 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.06092,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O1 路5 overlap净高2.0名额26 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.06092,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8低0.9，K+小开关实测0.88 名额24 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.06932,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8低0.9，K+小开关实测0.88 名额25 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.06932,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8低0.9，K+小开关实测0.88 名额26 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.06932,
+    "cap": 26,
+    "extra": 6
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8高1.6，K+小开关实测0.88 名额24 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.08012,
+    "cap": 24,
+    "extra": 8
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8高1.6，K+小开关实测0.88 名额25 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.08012,
+    "cap": 25,
+    "extra": 7
+   }
+  ],
+  [
+   "O2 路5 overlap净1.65 + 共享专家FP8高1.6，K+小开关实测0.88 名额26 K实测",
+   {
+    "kp": 6,
+    "route": 1,
+    "l3_scale": 1.1429,
+    "early_slot": 1,
+    "p_gain": 0.0571,
+    "grid": [
+     1824,
+     1888
+    ],
+    "nobreak": 1,
+    "d_step_rel": 0.08012,
+    "cap": 26,
+    "extra": 6
+   }
+  ]
+ ]
+}
