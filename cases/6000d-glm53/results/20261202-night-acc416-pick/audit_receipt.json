@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.1",
+  "signed_at": "2026-12-02T17:03:30+08:00",
+  "auditor_agent": "auditor-redteam",
+  "module": "pd-sizing",
+  "result_dir": "pd-sizing/cases/6000d-glm53/results/20261202-night-acc416-pick",
+  "verdict": "PASS",
+  "static_scan_clean": true,
+  "warnings_noted": [],
+  "redteam_four_stage_evidence": {
+    "input_constants_lineage": "核查全部非平凡常量：HOST_KV_TOKENS=42914304(启动日志167634*256主机KV容量), DELAY_TOKENS=2000000；3份基础单压输入表与已签章afternoon-zerofit-pick SHA256逐位相等(5a63f7ef/92bb774d/8f5cb07e)，假设表精确为1.0085x/1.0095x，零E2E反推拟合乘数",
+    "method_and_drift_check": "严格执行msg_0065裁定：DSEF=1全臂100%硬锁同栈四遍直测值ACCSEF=4.16(零4.20冒充)，n2_dpkv步长记0.00ms，P_EXTRA_LAT=0.0零重算；含KVEV_COMPACT(+0.85%/+0.95%P)敏感度臂均以【假设】显式隔离，进E2E前须过主力池P单压ABBA转正",
+    "impl_and_counterfactual_bound": "硬约束100%合规：MCN='80 86 84 83 82'五台全属PN U DN 40卡分母内(16.0TB，L3末78.2%-80.1%，0淘汰)，CAP+XS=32(26+6优于27+5)，RES=8192；P_util=0.949-0.952<=0.955(12-02-05锚点)，TPOT<=13.45ms，TTFT90<=12.82s，check_sizing_picks通过",
+    "output_independent_recalc": "独立加载code/vnext_zerofit/replay_agentx.py实时重跑两个核心选点(47.7s)：夜间臂1(1936路,DSEF=1,ACC=4.16,26+6)复算得710.95 tok/s/GPU(+6.26%,TPOT=13.21ms,TTFT90=11.27s,P=0.951,L3=78.5%)；【假设】臂2a(1968路,+0.85%P)复算得715.34 tok/s/GPU(+6.91%,TPOT=13.26ms,TTFT90=12.17s,P=0.951,L3=80.0%)，100%逐位吻合"
+  },
+  "file_sha256": {
+    "README.md": "74ab404a6df10cc5ded371896437535571d94df37f352793edff0bc575f4e280",
+    "inputs/dcurve_dsef0_single_stress.json": "92bb774d6754c1a422e51ed6cabf91a713063cce6b179b3676f7574dd99853eb",
+    "inputs/dcurve_dsef1_single_stress.json": "8f5cb07e8e93ef0b6ec46a168c3049ccc27190f9c8d255c2341712dc738f1576",
+    "inputs/ptable_ck8_pdr_kvev085_hypo.json": "0b0f6435fea105b49cebdec1ed2ce64a45f13d1f3e3cbba5853e2919589f05e2",
+    "inputs/ptable_ck8_pdr_kvev095_hypo.json": "e256900b9d2cea114e8fbb307d8ef988be75b4b96b3f735f5b7e4e0226cf3b04",
+    "inputs/ptable_ck8_pdr_single_stress.json": "5a63f7efd0c639b9e2a51ba707fdcfdd6d9ad3dbbf3c9fdd5c4a7c0de80cc3e9",
+    "night_1925_picks.json": "74588906d8d1c1bcad38d78dfb77e0b0a97cbccfeeb7db259926b0afae416db0",
+    "r12_night_acc416.json": "77f0c48a6d7737f72795ec0df80d1ab17a29c922da395ac5c3d1423400b07b42",
+    "r12_night_acc416.txt": "489356b92e02d84c1745c90160aae8ec8d582c072d88d82d8fe620e4e57f2e45",
+    "run_night_acc416.py": "230182780d7ead786459ddeecf379dfb3d588b1008de21233207132e643cea59"
+  },
+  "extra_file_sha256": {}
+}

@@ -1,0 +1,12 @@
+12-02-14 Zero-Fit Blind Evaluation Summary:
+  Pre-registered prediction : 700.28 tok/s/GPU (uncached 5544.0, TPOT 13.53ms, TTFT90 11.05s)
+  Measured 12-02-14 truth   : 683.43 tok/s/GPU (uncached 5551.72 [+0.14%], TPOT 13.87ms, TTFT90 11.92s)
+  Total blind-test gap      : -16.85 tok/s/GPU (-2.41%)
+  Steady-state B2..B6 mean  : 697.92 tok/s/GPU (B1 ramp=628.05; engine active decode=690.83)
+  Exact 4-term decomposition:
+    [1] P full-stack L2/L3 + KVEV(0.95%) + deep queue(w=118.4) loss : -8.42 tok/s/GPU
+    [2] Window boundary (E1 TTFT=5.81s pipeline lag + S6 141.8k)    : -4.70 tok/s/GPU
+    [3] D step 56.83ms (13.87 vs 13.53ms) closed-loop turnover      : -3.40 tok/s/GPU
+    [4] Uncached (+7.7 tok) & OSL (+0.93 tok) residual              : -0.33 tok/s/GPU
+  Next-wave realistic physical range (KVEV_COMPACT + d0_v5 + SE 4.16): 700.93 .. 703.52 tok/s/GPU
+  Breakthrough lever for >=717.6 (+5% vs 683.43): eliminate 1,282 `no state` fork misses (1326.9 prompt tok/req)!

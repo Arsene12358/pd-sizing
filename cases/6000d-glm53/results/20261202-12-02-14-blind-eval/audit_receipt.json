@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.1",
+  "signed_at": "2026-12-02T21:15:42+08:00",
+  "auditor_agent": "auditor-redteam",
+  "module": "pd-sizing",
+  "result_dir": "pd-sizing/cases/6000d-glm53/results/20261202-12-02-14-blind-eval",
+  "verdict": "PASS",
+  "static_scan_clean": true,
+  "warnings_noted": [],
+  "redteam_four_stage_evidence": {
+    "input_constants_lineage": "静态扫描非平凡魔法常数为0项；核验raw/run_12_02_14_telemetry.json全部输入与e2t_post.12-02-14.txt及r11_afternoon_zerofit.json(FALLBACK 1920L)逐字一致，未向vnext_zerofit回放器引入任何事后经验缩放系数",
+    "method_and_drift_check": "基于流量守恒与Little定律T_cycle=1920/27.087=70.88s拆解首次真盲测偏差(-16.85/-2.41%)；B2-B6稳态均值697.92(-0.34%)，客观披露单上SE仅~691、三项合璧700.9-703.5未过683.43*1.05=717.60，锁定no_state分叉重算为头号突破口",
+    "impl_and_counterfactual_bound": "严守硬约束第4条：仅做机制归因与物理上界评估，严禁用E2E结果反推修改选点模型参数；下轮候选均要求先过受控单压实测",
+    "output_independent_recalc": "独立Python脚本从raw/run_12_02_14_telemetry.json与e2t_post重算四项守恒分解：d1=-8.42(P全栈折损), d2=-4.70(E1爬坡与S6尾块边界), d3=-3.40(D步长56.83ms闭环周转), d4=-0.33(未命中/OSL微差)，合计精确等于-16.85 tok/s/GPU，与README 100%吻合"
+  },
+  "file_sha256": {
+    "README.md": "cf5977d7549d4dec84b54b276e4fbd73794518e33109f8a2a5dce408ee0e0ad3",
+    "blind_eval_decomposition.json": "2f24bcfce03a20d4e22697a9c4bd2ee6c786df278df9eac55f5f804e3493ba5b",
+    "blind_eval_summary.txt": "9dc6af28d3eb88f02bcbe8df25fcaec204cbe770c778a560a468db9d7a245198",
+    "decompose_blind_eval.py": "cce60ec553f5b9645cd92515b975cf8ba1ab8564a75efe6cc578ea83075b15cf",
+    "raw/run_12_02_14_telemetry.json": "518c4bcb3a6cf86b59e19f4191f0c279260e6f5d5779df311f22bfe7398f0486"
+  },
+  "extra_file_sha256": {}
+}

@@ -1,0 +1,46 @@
+{
+  "run_id": "12-02-14",
+  "blind_test_summary": {
+    "pre_registered_per_gpu": 700.28,
+    "measured_per_gpu": 683.43,
+    "gap_tok_s_per_gpu": -16.85,
+    "gap_pct": -2.41,
+    "uncached_pred_tok": 5544.03,
+    "uncached_meas_tok": 5551.72,
+    "uncached_error_pct": 0.139,
+    "steady_state_b2_b6_per_gpu": 697.92,
+    "block1_ramp_per_gpu": 628.05,
+    "engine_active_decode_per_gpu": 690.83
+  },
+  "prefill_scaling_audit": {
+    "u_p_12_02_05_all_tok_s": 24379.5,
+    "u_p_12_02_14_all_tok_s": 25074.8,
+    "u_p_12_02_14_b1_b5_tok_s": 25774.1,
+    "u_p_12_02_14_b3_peak_tok_s": 26339.0,
+    "u_p_12_02_14_b6_tail_tok_s": 23241.5,
+    "realized_gain_all_window_pct": 2.85,
+    "realized_gain_b1_b5_saturated_pct": 3.13,
+    "realized_gain_peak_block_pct": 3.87,
+    "single_stress_isolated_gain_pct": 4.01
+  },
+  "four_term_gap_decomposition_tok_s_per_gpu": {
+    "1_prefill_fullstack_deepqueue_kvev_l3_loss": -8.42,
+    "2_window_boundary_e1_ramp_and_s6_142k_drain": -4.7,
+    "3_decode_step_56p83ms_closed_loop_turnover": -3.4,
+    "4_uncached_and_osl_trace_mix_residual": -0.33,
+    "sum_check": -16.85
+  },
+  "next_wave_physical_bounds": {
+    "new_baseline_per_gpu": 683.43,
+    "plus_5pct_gate_vs_669p09": 702.54,
+    "plus_5pct_gate_vs_683p43": 717.6,
+    "decode_hardware_ceiling_dsef0_at_25running": 739.05,
+    "decode_hardware_ceiling_dsef1_acc416_at_25running": 757.53,
+    "physical_projection_se_acc416_only": 691.29,
+    "physical_projection_kvev_plus_d0v5_plus_se_range": [
+      700.93,
+      703.52
+    ],
+    "kvcmiss_no_state_goldmine_prompt_tok_per_req": 1326.9
+  }
+}
