@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.1",
+  "signed_at": "2026-12-02T13:18:20+08:00",
+  "auditor_agent": "auditor-redteam",
+  "module": "pd-sizing",
+  "result_dir": "pd-sizing/cases/6000d-glm53/results/20261202-afternoon-zerofit-pick",
+  "verdict": "PASS",
+  "static_scan_clean": true,
+  "warnings_noted": [],
+  "redteam_four_stage_evidence": {
+    "input_constants_lineage": "核查全部非平凡常数：HOST_KV_TOKENS=42914304(启动日志167634*256真实主机KV容量), DELAY_TOKENS=2000000(线上启动参数), STORE_BYTES_5NODE=16.0TB(5*3.2TB分母内存储); ptable_ck8_pdr_single_stress纯由tck*1.0469*1.0132*1.0401*0.9893单压连乘且p_extra=0零重算; dcurve_dsef0/1纯由ndk16_curve与SE四臂ABBA单压(-1.915ms/+0.185ms,+157440池)生成，p_scale与曲线经验缩放100%清零",
+    "method_and_drift_check": "合入kvcache msg_0056五条源码确定性规则R1-R5(FREE_DROPS_HOST=True, PEngine.chunk=8192, init_turn_0边界, 路由器t_pdone时序, 64->256网格余数期望)，零自由参数样本外闭合双历史锚点fx2d(613.73 vs 614.07, -0.06%)与12-02-05(671.50 vs 669.09, +0.36%, 真实零拟合P_util=0.955)",
+    "impl_and_counterfactual_bound": "硬约束100%合规：MCN='80 86 84 83 82'全属PN U DN 40卡分母内(L3末77.7%-79.5%, 0淘汰)，CAP=26+XS=6==32，RES=8192，CHUNK=8192已过NLL门禁；sb_fast_cal实测2位小数ACCSEF若异常或<4.12自动退回DSEF=0 ACC=4.20 LANES=1920保底(700.28>=692.0, P=0.940<0.955)，剔除1984路防P>0.965排队翘尾",
+    "output_independent_recalc": "独立Python脚本逐行交叉校验afternoon_lookup.json与r11_afternoon_zerofit.json全部7档：ACCSEF=4.12->1920L(702.58, TPOT=13.34ms, TTFT90=11.33s, P=0.946), ACCSEF=4.14..4.22->1952L(708.63..712.89, TPOT=12.96..13.29ms, TTFT90=12.12..12.63s), FALLBACK DSEF=0->1920L(700.28, TPOT=13.53ms, TTFT90=11.05s)，数值0误差"
+  },
+  "file_sha256": {
+    "README.md": "cb1d1b9267c50dfdea219d9c66cb576e6db0cc89b6b4dc81f0b87330c6f6e98b",
+    "afternoon_lookup.json": "ea06b37b728ca5e334c77579a45c07cdcd08911be003422f9e424ebe9cfe3b82",
+    "inputs/dcurve_dsef0_single_stress.json": "92bb774d6754c1a422e51ed6cabf91a713063cce6b179b3676f7574dd99853eb",
+    "inputs/dcurve_dsef1_single_stress.json": "8f5cb07e8e93ef0b6ec46a168c3049ccc27190f9c8d255c2341712dc738f1576",
+    "inputs/ptable_ck8_pdr_single_stress.json": "5a63f7efd0c639b9e2a51ba707fdcfdd6d9ad3dbbf3c9fdd5c4a7c0de80cc3e9",
+    "r11_afternoon_zerofit.json": "3a5bcae58420bb3f1ccbdeee0a4f9a532d00c06992b37e04f37c54b4bea0b2d6",
+    "r11_afternoon_zerofit.txt": "b628b7cd79dab830d9d83e0c907e4f76308d7abf7075572a34e7032cf2e3bf7d",
+    "run_afternoon_zerofit.py": "074081c980cd32e55afe4c76699417c474015532a69d934ab2c3bcc23d106986"
+  },
+  "extra_file_sha256": {}
+}
