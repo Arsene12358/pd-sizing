@@ -26,6 +26,7 @@
 | 1 | 用公式（METHOD.md 里那六行）对每种配比算一遍。记下每种配比是谁先到头 | 几秒 | [先用公式](../wiki/formula-first.md) |
 | 2 | 每个拿不准的输入在范围两头各算一次，看配比变不变。扫完先看两头的结果是不是真的不一样：我们的例子代码有一次没把改过的命中率用上，三行结果一模一样（已改）| 公式里有的输入每个几秒；公式里没有的（卡之间不齐、多一层缓存时它留多久）要用带模型的回放扫，我们一次跑了 38 个点、本机 2 分钟 | [先扫敏感性](../wiki/sensitivity-scan.md) |
 | 3 | 看 D 的曲线有多平、选点落在曲线的哪里 | 几分钟 | [曲线平的时候](../wiki/flat-curve-amplifies-error.md) · [D 的两个上限](../wiki/decode-two-limits.md) |
+| 3b | 每种配比的请求速率和“D 的台数 × 一台 D 的服务进程的上限”比，记下选点用到这个上限的几成 | 几秒 | [D 的服务进程有自己的上限](../wiki/decode-server-output-ceiling.md) |
 | 4 | P 先到头的选点：记下 P 用到饱和吞吐的多少，写明首 token 的判断不可靠 | 几分钟 | [P 能用到多满](../wiki/prefill-headroom-no-threshold.md) · [首 token 的数值](../wiki/first-token-value.md) |
 | 5 | 需要时建带 P、D 模型的回放，再算一遍 | 见下面的选择 | [回放的代价和限度](../wiki/replay-cost-and-limits.md) · [回放里要回答的规则](../wiki/replay-rules-checklist.md) · [P 怎么排队](../wiki/prefill-batching-rule.md) |
 | 6 | 模型拿单压自己的数据核对；和别的结果比时按类别比，不只比总数 | 几分钟 | [拿单压自查](../wiki/self-check-against-single-stress.md) · [按类别比](../wiki/compare-by-class.md) |

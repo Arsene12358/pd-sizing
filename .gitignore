@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 cases/*/code/dryrun/weka_chains_split.json
 cases/*/code/dryrun/weka_chains.json
+*.gz
+*.tgz
+arm_*.sh

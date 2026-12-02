@@ -66,6 +66,7 @@
 | [不齐的系数](imbalance-coefficient.md) | 5 · 2 · 2 | D 的各张卡同步走步 |
 | [端到端里负载高时 D 的每一步比单压慢](decode-step-slower-end-to-end.md) | 3 到 4 · 1 · 1 | 选点在高负载，D 先到头或 TPOT 贴着线 |
 | [接受长度量两个数](acceptance-two-numbers.md) | 5 · 1 · 1 到 3 | 用了推测解码，接受长度不固定 |
+| [D 的服务进程有自己的上限，单压量不到](decode-server-output-ceiling.md) | 5 · 3 · 3 | 每秒请求多、提示长，一台 D 带很多台 P |
 
 ### 阶段 4：算配比
 
